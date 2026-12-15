@@ -106,6 +106,7 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 .card .body{align-self:center;max-width:600px;width:100%;margin:0 auto;max-height:100%;overflow-y:auto;scrollbar-width:none}
 .card h2{font-size:clamp(28px,7vw,44px);margin-bottom:16px;text-wrap:balance}
 .card p{font-size:clamp(17px,4.4vw,20px);line-height:1.5;margin:0}
+.card p.long{font-size:clamp(16px,4.2vw,19px);line-height:1.55}
 .card .tag{display:inline-block;font-size:14px;font-weight:600;background:rgba(0,0,0,.12);padding:4px 10px;border-radius:99px;margin-bottom:14px}
 .card .cap{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;max-width:600px;width:100%;margin:0 auto}
 .card .cap .av{width:30px;height:42px;border-radius:3px 5px 5px 3px;background:var(--d);box-shadow:inset 3px 0 0 rgba(0,0,0,.25)}
@@ -210,8 +211,8 @@ h2.sec{font-size:24px;margin:22px 0 4px}
     <div class="opts" id="opts"></div>
     <div class="modes" id="modes" hidden>
       <p class="note">Hoe wil je lezen?</p>
-      <button class="mode" data-mode="kort"><b>Even snel leren</b><small>Ongeveer een kwartier</small></button>
-      <button class="mode" data-mode="lang"><b>Hoge concentratie</b><small>Dan duurt het iets langer</small></button>
+      <button class="mode" data-mode="kort"><b>Even snel leren</b><small>Eén boek, ongeveer een kwartier</small></button>
+      <button class="mode" data-mode="lang"><b>Hoge concentratie</b><small>Twee boeken, dan duurt het iets langer</small></button>
     </div>
     <p class="sub" id="todaysub" hidden></p>
     <button class="go" id="start" hidden>Verder lezen</button>
@@ -280,7 +281,7 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 <script>
 {
 const CATS={geld:['Geld & beleggen','#f5c33b'],psy:['Psychologie','#ff8a65'],zelf:['Zelfontwikkeling','#7cc4ff'],prod:['Productiviteit & leren','#ffd6e0'],lead:['Leiderschap','#b8a4ff'],biz:['Ondernemen & strategie','#ffb347'],com:['Communicatie & relaties','#ff9ec7'],filo:['Filosofie & levenskunst','#e8e1d0'],gez:['Gezondheid','#9fe2bf'],wet:['Wetenschap & denken','#8fd3e8'],ges:['Geschiedenis & maatschappij','#d9c2a7'],eco:['Economie','#c6e07a']};
-const PER={kort:3,lang:6};
+const PER={kort:1,lang:2};
 const LINK=location.origin+location.pathname;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -321,7 +322,7 @@ function buildOrder(){
   const per={};for(const b of BOOKS)(per[b[3]]=per[b[3]]||[]).push(b[0]);
   const keys=Object.keys(CATS);
   const first=[],rest=[];
-  for(const k of keys){per[k]=per[k]||[];per[k].sort((a,b)=>(CONTENT[b]?1:0)-(CONTENT[a]?1:0))}
+  for(const k of keys){per[k]=per[k]||[];per[k].sort((a,b)=>((CONTENT[b]||{}).v||0)-((CONTENT[a]||{}).v||0))}
   let i=0,left=true;
   while(left){left=false;for(const k of keys){const id=per[k][i];if(id){left=true;(CONTENT[id]?first:rest).push(id)}}i++}
   ORDER=first;
@@ -429,7 +430,23 @@ function isSaved(b,i){return S.saved.some(x=>x.b===b&&x.i===i)}
 function sty(id){const c=BY[id][3];return `style="--c:${CATS[c][1]};--d:${DARK[c]}"`}
 function capt(id,label){const b=BY[id];return `<div class="cap"><div class="av"></div><span>${esc(b[1])}<br><small style="font-weight:500">${esc(label)}</small></span></div>`}
 function rail(id,i){return `<div class="rail"><button class="icon" data-save="${id}|${i}" aria-label="Markeer als inspirerend" aria-pressed="${isSaved(id,i)}">${bm}<em>Inspirerend</em></button><button class="icon" data-copy="${id}|${i}" aria-label="Kopieer tekst">${cp}</button></div>`}
+function deepCards(id,c){
+  const b=BY[id],cat=CATS[b[3]][0],s=sty(id);
+  const min=Math.max(5,Math.round((c.w||2000)/170));
+  let h=`<section class="card wide" ${s} data-b="${id}"><div></div><div class="body cv">${cover(id)}<h2>${esc(b[1])}</h2><p class="by">${esc(b[2])} · ${esc(cat)}</p></div><div class="cap" style="justify-content:center;opacity:.8">Swipe omhoog · ongeveer ${min} minuten</div></section>`;
+  h+=`<section class="card" ${s} data-b="${id}"><div></div><div class="body"><p class="q">${esc(c.k)}</p><p class="qs">De kern van het boek, in één zin</p></div>${capt(id,b[2])}${rail(id,-1)}</section>`;
+  h+=`<section class="card" ${s} data-b="${id}"><div></div><div class="body">${art(b[3])}<span class="tag">Waar gaat het over</span><p>${esc(c.o)}</p><div class="facts"><span>${min} min lezen</span><span>${c.ch.length} delen</span><span>${esc(cat)}</span></div></div>${capt(id,b[2])}</section>`;
+  h+=`<section class="card wide" ${s} data-b="${id}"><div></div><div class="body"><span class="tag">Opbouw van het boek</span><ol class="steps">${c.p.map(([t,x])=>`<li><div><b>${esc(t)}</b><span>${esc(x)}</span></div></li>`).join('')}</ol></div>${capt(id,b[2])}</section>`;
+  c.ch.forEach((ch,i)=>{
+    h+=`<section class="card wide" ${s} data-b="${id}"><div></div><div class="body"><span class="tag">Deel ${i+1} van ${c.ch.length}</span><h2 style="font-size:clamp(34px,9vw,52px)">${esc(ch.t)}</h2>${c.p[i]?`<p>${esc(c.p[i][1])}</p>`:''}</div>${capt(id,b[2])}</section>`;
+    ch.c.forEach(([t,x],j)=>{h+=`<section class="card" ${s} data-b="${id}"><div></div><div class="body"><span class="tag">Deel ${i+1} · ${j+1} van ${ch.c.length}</span><h2>${esc(t)}</h2><p class="long">${esc(x)}</p></div>${capt(id,ch.t)}${rail(id,i*100+j)}</section>`});
+  });
+  h+=`<section class="card wide" ${s} data-b="${id}"><div></div><div class="body"><span class="tag">Levenslessen</span><ol class="steps">${c.les.map(([t,x])=>`<li><div><b>${esc(t)}</b><span>${esc(x)}</span></div></li>`).join('')}</ol></div>${capt(id,b[2])}</section>`;
+  h+=`<section class="card wide" ${s} data-b="${id}" data-end="1"><div></div><div class="body"><span class="tag">In de praktijk</span><ol class="steps">${c.doe.map(x=>`<li><div><b>${esc(x)}</b></div></li>`).join('')}</ol><p style="margin-top:20px;font-weight:600">${c.vraag.map(esc).join('<br><br>')}</p><textarea data-note="${id}" placeholder="Je gedachten, alleen voor jezelf">${esc(S.notes[id]||'')}</textarea></div><div class="cap" style="opacity:.75">Samenvatting in eigen woorden, geen citaten</div></section>`;
+  return h;
+}
 function bookCards(id,c){
+  if(c.v===3)return deepCards(id,c);
   const b=BY[id],cat=CATS[b[3]][0],s=sty(id);
   const n=c.c.length;
   const words=[c.o,c.h,...(c.p||[]).flat(),...c.c.flat(),c.doe,c.vraag].join(' ').split(/\s+/).length;
@@ -467,7 +484,7 @@ function observe(){
   cardEls.forEach(c=>io.observe(c));
   bar();
 }
-function bar(){const el=$('#cards');const i=Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight));const cur=cardEls[i];if(!cur){$('#bar').innerHTML='';return}const id=cur.dataset.b;const same=id?cardEls.filter(c=>c.dataset.b===id):[cur];const k=same.indexOf(cur);$('#bar').innerHTML=same.map((_,j)=>`<i class="${j<=k?'y':''}"></i>`).join('')}
+function bar(){const el=$('#cards');const i=Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight));const cur=cardEls[i];if(!cur){$('#bar').innerHTML='';return}const id=cur.dataset.b;const same=id?cardEls.filter(c=>c.dataset.b===id):[cur];const k=same.indexOf(cur);$('#bar').innerHTML=same.length>16?`<i style="flex:${k+1}" class="y"></i><i style="flex:${same.length-k-1}"></i>`:same.map((_,j)=>`<i class="${j<=k?'y':''}"></i>`).join('')}
 function seen(c){
   if(c.dataset.end){const id=c.dataset.b;if(!S.read[id]){S.read[id]=today();checkDone();save()}}
   if(c.dataset.final&&!c.dataset.shown){c.dataset.shown=1;checkDone();save();
@@ -499,7 +516,7 @@ function renderLib(){
 /* ---------- saved & progress ---------- */
 function renderSaved(){
   const L=S.saved.slice().reverse().filter(x=>BY[x.b]);
-  $('#savedlist').innerHTML=L.length?L.map(x=>{const b=BY[x.b],c=CONTENT[x.b],k=c&&(x.i<0?['De kern in één zin',c.k]:c.c[x.i]);return `<div class="sv" style="border-left-color:${CATS[b[3]][1]}"><button class="x" data-unsave="${x.b}|${x.i}">Ster weghalen</button><h3>${esc(k?k[0]:'Kaart')}</h3><p>${esc(k?k[1]:'Deze kaart wordt geladen zodra je het boek opent.')}</p><small>${esc(b[1])} · ${esc(b[2])}</small></div>`}).join(''):'<p class="empty">Tik op het sterretje bij een kaart die je inspireert, dan vind je hem hier terug.</p>';
+  $('#savedlist').innerHTML=L.length?L.map(x=>{const b=BY[x.b],c=CONTENT[x.b],k=c&&(x.i<0?['De kern in één zin',c.k]:c.v===3?(c.ch[Math.floor(x.i/100)]||{c:[]}).c[x.i%100]:c.c[x.i]);return `<div class="sv" style="border-left-color:${CATS[b[3]][1]}"><button class="x" data-unsave="${x.b}|${x.i}">Ster weghalen</button><h3>${esc(k?k[0]:'Kaart')}</h3><p>${esc(k?k[1]:'Deze kaart wordt geladen zodra je het boek opent.')}</p><small>${esc(b[1])} · ${esc(b[2])}</small></div>`}).join(''):'<p class="empty">Tik op het sterretje bij een kaart die je inspireert, dan vind je hem hier terug.</p>';
 }
 function renderProg(){
   const bb=best();$('#badges').innerHTML=M.map(([m,nm],i)=>`<div class="bd ${bb>=m?'':'off'}">${medal(m,i)}<b>${esc(nm)}</b><small>${m} dagen</small></div>`).join('');
@@ -524,7 +541,7 @@ document.addEventListener('click',e=>{
   const s=e.target.closest('[data-save]');
   if(s){const [b,i]=s.dataset.save.split('|');const n=+i;const k=S.saved.findIndex(x=>x.b===b&&x.i===n);if(k>=0)S.saved.splice(k,1);else S.saved.push({b,i:n,t:Date.now()});s.setAttribute('aria-pressed',k<0);save();$('#starcount').textContent=S.saved.length;return}
   const cpb=e.target.closest('[data-copy]');
-  if(cpb){const [b,i]=cpb.dataset.copy.split('|');const c=CONTENT[b];const t=+i<0?c.k:c.c[+i].join('\n\n');navigator.clipboard?.writeText(t+'\n\n'+BY[b][1]+' · '+BY[b][2]).then(()=>{cpb.setAttribute('aria-pressed','true');setTimeout(()=>cpb.setAttribute('aria-pressed','false'),1200)}).catch(()=>{});return}
+  if(cpb){const [b,i]=cpb.dataset.copy.split('|');const c=CONTENT[b];const t=+i<0?c.k:(c.v===3?c.ch[Math.floor(+i/100)].c[+i%100]:c.c[+i]).join('\n\n');navigator.clipboard?.writeText(t+'\n\n'+BY[b][1]+' · '+BY[b][2]).then(()=>{cpb.setAttribute('aria-pressed','true');setTimeout(()=>cpb.setAttribute('aria-pressed','false'),1200)}).catch(()=>{});return}
   const u=e.target.closest('[data-unsave]');
   if(u){const [b,i]=u.dataset.unsave.split('|');S.saved=S.saved.filter(x=>!(x.b===b&&x.i===+i));save();renderSaved();renderToday();return}
   const r=e.target.closest('[data-retry]');
