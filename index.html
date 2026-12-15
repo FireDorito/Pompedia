@@ -97,6 +97,13 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 .streak .bst{font-size:13px;font-weight:500;opacity:.85;margin-top:4px}
 @media (prefers-reduced-motion:no-preference){.modes:not([hidden]){animation:up .25s ease-out}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
 [hidden]{display:none!important}
+.today-book{display:grid;justify-items:center;width:100%;border:0;border-radius:22px;padding:24px 16px 18px;background:var(--c);color:#141414;text-align:center}
+.today-book .book{width:min(40vw,160px,21vh);margin-bottom:18px}
+.today-book b{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,6vw,30px);line-height:1.1}
+.today-book small{display:block;font-size:15px;font-weight:600;opacity:.75;margin-top:6px}
+.today-book .facts{justify-content:center;margin-top:12px}
+.today-book .facts span{background:rgba(0,0,0,.1);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+#start{margin-top:14px}
 /* feed */
 #feed{position:fixed;inset:0;z-index:20;background:#111;display:none}
 #feed.on{display:block}
@@ -207,15 +214,10 @@ h2.sec{font-size:24px;margin:22px 0 4px}
     <div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><span><b>Pompedia</b><small id="date">Vandaag</small></span><button class="starbtn" data-go="saved" aria-label="Naar je inspirerende kaarten"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z"/></svg><span id="starcount">0</span></button></div>
     <h1 id="greet">Goedemorgen</h1>
     <div class="streak" id="streak"></div>
-    <h2 class="sec ask">Wat wil je vandaag leren?</h2>
-    <div class="opts" id="opts"></div>
-    <div class="modes" id="modes" hidden>
-      <p class="note">Hoe wil je lezen?</p>
-      <button class="mode" data-mode="kort"><b>Even snel leren</b><small>Eén boek, ongeveer een kwartier</small></button>
-      <button class="mode" data-mode="lang"><b>Hoge concentratie</b><small>Twee boeken, dan duurt het iets langer</small></button>
-    </div>
+    <h2 class="sec ask">Vandaag ga je dit leren</h2>
+    <button class="today-book" id="tb" data-start="1"></button>
     <p class="sub" id="todaysub" hidden></p>
-    <button class="go" id="start" hidden>Verder lezen</button>
+    <button class="go" id="start">Begin met lezen</button>
     <p class="note" id="syncnote">Je voortgang wordt op deze telefoon bewaard.</p>
   </div></section>
 
@@ -389,17 +391,21 @@ function renderToday(){
   const from=pv?pv[0]:0;
   $('#streak').className='streak'+(n?'':' zero');
   $('#streak').innerHTML=`${flame(n)}<div><strong>${n?n+(n===1?' dag':' dagen')+' op rij':'Start je reeks'}</strong><span>${n?(pv?esc(pv[1]):'Op weg naar je eerste badge'):'Lees vandaag en je reeks begint'}</span>${nx?`<div class="nx">Nog ${nx[0]-n} ${nx[0]-n===1?'dag':'dagen'} tot ${esc(nx[1])}</div><div class="pb"><i style="width:${Math.round((n-from)/(nx[0]-from)*100)}%"></i></div>`:''}${bb?`<div class="bst">Langste reeks: ${bb} ${bb===1?'dag':'dagen'}</div>`:''}</div>`;
-  const o=dayOpts();
-  $('#opts').className='opts'+(pick!==null?' picked':'');
-  $('#opts').innerHTML=`<button class="opt mix" data-topic="" aria-pressed="${pick===''}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="70" cy="80" r="44" fill="#f5c33b"/><circle cx="130" cy="80" r="44" fill="#ff8a65"/><circle cx="100" cy="130" r="44" fill="#7cc4ff"/></svg><b>Verrassing, van alles wat</b></button>`+o.map(k=>`<button class="opt" data-topic="${k}" aria-pressed="${pick===k}" style="--c:${CATS[k][1]};--d:${DARK[k]}">${art(k,'')}<b>${esc(CATS[k][0])}</b></button>`).join('');
-  $('#modes').hidden=pick===null;
-  const ids=day.books.filter(id=>BY[id]);
-  const started=ids.some(id=>S.read[id]),left=ids.filter(id=>!S.read[id]).length;
+  const t=today();
+  if(day.topic){day.topic='';day.books=day.books.filter(id=>S.read[id]===t)}
+  S.len='kort';
+  if(!day.books.some(id=>S.read[id]===t))day.books=[];
+  const ids=todayBooks();const id=ids[0];
   const sub=$('#todaysub');
-  if(day.done&&!left){sub.hidden=false;sub.textContent='Klaar voor vandaag. Zin in meer? Kies gerust nog een onderwerp.'}
-  else sub.hidden=true;
-  $('#start').hidden=!(started&&left&&pick===null);
-  $('#start').textContent=`Verder lezen (nog ${left} ${left===1?'boek':'boeken'})`;
+  if(!id){$('#tb').hidden=true;$('#start').hidden=true;sub.hidden=false;sub.textContent='Je hebt alles gelezen wat er klaarstaat. Morgen staat er een nieuw boek voor je klaar.';}
+  else{
+    const b=BY[id],c=CONTENT[id]||{};const min=c.v===3?Math.max(5,Math.round((c.w||2000)/170)):5;
+    $('#tb').hidden=false;$('#tb').setAttribute('style',`--c:${CATS[b[3]][1]};--d:${DARK[b[3]]}`);
+    $('#tb').innerHTML=`${cover(id)}<b>${esc(b[1])}</b><small>${esc(b[2])}</small><div class="facts"><span>${esc(CATS[b[3]][0])}</span><span>ongeveer ${min} minuten</span></div>`;
+    const rd=!!S.read[id];
+    sub.hidden=!rd;sub.textContent='Klaar voor vandaag. Morgen staat er een nieuw boek voor je klaar.';
+    $('#start').hidden=false;$('#start').textContent=rd?'Lees nog eens':'Begin met lezen';
+  }
   $('#starcount').textContent=S.saved.length;
 }
 
@@ -560,6 +566,7 @@ document.addEventListener('input',e=>{if(e.target.dataset.note){S.notes[e.target
 $('#q').addEventListener('input',()=>{lim=60;renderLib()});
 $('#more').addEventListener('click',()=>{lim+=100;renderLib()});
 $('#start').addEventListener('click',()=>openFeed(todayBooks(),'day'));
+$('#tb').addEventListener('click',()=>openFeed(todayBooks(),'day'));
 $('#close').addEventListener('click',closeFeed);
 $('#next').addEventListener('click',()=>{const el=$('#cards');el.scrollBy({top:el.clientHeight})});
 $('#cards').addEventListener('scroll',bar,{passive:true});
