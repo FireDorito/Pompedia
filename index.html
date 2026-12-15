@@ -80,6 +80,23 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 .bd small{color:var(--mut)}
 #party{position:fixed;inset:0;z-index:60;pointer-events:none}
 .medal{width:min(46vw,200px);height:auto;display:block;margin:0 auto 18px}
+.ask{font-size:clamp(26px,6.5vw,32px);margin:22px 0 12px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-align:left;width:100%;min-height:76px;border:3px solid transparent;border-radius:18px;padding:10px 16px;background:var(--c);color:#141414}
+.opt svg{width:56px;height:56px}
+.opt b{font-size:19px;line-height:1.2}
+.opt.mix{background:#141414;color:#fff}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--bg)}
+.opts.picked .opt[aria-pressed=false]{opacity:.45}
+.modes{display:grid;gap:10px;margin-top:16px}
+.modes .note{margin:0}
+.mode{display:grid;gap:2px;text-align:left;width:100%;min-height:68px;border:0;border-radius:16px;padding:12px 18px;background:var(--acc);color:#fff}
+.mode+.mode{background:var(--ink);color:var(--bg)}
+.mode b{font-size:18px}
+.mode small{font-size:14px;opacity:.85}
+.streak .bst{font-size:13px;font-weight:500;opacity:.85;margin-top:4px}
+@media (prefers-reduced-motion:no-preference){.modes:not([hidden]){animation:up .25s ease-out}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+[hidden]{display:none!important}
 /* feed */
 #feed{position:fixed;inset:0;z-index:20;background:#111;display:none}
 #feed.on{display:block}
@@ -189,23 +206,15 @@ h2.sec{font-size:24px;margin:22px 0 4px}
     <div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><span><b>Pompedia</b><small id="date">Vandaag</small></span><button class="starbtn" data-go="saved" aria-label="Naar je inspirerende kaarten"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z"/></svg><span id="starcount">0</span></button></div>
     <h1 id="greet">Goedemorgen</h1>
     <div class="streak" id="streak"></div>
-    <h2 class="sec">Waar heb je vandaag zin in?</h2>
-    <div class="topics" id="topics"></div>
-    <div class="row" style="margin-top:18px">
-      <div class="seg" role="group" aria-label="Lengte van de sessie">
-        <button id="len-kort" aria-pressed="true">Kwartier</button>
-        <button id="len-lang" aria-pressed="false">Half uur</button>
-      </div>
-      <span class="note" id="cardcount"></span>
+    <h2 class="sec ask">Wat wil je vandaag leren?</h2>
+    <div class="opts" id="opts"></div>
+    <div class="modes" id="modes" hidden>
+      <p class="note">Hoe wil je lezen?</p>
+      <button class="mode" data-mode="kort"><b>Even snel leren</b><small>Ongeveer een kwartier</small></button>
+      <button class="mode" data-mode="lang"><b>Hoge concentratie</b><small>Dan duurt het iets langer</small></button>
     </div>
-    <p class="sub" id="todaysub" style="margin:14px 0 0">Je leessessie van vandaag staat klaar.</p>
-    <div class="stack" id="todaylist"></div>
-    <button class="go" id="start">Begin met lezen</button>
-    <div class="stats">
-      <div class="stat"><strong id="s-best">0</strong><span>langste reeks</span></div>
-      <div class="stat"><strong id="s-books">0</strong><span>boeken gelezen</span></div>
-      <div class="stat"><strong id="s-saved">0</strong><span>inspirerende kaarten</span></div>
-    </div>
+    <p class="sub" id="todaysub" hidden></p>
+    <button class="go" id="start" hidden>Verder lezen</button>
     <p class="note" id="syncnote">Je voortgang wordt op deze telefoon bewaard.</p>
   </div></section>
 
@@ -360,30 +369,37 @@ async function getContent(id){
 
 /* ---------- today view ---------- */
 function spine(id){return `<div class="spine" style="background:${CATS[BY[id][3]][1]}"></div>`}
+let pick=null;
+function dayOpts(){
+  const t=today(),d=S.days[t]||(S.days[t]={books:[],done:false});
+  if(d.opts&&d.opts.every(k=>avail(k)))return d.opts;
+  const ks=Object.keys(CATS).filter(k=>avail(k));
+  let h=hash(t);const o=[];
+  while(o.length<2&&ks.length){o.push(ks.splice(h%ks.length,1)[0]);h=Math.floor(h/7)+13}
+  d.opts=o;save();return o;
+}
 function renderToday(){
   const d=new Date();
   $('#date').textContent=d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
   const h=d.getHours();
   $('#greet').textContent=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';
-  const ids=todayBooks();
-  const done=ids.filter(id=>S.read[id]).length;
-  const allRead=ids.length&&ids.every(id=>S.read[id]);
-  $('#todaysub').textContent=!ids.length?'In dit onderwerp heb je alles gelezen. Kies een ander onderwerp; er komen elke week boeken bij.':allRead?'Klaar voor vandaag. Kies gerust nog een onderwerp om verder te lezen.':done?`Je bent op weg: ${done} van ${ids.length} boeken gelezen.`:ids.length<PER[S.len]?`Nog ${ids.length} ${ids.length===1?'boek':'boeken'} in dit onderwerp. Er komen elke week boeken bij.`:'Je leessessie van vandaag staat klaar.';
-  $('#start').hidden=!ids.length;
-  $('#len-kort').setAttribute('aria-pressed',S.len==='kort');
-  $('#len-lang').setAttribute('aria-pressed',S.len==='lang');
-  $('#cardcount').textContent=S.len==='kort'?'3 boeken, ongeveer 15 minuten':'6 boeken, ongeveer 30 minuten';
-  $('#todaylist').innerHTML=ids.map(id=>{const b=BY[id];return `<button class="bk" data-open="${id}">${spine(id)}<span><b>${esc(b[1])}</b><small>${esc(b[2])} · ${esc(CATS[b[3]][0])}</small></span><span class="chk ${S.read[id]?'y':''}" aria-label="${S.read[id]?'gelezen':'nog niet gelezen'}">${S.read[id]?'✓':''}</span></button>`}).join('');
-  $('#start').textContent=allRead?'Lees vandaag nog eens':done?'Verder lezen':'Begin met lezen';
-  const n=streak(),nx=M.find(m=>m[0]>n),pv=[...M].reverse().find(m=>m[0]<=n);
+  const day=S.days[today()]||(S.days[today()]={books:[],done:false});
+  const n=streak(),nx=M.find(m=>m[0]>n),pv=[...M].reverse().find(m=>m[0]<=n),bb=best();
   const from=pv?pv[0]:0;
   $('#streak').className='streak'+(n?'':' zero');
-  $('#streak').innerHTML=`${flame(n)}<div><strong>${n?n+(n===1?' dag':' dagen')+' op rij':'Start je reeks'}</strong><span>${n?(pv?esc(pv[1]):'Op weg naar je eerste badge'):'Lees vandaag en je reeks begint'}</span>${nx?`<div class="nx">Nog ${nx[0]-n} ${nx[0]-n===1?'dag':'dagen'} tot ${esc(nx[1])}</div><div class="pb"><i style="width:${Math.round((n-from)/(nx[0]-from)*100)}%"></i></div>`:''}</div>`;
-  const tp=S.days[today()].topic||'';
-  $('#topics').innerHTML=`<button class="tp mix" data-topic="" aria-pressed="${!tp}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="70" cy="80" r="44" fill="#f5c33b"/><circle cx="130" cy="80" r="44" fill="#ff8a65"/><circle cx="100" cy="130" r="44" fill="#7cc4ff"/></svg><span><b>Verrassing</b><small>Van alles wat</small></span></button>`+Object.entries(CATS).map(([k,v])=>{const a=avail(k);return `<button class="tp" data-topic="${k}" aria-pressed="${tp===k}" style="--c:${v[1]};--d:${DARK[k]}">${art(k,'')}<span><b>${esc(v[0])}</b><small>${a?a+(a===1?' boek':' boeken'):'Alles gelezen'}</small></span></button>`}).join('');
-  $('#s-best').textContent=best();
-  $('#s-books').textContent=Object.keys(S.read).length;
-  $('#s-saved').textContent=S.saved.length;$('#starcount').textContent=S.saved.length;
+  $('#streak').innerHTML=`${flame(n)}<div><strong>${n?n+(n===1?' dag':' dagen')+' op rij':'Start je reeks'}</strong><span>${n?(pv?esc(pv[1]):'Op weg naar je eerste badge'):'Lees vandaag en je reeks begint'}</span>${nx?`<div class="nx">Nog ${nx[0]-n} ${nx[0]-n===1?'dag':'dagen'} tot ${esc(nx[1])}</div><div class="pb"><i style="width:${Math.round((n-from)/(nx[0]-from)*100)}%"></i></div>`:''}${bb?`<div class="bst">Langste reeks: ${bb} ${bb===1?'dag':'dagen'}</div>`:''}</div>`;
+  const o=dayOpts();
+  $('#opts').className='opts'+(pick!==null?' picked':'');
+  $('#opts').innerHTML=`<button class="opt mix" data-topic="" aria-pressed="${pick===''}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="70" cy="80" r="44" fill="#f5c33b"/><circle cx="130" cy="80" r="44" fill="#ff8a65"/><circle cx="100" cy="130" r="44" fill="#7cc4ff"/></svg><b>Verrassing, van alles wat</b></button>`+o.map(k=>`<button class="opt" data-topic="${k}" aria-pressed="${pick===k}" style="--c:${CATS[k][1]};--d:${DARK[k]}">${art(k,'')}<b>${esc(CATS[k][0])}</b></button>`).join('');
+  $('#modes').hidden=pick===null;
+  const ids=day.books.filter(id=>BY[id]);
+  const started=ids.some(id=>S.read[id]),left=ids.filter(id=>!S.read[id]).length;
+  const sub=$('#todaysub');
+  if(day.done&&!left){sub.hidden=false;sub.textContent='Klaar voor vandaag. Zin in meer? Kies gerust nog een onderwerp.'}
+  else sub.hidden=true;
+  $('#start').hidden=!(started&&left&&pick===null);
+  $('#start').textContent=`Verder lezen (nog ${left} ${left===1?'boek':'boeken'})`;
+  $('#starcount').textContent=S.saved.length;
 }
 
 /* ---------- feed ---------- */
@@ -516,7 +532,9 @@ document.addEventListener('click',e=>{
   const gob=e.target.closest('[data-go]');
   if(gob){showView(gob.dataset.go);return}
   const tpb=e.target.closest('[data-topic]');
-  if(tpb){setTopic(tpb.dataset.topic);return}
+  if(tpb){const k=tpb.dataset.topic;pick=pick===k?null:k;renderToday();if(pick!==null)$('#modes').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  const mb=e.target.closest('[data-mode]');
+  if(mb&&pick!==null){S.len=mb.dataset.mode;setTopic(pick);pick=null;renderToday();const ids=todayBooks();save();if(ids.length)openFeed(ids,'day');return}
   const c=e.target.closest('[data-cat]');
   if(c){cat=c.dataset.cat;lim=60;renderChips();renderLib();return}
   if(e.target.closest('#endclose'))closeFeed();
@@ -529,7 +547,6 @@ $('#close').addEventListener('click',closeFeed);
 $('#next').addEventListener('click',()=>{const el=$('#cards');el.scrollBy({top:el.clientHeight})});
 $('#cards').addEventListener('scroll',bar,{passive:true});
 document.addEventListener('keydown',e=>{if(!$('#feed').classList.contains('on')||e.target.tagName==='TEXTAREA')return;const el=$('#cards');if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key===' '){e.preventDefault();el.scrollBy({top:el.clientHeight})}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({top:-el.clientHeight})}if(e.key==='Escape')closeFeed()});
-['kort','lang'].forEach(k=>$('#len-'+k).addEventListener('click',()=>{S.len=k;todayBooks();save();renderToday()}));
 $('#copy').addEventListener('click',()=>{if(LINK)navigator.clipboard?.writeText(LINK).then(()=>{$('#copy').textContent='Gekopieerd'}).catch(()=>{})});
 
 /* ---------- boot ---------- */
