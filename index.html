@@ -56,6 +56,30 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 .stat span{color:var(--mut);font-size:13px}
 .note{font-size:13px;color:var(--mut)}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}.brand img{border-radius:10px}.brand b{display:block;font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.1}.brand small{color:var(--mut);font-size:13px}
+.streak{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--acc);color:#fff;border-radius:20px;padding:16px 18px;margin:14px 0 6px;position:relative;overflow:hidden}
+.streak.zero{background:var(--pane);color:var(--ink);border:1px solid var(--line)}
+.streak svg.fl{display:block;height:auto}
+.streak strong{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(30px,8vw,40px);line-height:1.05}
+.streak span{display:block;font-size:15px;font-weight:600;opacity:.9}
+.streak .nx{margin-top:10px;font-size:13px;font-weight:500;opacity:.9}
+.streak .pb{height:8px;border-radius:99px;background:rgba(255,255,255,.3);margin-top:6px;overflow:hidden}
+.streak.zero .pb{background:var(--line)}
+.streak .pb i{display:block;height:100%;border-radius:99px;background:#fff}
+.streak.zero .pb i{background:var(--acc)}
+.topics{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:minmax(150px,42%);gap:10px;overflow-x:auto;margin:10px -16px 0;padding:2px 16px 6px;scroll-snap-type:x proximity}
+.tp{scroll-snap-align:start;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:3px solid transparent;border-radius:16px;padding:10px;min-height:68px;background:var(--c);color:#141414}
+.tp svg{width:40px;height:40px}
+.tp b{display:block;font-size:14px;line-height:1.2}
+.tp small{font-size:13px;opacity:.75}
+.tp[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.tp.mix{background:#141414;color:#fff}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+.bd{display:grid;justify-items:center;text-align:center;gap:4px;font-size:13px;line-height:1.2}
+.bd svg{width:100%;max-width:72px;height:auto}
+.bd.off{opacity:.35;filter:grayscale(1)}
+.bd small{color:var(--mut)}
+#party{position:fixed;inset:0;z-index:60;pointer-events:none}
+.medal{width:min(46vw,200px);height:auto;display:block;margin:0 auto 18px}
 /* feed */
 #feed{position:fixed;inset:0;z-index:20;background:#111;display:none}
 #feed.on{display:block}
@@ -156,18 +180,21 @@ h2.sec{font-size:24px;margin:22px 0 4px}
   <section class="view today on" id="v-today"><div class="wrap">
     <div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><span><b>Pompedia</b><small id="date">Vandaag</small></span></div>
     <h1 id="greet">Goedemorgen</h1>
-    <p class="sub" id="todaysub">Je leessessie van vandaag staat klaar.</p>
-    <div class="row">
+    <div class="streak" id="streak"></div>
+    <h2 class="sec">Waar heb je vandaag zin in?</h2>
+    <div class="topics" id="topics"></div>
+    <div class="row" style="margin-top:18px">
       <div class="seg" role="group" aria-label="Lengte van de sessie">
         <button id="len-kort" aria-pressed="true">Kwartier</button>
         <button id="len-lang" aria-pressed="false">Half uur</button>
       </div>
       <span class="note" id="cardcount"></span>
     </div>
+    <p class="sub" id="todaysub" style="margin:14px 0 0">Je leessessie van vandaag staat klaar.</p>
     <div class="stack" id="todaylist"></div>
     <button class="go" id="start">Begin met lezen</button>
     <div class="stats">
-      <div class="stat"><strong id="s-streak">0</strong><span>dagen op rij</span></div>
+      <div class="stat"><strong id="s-best">0</strong><span>langste reeks</span></div>
       <div class="stat"><strong id="s-books">0</strong><span>boeken gelezen</span></div>
       <div class="stat"><strong id="s-saved">0</strong><span>kaarten bewaard</span></div>
     </div>
@@ -190,6 +217,8 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 
   <section class="view prog" id="v-prog"><div class="wrap">
     <h1>Voortgang</h1>
+    <h2 class="sec">Je badges</h2>
+    <div class="badges" id="badges"></div>
     <h2 class="sec">Afgelopen week</h2>
     <div class="week" id="week"></div>
     <h2 class="sec">Per onderwerp</h2>
@@ -284,14 +313,31 @@ function todayBooks(){
   const t=today(),n=PER[S.len];
   let d=S.days[t];
   if(!d){d=S.days[t]={books:[],done:false}}
-  const used=new Set();for(const k in S.days)if(k!==t)for(const id of S.days[k].books)used.add(id);
-  for(const id in S.read)used.add(id);
-  const cur=d.books.slice(0,n);
-  for(const id of ORDER){if(cur.length>=n)break;if(!used.has(id)&&!cur.includes(id))cur.push(id)}
-  if(d.done&&cur.length>d.books.length)d.done=false;
+  const tp=d.topic||'';
+  const cur=d.books.filter(id=>BY[id]).slice(0,n);
+  for(const id of ORDER){if(cur.length>=n)break;if(!S.read[id]&&!cur.includes(id)&&(!tp||BY[id][3]===tp))cur.push(id)}
   d.books=cur;
   return cur;
 }
+
+const M=[[3,'Vonk'],[7,'Weekheld'],[14,'Twee weken sterk'],[30,'Maandmeester'],[60,'Gewoontebouwer'],[100,'Centurion'],[180,'Halfjaarheld'],[365,'Jaarlezer']];
+function best(){const k=Object.keys(S.days).filter(x=>S.days[x].done).sort();let b=0,c=0,prev=null;for(const x of k){const d=new Date(x+'T12:00');if(prev){const p=new Date(prev+'T12:00');p.setDate(p.getDate()+1);c=dkey(p)===x?c+1:1}else c=1;b=Math.max(b,c);prev=x}return b}
+function level(n){let l=0;for(const [m] of M)if(n>=m)l++;return l}
+function flame(n){const sz=n?Math.min(54+level(n)*9+n,120):48;const z=!n;return `<svg class="fl" width="${sz}" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4c6 22 32 34 32 66a32 32 0 0 1-64 0c0-14 6-24 14-32 0 10 4 18 10 20C40 40 36 22 50 4z" fill="${z?'var(--line)':'#f5c33b'}" stroke="${z?'var(--mut)':'#141414'}" stroke-width="5" stroke-linejoin="round"/><path d="M50 58c4 12 16 18 16 34a16 16 0 0 1-32 0c0-10 6-14 10-20 0 6 2 9 4 10-2-8-2-16 2-24z" fill="${z?'var(--bg)':'#fff'}" stroke="${z?'var(--mut)':'#141414'}" stroke-width="5" stroke-linejoin="round"/></svg>`}
+function medal(m,i,on){const cols=['#f5c33b','#ff8a65','#7cc4ff','#b8a4ff','#9fe2bf','#ff9ec7','#ffb347','#c6e07a'];const c=cols[i%cols.length];return `<svg viewBox="0 0 100 120" class="${on===2?'medal':''}" aria-hidden="true"><path d="M30 4h16l8 30H38zM70 4H54l-8 30h16z" fill="#141414"/><circle cx="50" cy="74" r="40" fill="${c}" stroke="#141414" stroke-width="5"/><circle cx="50" cy="74" r="29" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="3 6"/><text x="50" y="${m>99?84:86}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="${m>99?26:34}" fill="#141414">${m}</text></svg>`}
+function party(power){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let cv=$('#party');if(!cv){cv=document.createElement('canvas');cv.id='party';document.body.appendChild(cv)}
+  const W=cv.width=innerWidth,H=cv.height=innerHeight,x=cv.getContext('2d');
+  const cols=Object.values(CATS).map(v=>v[1]).concat(['#ff5a36','#ffffff','#141414']);
+  const P=Array.from({length:power},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.55,vx:(Math.random()-.5)*14,vy:-(8+Math.random()*14),r:Math.random()*6.3,s:6+Math.random()*7,c:cols[Math.floor(Math.random()*cols.length)],w:Math.random()*.3}));
+  const t0=performance.now();
+  function f(t){x.clearRect(0,0,W,H);for(const p of P){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.w;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}
+    if(t-t0<3800)requestAnimationFrame(f);else cv.remove()}
+  requestAnimationFrame(f);
+}
+function setTopic(k){const t=today();const d=S.days[t]||(S.days[t]={books:[],done:false});d.topic=k;d.books=d.books.filter(id=>S.read[id]===t);save();renderToday()}
+function avail(k){return ORDER.filter(id=>(!k||BY[id][3]===k)&&!S.read[id]).length}
 
 /* ---------- content ---------- */
 const genP={};
@@ -313,13 +359,21 @@ function renderToday(){
   $('#greet').textContent=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';
   const ids=todayBooks();
   const done=ids.filter(id=>S.read[id]).length;
-  $('#todaysub').textContent=S.days[today()].done?'Klaar voor vandaag. Je mag altijd verder in de bibliotheek.':done?`Je bent op weg: ${done} van ${ids.length} boeken gelezen.`:'Je leessessie van vandaag staat klaar.';
+  const allRead=ids.length&&ids.every(id=>S.read[id]);
+  $('#todaysub').textContent=!ids.length?'In dit onderwerp heb je alles gelezen. Kies een ander onderwerp; er komen elke week boeken bij.':allRead?'Klaar voor vandaag. Kies gerust nog een onderwerp om verder te lezen.':done?`Je bent op weg: ${done} van ${ids.length} boeken gelezen.`:ids.length<PER[S.len]?`Nog ${ids.length} ${ids.length===1?'boek':'boeken'} in dit onderwerp. Er komen elke week boeken bij.`:'Je leessessie van vandaag staat klaar.';
+  $('#start').hidden=!ids.length;
   $('#len-kort').setAttribute('aria-pressed',S.len==='kort');
   $('#len-lang').setAttribute('aria-pressed',S.len==='lang');
   $('#cardcount').textContent=S.len==='kort'?'3 boeken, ongeveer 15 minuten':'6 boeken, ongeveer 30 minuten';
   $('#todaylist').innerHTML=ids.map(id=>{const b=BY[id];return `<button class="bk" data-open="${id}">${spine(id)}<span><b>${esc(b[1])}</b><small>${esc(b[2])} · ${esc(CATS[b[3]][0])}</small></span><span class="chk ${S.read[id]?'y':''}" aria-label="${S.read[id]?'gelezen':'nog niet gelezen'}">${S.read[id]?'✓':''}</span></button>`}).join('');
-  $('#start').textContent=S.days[today()].done?'Lees vandaag nog eens':done?'Verder lezen':'Begin met lezen';
-  $('#s-streak').textContent=streak();
+  $('#start').textContent=allRead?'Lees vandaag nog eens':done?'Verder lezen':'Begin met lezen';
+  const n=streak(),nx=M.find(m=>m[0]>n),pv=[...M].reverse().find(m=>m[0]<=n);
+  const from=pv?pv[0]:0;
+  $('#streak').className='streak'+(n?'':' zero');
+  $('#streak').innerHTML=`${flame(n)}<div><strong>${n?n+(n===1?' dag':' dagen')+' op rij':'Start je reeks'}</strong><span>${n?(pv?esc(pv[1]):'Op weg naar je eerste badge'):'Lees vandaag en je reeks begint'}</span>${nx?`<div class="nx">Nog ${nx[0]-n} ${nx[0]-n===1?'dag':'dagen'} tot ${esc(nx[1])}</div><div class="pb"><i style="width:${Math.round((n-from)/(nx[0]-from)*100)}%"></i></div>`:''}</div>`;
+  const tp=S.days[today()].topic||'';
+  $('#topics').innerHTML=`<button class="tp mix" data-topic="" aria-pressed="${!tp}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="70" cy="80" r="44" fill="#f5c33b"/><circle cx="130" cy="80" r="44" fill="#ff8a65"/><circle cx="100" cy="130" r="44" fill="#7cc4ff"/></svg><span><b>Verrassing</b><small>Van alles wat</small></span></button>`+Object.entries(CATS).map(([k,v])=>{const a=avail(k);return `<button class="tp" data-topic="${k}" aria-pressed="${tp===k}" style="--c:${v[1]};--d:${DARK[k]}">${art(k,'')}<span><b>${esc(v[0])}</b><small>${a?a+(a===1?' boek':' boeken'):'Alles gelezen'}</small></span></button>`}).join('');
+  $('#s-best').textContent=best();
   $('#s-books').textContent=Object.keys(S.read).length;
   $('#s-saved').textContent=S.saved.length;
 }
@@ -366,7 +420,7 @@ function bookCards(id,c){
 }
 function loadingCard(id){const b=BY[id];return `<section class="card wide load" ${sty(id)} data-b="${id}" data-wait="${id}"><div></div><div class="body cv">${cover(id)}<div class="spin"></div><p style="margin-top:16px">De samenvatting van dit boek wordt nu geschreven.</p></div><div></div></section>`}
 function failCard(id){const b=BY[id];return `<section class="card wide load" ${sty(id)} data-b="${id}" data-wait="${id}"><div></div><div class="body cv">${cover(id)}<h2>Binnenkort</h2><p>De samenvatting van dit boek komt nog. Er komen elke week nieuwe boeken bij.</p></div><div></div></section>`}
-function endCard(){return `<section class="card wide" style="--c:#ff5a36;color:#fff" data-final="1"><div></div><div class="body"><h2>Goed bezig.</h2><p id="endtxt">Je sessie van vandaag zit erop.</p><p style="margin-top:22px"><button class="btn" id="endclose" style="background:#fff;color:#141414">Terug naar vandaag</button></p></div><div></div></section>`}
+function endCard(){return `<section class="card wide" style="--c:#ff5a36;color:#fff" data-final="1"><div></div><div class="body" style="text-align:center"><div id="endbadge"></div><h2 id="endtitle">Goed bezig.</h2><p id="endtxt">Je sessie van vandaag zit erop.</p><p style="margin-top:22px"><button class="btn" id="endclose" style="background:#fff;color:#141414">Terug naar vandaag</button></p></div><div></div></section>`}
 
 function openFeed(ids,mode){
   feedIds=ids;feedMode=mode;
@@ -392,7 +446,17 @@ function observe(){
 function bar(){const el=$('#cards');const i=Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight));const cur=cardEls[i];if(!cur){$('#bar').innerHTML='';return}const id=cur.dataset.b;const same=id?cardEls.filter(c=>c.dataset.b===id):[cur];const k=same.indexOf(cur);$('#bar').innerHTML=same.map((_,j)=>`<i class="${j<=k?'y':''}"></i>`).join('')}
 function seen(c){
   if(c.dataset.end){const id=c.dataset.b;if(!S.read[id]){S.read[id]=today();checkDone();save()}}
-  if(c.dataset.final){checkDone();save();const n=streak();$('#endtxt').textContent=n>1?`Je sessie zit erop. Dat is ${n} dagen op rij.`:'Je sessie van vandaag zit erop. Morgen staat er weer een klaar.'}
+  if(c.dataset.final&&!c.dataset.shown){c.dataset.shown=1;checkDone();save();
+    const d=S.days[today()],n=streak(),m=M.findIndex(x=>x[0]===n);
+    const nx=M.find(x=>x[0]>n);
+    if(!d.done){$('#endtitle').textContent='Bijna!';$('#endtxt').textContent='Lees de boeken van vandaag tot het einde, dan telt de dag mee voor je reeks.';$('#endbadge').innerHTML='';return}
+    if(m>=0&&d.done){$('#endbadge').innerHTML=medal(n,m,2);$('#endtitle').textContent='Nieuwe badge: '+M[m][1]+'!';$('#endtxt').textContent=`${n} dagen op rij. Dat is echt een gewoonte aan het worden.`;party(420);return}
+    $('#endbadge').innerHTML=flame(n).replace('class="fl"','class="medal"');
+    const msgs=['Dag 1. Elke reeks begint hier.','Twee dagen op rij. Morgen weer?','Drie keer is scheepsrecht.'];
+    $('#endtitle').textContent=n<=1?'Goed bezig.':n+' dagen op rij!';
+    $('#endtxt').textContent=(n<=3?msgs[Math.max(0,n-1)]:'Je bent lekker bezig.')+(nx?` Nog ${nx[0]-n} ${nx[0]-n===1?'dag':'dagen'} tot je badge ${nx[1]}.`:'');
+    party(Math.min(40+n*14,320));
+  }
 }
 function checkDone(){const d=S.days[today()];if(d&&d.books.length&&d.books.every(id=>S.read[id]))d.done=true}
 function closeFeed(){$('#feed').classList.remove('on');if(io)io.disconnect();renderAll()}
@@ -414,6 +478,7 @@ function renderSaved(){
   $('#savedlist').innerHTML=L.length?L.map(x=>{const b=BY[x.b],c=CONTENT[x.b],k=c&&(x.i<0?['De kern in één zin',c.k]:c.c[x.i]);return `<div class="sv" style="border-left-color:${CATS[b[3]][1]}"><button class="x" data-unsave="${x.b}|${x.i}">Verwijder</button><h3>${esc(k?k[0]:'Kaart')}</h3><p>${esc(k?k[1]:'Deze kaart wordt geladen zodra je het boek opent.')}</p><small>${esc(b[1])} · ${esc(b[2])}</small></div>`}).join(''):'<p class="empty">Tik op het bladwijzertje bij een kaart om hem hier te bewaren.</p>';
 }
 function renderProg(){
+  const bb=best();$('#badges').innerHTML=M.map(([m,nm],i)=>`<div class="bd ${bb>=m?'':'off'}">${medal(m,i)}<b>${esc(nm)}</b><small>${m} dagen</small></div>`).join('');
   const d=new Date();d.setDate(d.getDate()-6);let w='';
   for(let i=0;i<7;i++){const k=dkey(d);w+=`<div class="${(S.days[k]||{}).done?'y':''}" title="${k}">${d.toLocaleDateString('nl-NL',{weekday:'short'}).slice(0,2)}</div>`;d.setDate(d.getDate()+1)}
   $('#week').innerHTML=w;
@@ -442,6 +507,8 @@ document.addEventListener('click',e=>{
   if(u){const [b,i]=u.dataset.unsave.split('|');S.saved=S.saved.filter(x=>!(x.b===b&&x.i===+i));save();renderSaved();renderToday();return}
   const r=e.target.closest('[data-retry]');
   if(r){const id=r.dataset.retry;const w=r.closest('.card');w.outerHTML=loadingCard(id);fill(id);return}
+  const tpb=e.target.closest('[data-topic]');
+  if(tpb){setTopic(tpb.dataset.topic);return}
   const c=e.target.closest('[data-cat]');
   if(c){cat=c.dataset.cat;lim=60;renderChips();renderLib();return}
   if(e.target.closest('#endclose'))closeFeed();
