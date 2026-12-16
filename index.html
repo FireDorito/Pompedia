@@ -103,7 +103,9 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 .today-book small{display:block;font-size:15px;font-weight:600;opacity:.75;margin-top:6px}
 .today-book .facts{justify-content:center;margin-top:12px}
 .today-book .facts span{background:rgba(0,0,0,.1);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
-#start{margin-top:14px}
+#start,#more2{margin-top:14px}
+.today-book .book b{font-size:clamp(15px,4vw,19px);overflow-wrap:normal;hyphens:auto}
+.go.more2{background:var(--ink);color:var(--bg);font-size:16px;padding:0 16px}
 /* feed */
 #feed{position:fixed;inset:0;z-index:20;background:#111;display:none}
 #feed.on{display:block}
@@ -155,6 +157,7 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .facts span{background:rgba(0,0,0,.1);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
 .card textarea{width:100%;min-height:110px;margin-top:16px;border-radius:14px;border:0;padding:14px;font:16px/1.5 Inter,sans-serif;background:rgba(255,255,255,.6);color:#141414}
+.card.deep{background:var(--d);color:#fff}.card.deep .tag{background:rgba(255,255,255,.18)}.card.deep .cap .av{background:var(--c)}.card.deep .steps li::before{background:var(--c);color:#141414}
 .card .btn{border:0;border-radius:14px;background:#141414;color:#fff;min-height:52px;padding:0 20px;font-weight:600}
 #top{position:absolute;left:0;right:0;top:0;z-index:2;padding:max(12px,env(safe-area-inset-top)) 14px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;pointer-events:none}
 #top>*{pointer-events:auto}
@@ -218,6 +221,7 @@ h2.sec{font-size:24px;margin:22px 0 4px}
     <button class="today-book" id="tb" data-start="1"></button>
     <p class="sub" id="todaysub" hidden></p>
     <button class="go" id="start">Begin met lezen</button>
+    <button class="go more2" id="more2" hidden>Nog concentratie over? Lees nog een boek</button>
     <p class="note" id="syncnote">Je voortgang wordt op deze telefoon bewaard.</p>
   </div></section>
 
@@ -291,7 +295,7 @@ const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>dkey(new Date());
 
-let BOOKS=[],BY={},CONTENT={},ORDER=[];
+let BOOKS=[],BY={},CONTENT={},ORDER=[],VD={};
 let S={v:1,len:'kort',days:{},read:{},saved:[],notes:{}};
 let db=null,uid=null,sample=null,saveT=null;
 
@@ -393,18 +397,20 @@ function renderToday(){
   $('#streak').innerHTML=`${flame(n)}<div><strong>${n?n+(n===1?' dag':' dagen')+' op rij':'Start je reeks'}</strong><span>${n?(pv?esc(pv[1]):'Op weg naar je eerste badge'):'Lees vandaag en je reeks begint'}</span>${nx?`<div class="nx">Nog ${nx[0]-n} ${nx[0]-n===1?'dag':'dagen'} tot ${esc(nx[1])}</div><div class="pb"><i style="width:${Math.round((n-from)/(nx[0]-from)*100)}%"></i></div>`:''}${bb?`<div class="bst">Langste reeks: ${bb} ${bb===1?'dag':'dagen'}</div>`:''}</div>`;
   const t=today();
   if(day.topic){day.topic='';day.books=day.books.filter(id=>S.read[id]===t)}
-  S.len='kort';
+  S.len=day.extra?'lang':'kort';
   if(!day.books.some(id=>S.read[id]===t))day.books=[];
-  const ids=todayBooks();const id=ids[0];
+  const ids=todayBooks();const id=ids.find(x=>!S.read[x])||ids[ids.length-1];
   const sub=$('#todaysub');
+  $('#more2').hidden=true;
   if(!id){$('#tb').hidden=true;$('#start').hidden=true;sub.hidden=false;sub.textContent='Je hebt alles gelezen wat er klaarstaat. Morgen staat er een nieuw boek voor je klaar.';}
   else{
     const b=BY[id],c=CONTENT[id]||{};const min=c.v===3?Math.max(5,Math.round((c.w||2000)/170)):5;
     $('#tb').hidden=false;$('#tb').setAttribute('style',`--c:${CATS[b[3]][1]};--d:${DARK[b[3]]}`);
     $('#tb').innerHTML=`${cover(id)}<b>${esc(b[1])}</b><small>${esc(b[2])}</small><div class="facts"><span>${esc(CATS[b[3]][0])}</span><span>ongeveer ${min} minuten</span></div>`;
     const rd=!!S.read[id];
-    sub.hidden=!rd;sub.textContent='Klaar voor vandaag. Morgen staat er een nieuw boek voor je klaar.';
-    $('#start').hidden=false;$('#start').textContent=rd?'Lees nog eens':'Begin met lezen';
+    sub.hidden=!rd;sub.textContent=day.extra?'Twee boeken vandaag, knap gedaan. Morgen staat er een nieuw boek voor je klaar.':(!day.extra&&avail('')?'Klaar voor vandaag. Goed gedaan!':'Klaar voor vandaag. Morgen staat er een nieuw boek voor je klaar.');
+    $('#start').hidden=false;$('#start').textContent=rd?'Lees nog eens':ids.length>1&&S.read[ids[0]]?'Begin aan je tweede boek':'Begin met lezen';
+    $('#more2').hidden=!(rd&&!day.extra&&avail(''));
   }
   $('#starcount').textContent=S.saved.length;
 }
@@ -449,6 +455,16 @@ function deepCards(id,c){
   });
   h+=`<section class="card wide" ${s} data-b="${id}"><div></div><div class="body"><span class="tag">Levenslessen</span><ol class="steps">${c.les.map(([t,x])=>`<li><div><b>${esc(t)}</b><span>${esc(x)}</span></div></li>`).join('')}</ol></div>${capt(id,b[2])}</section>`;
   h+=`<section class="card wide" ${s} data-b="${id}" data-end="1"><div></div><div class="body"><span class="tag">In de praktijk</span><ol class="steps">${c.doe.map(x=>`<li><div><b>${esc(x)}</b></div></li>`).join('')}</ol><p style="margin-top:20px;font-weight:600">${c.vraag.map(esc).join('<br><br>')}</p><textarea data-note="${id}" placeholder="Je gedachten, alleen voor jezelf">${esc(S.notes[id]||'')}</textarea></div><div class="cap" style="opacity:.75">Samenvatting in eigen woorden, geen citaten</div></section>`;
+  if(VD[id]){const v=VD[id],m=Math.max(3,Math.round(v.w/170));h+=`<section class="card wide" ${s} data-b="${id}" data-offer="${id}"><div></div><div class="body">${art(b[3])}<span class="tag">Wil je dieper?</span><h2>De wetenschap achter het boek</h2><p>${esc(v.i)}</p><p style="margin-top:22px"><button class="btn" data-dive="${id}">Ga dieper, ongeveer ${m} minuten</button></p></div><div class="cap" style="opacity:.75">Of swipe verder om af te sluiten</div></section>`}
+  return h;
+}
+function diveCards(id){
+  const b=BY[id],v=VD[id],s=sty(id);let h='';
+  v.ch.forEach((ch,i)=>{
+    h+=`<section class="card wide deep" ${s} data-b="${id}"><div></div><div class="body"><span class="tag">Verdieping · deel ${i+1} van ${v.ch.length}</span><h2 style="font-size:clamp(32px,8.5vw,48px)">${esc(ch.t)}</h2></div>${capt(id,'Verdieping')}</section>`;
+    ch.c.forEach(([t,x],j)=>{h+=`<section class="card deep" ${s} data-b="${id}"><div></div><div class="body"><span class="tag">Verdieping · ${i+1}.${j+1}</span><h2>${esc(t)}</h2><p class="long">${esc(x)}</p></div>${capt(id,ch.t)}${rail(id,5000+i*100+j)}</section>`});
+  });
+  h+=`<section class="card wide deep" ${s} data-b="${id}"><div></div><div class="body"><span class="tag">Bronnen om verder te lezen</span><ol class="steps">${v.src.map(x=>`<li><div><span>${esc(x)}</span></div></li>`).join('')}</ol></div>${capt(id,'Verdieping')}</section>`;
   return h;
 }
 function bookCards(id,c){
@@ -492,7 +508,7 @@ function observe(){
 }
 function bar(){const el=$('#cards');const i=Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight));const cur=cardEls[i];if(!cur){$('#bar').innerHTML='';return}const id=cur.dataset.b;const same=id?cardEls.filter(c=>c.dataset.b===id):[cur];const k=same.indexOf(cur);$('#bar').innerHTML=same.length>16?`<i style="flex:${k+1}" class="y"></i><i style="flex:${same.length-k-1}"></i>`:same.map((_,j)=>`<i class="${j<=k?'y':''}"></i>`).join('')}
 function seen(c){
-  if(c.dataset.end){const id=c.dataset.b;if(!S.read[id]){S.read[id]=today();checkDone();save()}}
+  if(c.dataset.end||c.dataset.offer||c.classList.contains('deep')){const id=c.dataset.b;if(!S.read[id]){S.read[id]=today();checkDone();save()}}
   if(c.dataset.final&&!c.dataset.shown){c.dataset.shown=1;checkDone();save();
     const d=S.days[today()],n=streak(),m=M.findIndex(x=>x[0]===n);
     const nx=M.find(x=>x[0]>n);
@@ -522,7 +538,7 @@ function renderLib(){
 /* ---------- saved & progress ---------- */
 function renderSaved(){
   const L=S.saved.slice().reverse().filter(x=>BY[x.b]);
-  $('#savedlist').innerHTML=L.length?L.map(x=>{const b=BY[x.b],c=CONTENT[x.b],k=c&&(x.i<0?['De kern in één zin',c.k]:c.v===3?(c.ch[Math.floor(x.i/100)]||{c:[]}).c[x.i%100]:c.c[x.i]);return `<div class="sv" style="border-left-color:${CATS[b[3]][1]}"><button class="x" data-unsave="${x.b}|${x.i}">Ster weghalen</button><h3>${esc(k?k[0]:'Kaart')}</h3><p>${esc(k?k[1]:'Deze kaart wordt geladen zodra je het boek opent.')}</p><small>${esc(b[1])} · ${esc(b[2])}</small></div>`}).join(''):'<p class="empty">Tik op het sterretje bij een kaart die je inspireert, dan vind je hem hier terug.</p>';
+  $('#savedlist').innerHTML=L.length?L.map(x=>{const b=BY[x.b],c=CONTENT[x.b],k=c&&(x.i>=5000&&VD[x.b]?(VD[x.b].ch[Math.floor((x.i-5000)/100)]||{c:[]}).c[(x.i-5000)%100]:x.i<0?['De kern in één zin',c.k]:c.v===3?(c.ch[Math.floor(x.i/100)]||{c:[]}).c[x.i%100]:c.c[x.i]);return `<div class="sv" style="border-left-color:${CATS[b[3]][1]}"><button class="x" data-unsave="${x.b}|${x.i}">Ster weghalen</button><h3>${esc(k?k[0]:'Kaart')}</h3><p>${esc(k?k[1]:'Deze kaart wordt geladen zodra je het boek opent.')}</p><small>${esc(b[1])} · ${esc(b[2])}</small></div>`}).join(''):'<p class="empty">Tik op het sterretje bij een kaart die je inspireert, dan vind je hem hier terug.</p>';
 }
 function renderProg(){
   const bb=best();$('#badges').innerHTML=M.map(([m,nm],i)=>`<div class="bd ${bb>=m?'':'off'}">${medal(m,i)}<b>${esc(nm)}</b><small>${m} dagen</small></div>`).join('');
@@ -547,11 +563,13 @@ document.addEventListener('click',e=>{
   const s=e.target.closest('[data-save]');
   if(s){const [b,i]=s.dataset.save.split('|');const n=+i;const k=S.saved.findIndex(x=>x.b===b&&x.i===n);if(k>=0)S.saved.splice(k,1);else S.saved.push({b,i:n,t:Date.now()});s.setAttribute('aria-pressed',k<0);save();$('#starcount').textContent=S.saved.length;return}
   const cpb=e.target.closest('[data-copy]');
-  if(cpb){const [b,i]=cpb.dataset.copy.split('|');const c=CONTENT[b];const t=+i<0?c.k:(c.v===3?c.ch[Math.floor(+i/100)].c[+i%100]:c.c[+i]).join('\n\n');navigator.clipboard?.writeText(t+'\n\n'+BY[b][1]+' · '+BY[b][2]).then(()=>{cpb.setAttribute('aria-pressed','true');setTimeout(()=>cpb.setAttribute('aria-pressed','false'),1200)}).catch(()=>{});return}
+  if(cpb){const [b,i]=cpb.dataset.copy.split('|');const c=CONTENT[b];const t=+i>=5000?VD[b].ch[Math.floor((+i-5000)/100)].c[(+i-5000)%100].join('\n\n'):+i<0?c.k:(c.v===3?c.ch[Math.floor(+i/100)].c[+i%100]:c.c[+i]).join('\n\n');navigator.clipboard?.writeText(t+'\n\n'+BY[b][1]+' · '+BY[b][2]).then(()=>{cpb.setAttribute('aria-pressed','true');setTimeout(()=>cpb.setAttribute('aria-pressed','false'),1200)}).catch(()=>{});return}
   const u=e.target.closest('[data-unsave]');
   if(u){const [b,i]=u.dataset.unsave.split('|');S.saved=S.saved.filter(x=>!(x.b===b&&x.i===+i));save();renderSaved();renderToday();return}
   const r=e.target.closest('[data-retry]');
   if(r){const id=r.dataset.retry;const w=r.closest('.card');w.outerHTML=loadingCard(id);fill(id);return}
+  const dv=e.target.closest('[data-dive]');
+  if(dv){const id=dv.dataset.dive;const offer=dv.closest('.card');if(!offer.dataset.done){offer.dataset.done=1;offer.insertAdjacentHTML('afterend',diveCards(id));observe();dv.textContent='Veel leesplezier';}const nx=offer.nextElementSibling;if(nx)nx.scrollIntoView({behavior:'smooth'});return}
   const gob=e.target.closest('[data-go]');
   if(gob){showView(gob.dataset.go);return}
   const tpb=e.target.closest('[data-topic]');
@@ -567,6 +585,7 @@ $('#q').addEventListener('input',()=>{lim=60;renderLib()});
 $('#more').addEventListener('click',()=>{lim+=100;renderLib()});
 $('#start').addEventListener('click',()=>openFeed(todayBooks(),'day'));
 $('#tb').addEventListener('click',()=>openFeed(todayBooks(),'day'));
+$('#more2').addEventListener('click',()=>{const d=S.days[today()];d.extra=true;S.len='lang';const ids=todayBooks();save();renderToday();openFeed(ids,'day')});
 $('#close').addEventListener('click',closeFeed);
 $('#next').addEventListener('click',()=>{const el=$('#cards');el.scrollBy({top:el.clientHeight})});
 $('#cards').addEventListener('scroll',bar,{passive:true});
@@ -577,7 +596,7 @@ $('#copy').addEventListener('click',()=>{if(LINK)navigator.clipboard?.writeText(
 (async()=>{
   try{
     const [b,c]=await Promise.all([fetch('books.json').then(r=>r.json()),fetch('content.json').then(r=>r.json())]);
-    BOOKS=b;CONTENT=c;for(const x of b)BY[x[0]]=x;
+    BOOKS=b;CONTENT=c;try{VD=await fetch('verdieping.json').then(r=>r.ok?r.json():{})}catch(e){VD={}}for(const x of b)BY[x[0]]=x;
   }catch(e){$('#todaysub').textContent='De boekenlijst kon niet worden geladen. Ververs de pagina.';return}
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('lc-')){const id=k.slice(3);const v=JSON.parse(localStorage.getItem(k));if(BY[id]&&!CONTENT[id]&&v&&v.v===2)CONTENT[id]=v}}}catch(e){}
   buildOrder();renderChips();renderAll();save();
