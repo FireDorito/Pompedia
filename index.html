@@ -166,6 +166,19 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 .unl{display:inline-block;background:#141414;color:#f5c33b;font-weight:700;border-radius:99px;padding:2px 10px;margin-right:6px}
 #toc{position:relative}#toc.lk::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:3px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.3) var(--p,0%))}
 #toc:not(.lk){background:#141414;color:#f5c33b}
+#unl{position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.55);display:none;place-items:center;padding:20px}
+#unl.on{display:grid}
+#unl .up{background:#fff;color:#141414;border-radius:28px;padding:26px 22px 20px;max-width:360px;width:100%;text-align:center;border:4px solid #141414;box-shadow:10px 12px 0 var(--d)}
+#unl .lock{width:120px;height:120px;display:block;margin:-80px auto 6px}
+#unl .ut{display:inline-block;background:#141414;color:#f5c33b;font-weight:700;font-size:13px;border-radius:99px;padding:3px 12px}
+#unl h2{font-size:clamp(28px,8vw,36px);margin:10px 0 8px}
+#unl p{font-size:16px;line-height:1.45;margin:0}
+#unl .pv{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:6px;text-align:left}
+#unl .pv li{background:var(--c);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#unl .ub{display:grid;gap:8px}
+#unl .btn{border:0;border-radius:14px;background:#141414;color:#fff;min-height:50px;font-weight:700;font-size:16px}
+#unl .btn.ghost{background:none;color:#141414;border:2px solid #141414}
+@media (prefers-reduced-motion:no-preference){#unl.on .up{animation:upop .45s cubic-bezier(.2,1.4,.4,1)}#unl.on .sh{animation:shk .6s .35s ease-out both;transform-origin:78px 32px}@keyframes upop{from{transform:scale(.6) rotate(-4deg);opacity:0}}@keyframes shk{from{transform:translateY(8px) rotate(0)}to{transform:translateY(-4px) rotate(18deg)}}}
 #toast{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:6;background:#141414;color:#f5c33b;font-weight:700;padding:12px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;width:max-content;max-width:90%;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -513,7 +526,7 @@ function bookCards(id,c){
 }
 function loadingCard(id){const b=BY[id];return `<section class="card wide load" ${sty(id)} data-b="${id}" data-wait="${id}"><div></div><div class="body cv">${cover(id)}<div class="spin"></div><p style="margin-top:16px">De samenvatting van dit boek wordt nu geschreven.</p></div><div></div></section>`}
 function failCard(id){const b=BY[id];return `<section class="card wide load" ${sty(id)} data-b="${id}" data-wait="${id}"><div></div><div class="body cv">${cover(id)}<h2>Binnenkort</h2><p>De samenvatting van dit boek komt nog. Er komen elke week nieuwe boeken bij.</p></div><div></div></section>`}
-function endCard(){return `<section class="card wide" style="--c:#ff5a36;color:#fff" data-final="1"><div></div><div class="body" style="text-align:center"><div id="endbadge"></div><h2 id="endtitle">Goed bezig.</h2><p id="endtxt">Je sessie van vandaag zit erop.</p><p style="margin-top:22px"><button class="btn" id="endclose" style="background:#fff;color:#141414">Terug naar vandaag</button></p></div><div></div></section>`}
+function endCard(){return `<section class="card wide" style="--c:#ff5a36;color:#fff" data-final="1"><div></div><div class="body" style="text-align:center"><div id="endbadge"></div><h2 id="endtitle">Goed bezig.</h2><p id="endtxt">Je sessie van vandaag zit erop.</p><p style="margin-top:14px;font-size:16px;opacity:.9">Wil je een boek nog eens lezen? De inhoud is nu vrij: tik bovenin op de lijstknop en spring direct naar je favoriete deel.</p><p style="margin-top:22px"><button class="btn" id="endclose" style="background:#fff;color:#141414">Terug naar vandaag</button></p></div><div></div></section>`}
 
 function openFeed(ids,mode){
   feedIds=ids;feedMode=mode;
@@ -538,7 +551,7 @@ function observe(){
 }
 function bar(){const el=$('#cards');const i=Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight));const cur=cardEls[i];if(!cur){$('#bar').innerHTML='';return}const id=cur.dataset.b;const same=id?cardEls.filter(c=>c.dataset.b===id):[cur];const k=same.indexOf(cur);if(id&&!S.read[id]){S.pg=S.pg||{};const f=Math.round((k+1)/same.length*100);if(f>(S.pg[id]||0)){S.pg[id]=f;save()}}tocState(id);$('#bar').innerHTML=same.length>16?`<i style="flex:${k+1}" class="y"></i><i style="flex:${same.length-k-1}"></i>`:same.map((_,j)=>`<i class="${j<=k?'y':''}"></i>`).join('')}
 function seen(c){
-  if(c.dataset.end||c.dataset.offer||c.classList.contains('deep')){const id=c.dataset.b;if(!S.read[id]){S.read[id]=today();toast('Inhoud vrijgespeeld: je kunt nu naar elk deel springen');tocState(id);checkDone();save()}}
+  if(c.dataset.end){const id=c.dataset.b;if(!S.read[id]){S.read[id]=today();unlockPop(id);tocState(id);checkDone();save()}}
   if(c.dataset.final&&!c.dataset.shown){c.dataset.shown=1;checkDone();save();
     const d=S.days[today()],n=streak(),m=M.findIndex(x=>x[0]===n);
     const nx=M.find(x=>x[0]>n);
@@ -552,7 +565,7 @@ function seen(c){
   }
 }
 function checkDone(){const d=S.days[today()];if(d&&d.books.length&&d.books.every(id=>S.read[id]))d.done=true}
-function closeFeed(){$('#tocp').hidden=true;$('#feed').classList.remove('on');if(io)io.disconnect();renderAll()}
+function closeFeed(){$('#tocp').hidden=true;const u=$('#unl');if(u)u.classList.remove('on');$('#feed').classList.remove('on');if(io)io.disconnect();renderAll()}
 
 /* ---------- library ---------- */
 let cat='',lim=60;
@@ -632,7 +645,20 @@ $('#tb').addEventListener('click',()=>openFeed(todayBooks(),'day'));
 $('#more2').addEventListener('click',()=>{const d=S.days[today()];d.extra=true;S.len='lang';const ids=todayBooks();save();renderToday();openFeed(ids,'day')});
 $('#close').addEventListener('click',closeFeed);
 function tocState(id){const t=$('#toc');if(!t)return;const open=id&&S.read[id];t.classList.toggle('lk',!open);t.style.setProperty('--p',(open?100:((S.pg||{})[id]||0))+'%')}
-function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';$('#feed').appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)}
+function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';$('#feed').appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5500)}
+function unlockPop(id){
+  const b=BY[id];const c=CATS[b[3]];
+  const secs=cardEls.filter(x=>x.dataset.b===id&&x.dataset.sec).map(x=>x.dataset.sec).filter(x=>x.startsWith('Deel')).slice(0,3);
+  let p=$('#unl');if(!p){p=document.createElement('div');p.id='unl';$('#feed').appendChild(p)}
+  p.style.setProperty('--c',c[1]);p.style.setProperty('--d',DARK[b[3]]);
+  p.innerHTML=`<div class="up" role="dialog" aria-label="Inhoud vrijgespeeld"><svg class="lock" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--c)"/><path d="M40 54V40a20 20 0 0 1 38-8" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round" class="sh"/><rect x="30" y="54" width="60" height="44" rx="9" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="60" cy="72" r="6" fill="#141414"/><path d="M60 76v10" stroke="#141414" stroke-width="6" stroke-linecap="round"/><path d="M94 22l4-10M104 32l10-4M100 44l10 2" stroke="#141414" stroke-width="5" stroke-linecap="round"/></svg>
+  <span class="ut">Boek uit</span><h2>Inhoud vrijgespeeld!</h2><p>Lees je <b>${esc(b[1])}</b> nog eens? Spring dan via de lijstknop bovenin direct naar je favoriete deel.</p>
+  <ul class="pv">${secs.map(x=>`<li>${esc(x)}</li>`).join('')}<li>…</li></ul>
+  <div class="ub"><button class="btn" id="unlgo">Bekijk de inhoud</button><button class="btn ghost" id="unlx">Lekker, verder</button></div></div>`;
+  p.classList.add('on');party(140);
+  $('#unlgo').onclick=()=>{p.classList.remove('on');openToc()};
+  $('#unlx').onclick=()=>p.classList.remove('on');
+}
 function curCard(){const el=$('#cards');return cardEls[Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight))]}
 function openToc(){
   const cur=curCard();if(!cur)return;const id=cur.dataset.b;if(!id)return;
