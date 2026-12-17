@@ -185,11 +185,19 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 .li em.r{color:var(--acc);font-weight:600}
 .more{margin:14px auto;display:block;border:1px solid var(--line);background:var(--pane);border-radius:12px;min-height:44px;padding:0 18px;font-weight:600}
 /* saved */
-.sv{background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;border-left-width:8px}
-.sv h3{font-size:21px;margin-bottom:6px}
-.sv p{margin:0 0 8px}
-.sv small{color:var(--mut)}
-.sv .x{float:right;border:0;background:none;color:var(--mut);min-height:36px;font-size:13px}
+.svg{margin-top:18px}
+.svh{display:flex;align-items:center;gap:10px;font-size:22px;margin:0 0 8px}
+.svh i{width:14px;height:14px;border-radius:4px}
+.svh span{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--mut)}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;border-bottom:1px solid var(--line)}
+.svb{border:0;background:none;text-align:left;padding:12px 0;display:grid;gap:2px;width:100%}
+.svb b{font-size:16px;line-height:1.3}
+.svb small{color:var(--mut);font-size:13px}
+.svb .ln{font-size:14px;line-height:1.45;opacity:.85;margin-top:2px}
+.sv.open .svb .ln{font-size:16px;opacity:1;margin-top:6px}
+.sv .x{border:0;background:none;width:44px;height:44px;margin-top:6px;display:grid;place-items:center;color:#f5c33b}
+.sv .x svg{width:22px;height:22px;fill:currentColor;stroke:#141414;stroke-width:1}
+#svchips span{opacity:.6;margin-left:2px}
 /* progress */
 .cats{display:grid;gap:8px;margin:10px 0 24px}
 .cat{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
@@ -236,7 +244,8 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 
   <section class="view saved" id="v-saved"><div class="wrap">
     <h1>Inspirerend</h1>
-    <p class="sub">De kaarten die je met een ster hebt gemarkeerd.</p>
+    <p class="sub">De kaarten die je met een ster hebt gemarkeerd. Tik op een kaart om hem helemaal te lezen.</p>
+    <div class="chips" id="svchips"></div>
     <div id="savedlist"></div>
   </div></section>
 
@@ -536,9 +545,19 @@ function renderLib(){
 }
 
 /* ---------- saved & progress ---------- */
+let svCat='',svOpen=null;
+function cardOf(x){const c=CONTENT[x.b];if(!c)return null;return x.i>=5000&&VD[x.b]?(VD[x.b].ch[Math.floor((x.i-5000)/100)]||{c:[]}).c[(x.i-5000)%100]:x.i<0?['De kern in één zin',c.k]:c.v===3?(c.ch[Math.floor(x.i/100)]||{c:[]}).c[x.i%100]:c.c[x.i]}
+function oneLine(t){t=String(t||'');let f=t.split(/(?<=[.!?])\s/)[0];if(f.length>110)f=f.slice(0,f.lastIndexOf(' ',105))+'…';return f}
 function renderSaved(){
-  const L=S.saved.slice().reverse().filter(x=>BY[x.b]);
-  $('#savedlist').innerHTML=L.length?L.map(x=>{const b=BY[x.b],c=CONTENT[x.b],k=c&&(x.i>=5000&&VD[x.b]?(VD[x.b].ch[Math.floor((x.i-5000)/100)]||{c:[]}).c[(x.i-5000)%100]:x.i<0?['De kern in één zin',c.k]:c.v===3?(c.ch[Math.floor(x.i/100)]||{c:[]}).c[x.i%100]:c.c[x.i]);return `<div class="sv" style="border-left-color:${CATS[b[3]][1]}"><button class="x" data-unsave="${x.b}|${x.i}">Ster weghalen</button><h3>${esc(k?k[0]:'Kaart')}</h3><p>${esc(k?k[1]:'Deze kaart wordt geladen zodra je het boek opent.')}</p><small>${esc(b[1])} · ${esc(b[2])}</small></div>`}).join(''):'<p class="empty">Tik op het sterretje bij een kaart die je inspireert, dan vind je hem hier terug.</p>';
+  const L=S.saved.slice().reverse().filter(x=>BY[x.b]&&cardOf(x));
+  if(!L.length){$('#svchips').innerHTML='';$('#savedlist').innerHTML='<p class="empty">Tik op het sterretje bij een kaart die je inspireert, dan vind je hem hier terug.</p>';return}
+  const cats=Object.keys(CATS).filter(k=>L.some(x=>BY[x.b][3]===k));
+  if(svCat&&!cats.includes(svCat))svCat='';
+  $('#svchips').innerHTML=[['','Alles',L.length]].concat(cats.map(k=>[k,CATS[k][0],L.filter(x=>BY[x.b][3]===k).length])).map(([k,n,c])=>`<button data-svcat="${k}" aria-pressed="${k===svCat}">${esc(n)} <span>${c}</span></button>`).join('');
+  $('#savedlist').innerHTML=cats.filter(k=>!svCat||k===svCat).map(k=>{
+    const items=L.filter(x=>BY[x.b][3]===k);
+    return `<section class="svg"><h2 class="svh"><i style="background:${CATS[k][1]}"></i>${esc(CATS[k][0])}<span>${items.length}</span></h2>`+items.map(x=>{const b=BY[x.b],k2=cardOf(x),key=x.b+'|'+x.i,open=svOpen===key;
+      return `<div class="sv${open?' open':''}"><button class="svb" data-svopen="${key}" aria-expanded="${open}"><b>${esc(k2[0])}</b><small>${esc(b[1])} · ${esc(b[2])}</small><span class="ln">${esc(open?k2[1]:oneLine(k2[1]))}</span></button><button class="x" data-unsave="${key}" aria-label="Ster weghalen"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z"/></svg></button></div>`}).join('')+'</section>'}).join('');
 }
 function renderProg(){
   const bb=best();$('#badges').innerHTML=M.map(([m,nm],i)=>`<div class="bd ${bb>=m?'':'off'}">${medal(m,i)}<b>${esc(nm)}</b><small>${m} dagen</small></div>`).join('');
@@ -570,6 +589,10 @@ document.addEventListener('click',e=>{
   if(r){const id=r.dataset.retry;const w=r.closest('.card');w.outerHTML=loadingCard(id);fill(id);return}
   const dv=e.target.closest('[data-dive]');
   if(dv){const id=dv.dataset.dive;const offer=dv.closest('.card');if(!offer.dataset.done){offer.dataset.done=1;offer.insertAdjacentHTML('afterend',diveCards(id));observe();dv.textContent='Veel leesplezier';}const nx=offer.nextElementSibling;if(nx)nx.scrollIntoView({behavior:'smooth'});return}
+  const svo=e.target.closest('[data-svopen]');
+  if(svo){svOpen=svOpen===svo.dataset.svopen?null:svo.dataset.svopen;renderSaved();return}
+  const svc=e.target.closest('[data-svcat]');
+  if(svc){svCat=svc.dataset.svcat;renderSaved();return}
   const gob=e.target.closest('[data-go]');
   if(gob){showView(gob.dataset.go);return}
   const tpb=e.target.closest('[data-topic]');
