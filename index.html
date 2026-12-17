@@ -142,7 +142,17 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 #cards{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
 .card{--c:#f5c33b;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(84px,calc(env(safe-area-inset-top) + 74px)) max(76px,calc(env(safe-area-inset-right) + 70px)) max(24px,calc(env(safe-area-inset-bottom) + 16px)) max(22px,env(safe-area-inset-left));background:var(--c);color:var(--cardink);position:relative;overflow:hidden}
 .card.wide{padding-right:max(22px,env(safe-area-inset-right))}
-.card .body{align-self:center;max-width:600px;width:100%;margin:0 auto;max-height:100%;overflow-y:auto;scrollbar-width:none}
+.card .body{align-self:center;max-width:600px;width:100%;margin:0 auto;max-height:100%;overflow-y:auto;scrollbar-width:none;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.card .body::-webkit-scrollbar{display:none}
+.card .body.fadeb{-webkit-mask-image:linear-gradient(#000 calc(100% - 70px),transparent);mask-image:linear-gradient(#000 calc(100% - 70px),transparent)}
+.morehint{position:absolute;left:50%;bottom:max(70px,calc(env(safe-area-inset-bottom) + 62px));transform:translateX(-50%);background:rgba(20,20,20,.82);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:1}
+.card.hasmore .morehint{opacity:1;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(-50%,4px)}}
+@supports (animation-timeline:view()){
+  .card>.body{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  @keyframes rise{from{opacity:.15;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.card>.body{animation:none!important}.card.hasmore .morehint{animation:none}}
 .card h2{font-size:clamp(28px,7vw,44px);margin-bottom:16px;text-wrap:balance}
 .card p{font-size:clamp(17px,4.4vw,20px);line-height:1.5;margin:0}
 .card p.long{font-size:clamp(16px,4.2vw,19px);line-height:1.55}
@@ -196,14 +206,17 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 .unl{display:inline-block;background:#141414;color:#f5c33b;font-weight:700;border-radius:99px;padding:2px 10px;margin-right:6px}
 #toc{position:relative}
 #vbar{position:absolute;z-index:3;right:0;width:30px;top:calc(max(12px,env(safe-area-inset-top)) + 54px);bottom:max(18px,env(safe-area-inset-bottom));touch-action:none;cursor:grab;transition:opacity .3s}
-#vbar .tr{position:absolute;right:max(6px,env(safe-area-inset-right));top:0;bottom:0;width:6px;border-radius:99px;background:rgba(0,0,0,.18);box-shadow:0 0 0 1px rgba(255,255,255,.2);transition:width .15s}
+#vbar .tr{position:absolute;right:max(6px,env(safe-area-inset-right));top:0;bottom:0;width:6px;border-radius:99px;background:rgba(0,0,0,.18);box-shadow:0 0 0 1px rgba(255,255,255,.2);transition:width .25s cubic-bezier(.2,.9,.25,1.15)}
 #vbar.drag .tr{width:10px}
-#vbar .tr>i{position:absolute;left:0;right:0;top:0;height:var(--p,0%);border-radius:99px;background:#141414;transition:height .12s linear}
+#vbar .tr>i{position:absolute;left:0;right:0;top:0;height:var(--p,0%);border-radius:99px;background:#141414}
 #vbar .tr b{position:absolute;left:-2px;right:-2px;height:2px;border-radius:2px;background:rgba(255,255,255,.8)}
-#vlist{position:absolute;z-index:3;right:40px;top:calc(max(12px,env(safe-area-inset-top)) + 54px);bottom:max(18px,env(safe-area-inset-bottom));width:min(72vw,300px);display:flex;flex-direction:column;justify-content:center;gap:4px;pointer-events:none;opacity:0;transform:translateX(24px);transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1)}
-#vlist.on{opacity:1;transform:none}
-#vlist div{background:rgba(20,20,20,.86);color:rgba(255,255,255,.75);font-size:14px;font-weight:600;line-height:1.25;padding:9px 14px;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .12s,color .12s,transform .12s;transform-origin:right center}
-#vlist div.cur{background:#fff;color:#141414;transform:scale(1.06);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#vlist{position:absolute;z-index:3;right:44px;top:calc(max(12px,env(safe-area-inset-top)) + 54px);bottom:max(18px,env(safe-area-inset-bottom));width:min(72vw,300px);display:flex;flex-direction:column;justify-content:center;gap:4px;pointer-events:none;opacity:0;transition:opacity .25s ease}
+#vlist.on{opacity:1}
+#vlist div{opacity:0;transform:translateX(40px) scale(.96);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.9,.25,1.15),background .2s,color .2s;transition-delay:calc(var(--i,0)*18ms)}
+#vlist.on div{opacity:1;transform:none}
+#vlist.on div.cur{transform:translateX(-10px) scale(1.06);transition-delay:0s}
+#vlist div{background:rgba(20,20,20,.86);color:rgba(255,255,255,.75);font-size:14px;font-weight:600;line-height:1.25;padding:9px 14px;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform-origin:right center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#vlist div.cur{background:#fff;color:#141414;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #vbar.off{opacity:0;pointer-events:none}
 .rail{right:max(34px,env(safe-area-inset-right))!important}
 #toc:not(.lk){background:#141414;color:#f5c33b}
@@ -728,7 +741,7 @@ function observe(){
   if(io)io.disconnect();
   io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)seen(e.target)},{root:$('#cards'),threshold:[.6]});
   cardEls.forEach(c=>io.observe(c));
-  bar();
+  bar();requestAnimationFrame(()=>moreCheck());
 }
 function bar(){const el=$('#cards');const i=Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight));const cur=cardEls[i];if(!cur){$('#bar').innerHTML='';return}const id=cur.dataset.b;const same=id?cardEls.filter(c=>c.dataset.b===id):[cur];const k=same.indexOf(cur);if(id&&!S.read[id]){S.pg=S.pg||{};const f=Math.round((k+1)/same.length*100);if(f>(S.pg[id]||0)){S.pg[id]=f;save()}}tocState(id);{const v=$('#vbar');if(v){v.classList.toggle('off',!id||same.length<2);const fr=el.scrollTop/el.clientHeight-cardEls.indexOf(same[0])+1;v.style.setProperty('--p',Math.max(0,Math.min(100,fr/same.length*100)).toFixed(1)+'%');const ticks=same.map((c,j)=>j>0&&c.dataset.sec?`<b style="top:${(j/same.length*100).toFixed(1)}%"></b>`:'').join('');if(v._t!==ticks){v._t=ticks;v.querySelector('.tr').innerHTML='<i></i>'+ticks}}}$('#bar').innerHTML=same.length>16?`<i style="flex:${k+1}" class="y"></i><i style="flex:${same.length-k-1}"></i>`:same.map((_,j)=>`<i class="${j<=k?'y':''}"></i>`).join('')}
 function seen(c){
@@ -876,19 +889,24 @@ $('#tocx').addEventListener('click',()=>{$('#tocp').hidden=true});
 $('#tocp').addEventListener('click',e=>{if(e.target.id==='tocp'){$('#tocp').hidden=true;return}const b=e.target.closest('[data-toc]');if(b&&!b.disabled){const c=cardEls[+b.dataset.toc];$('#tocp').hidden=true;if(c)c.scrollIntoView()}});
 $('#next').addEventListener('click',()=>{const el=$('#cards');el.scrollBy({top:el.clientHeight})});
 $('#cards').addEventListener('scroll',bar,{passive:true});
-(()=>{const v=$('#vbar');let on=false;
-  function go(e){const el=$('#cards');const r=v.getBoundingClientRect();const f=Math.max(0,Math.min(.999,(e.clientY-r.top)/r.height));
-    const cur=cardEls[Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight))];if(!cur)return;const id=cur.dataset.b;if(!id)return;
-    const same=cardEls.filter(c=>c.dataset.b===id);const t=same[Math.floor(f*same.length)];
-    el.scrollTo({top:cardEls.indexOf(t)*el.clientHeight,behavior:'instant'});
-    const secs=same.filter(c=>c.dataset.sec);let ci=-1;for(const c of same){if(c.dataset.sec)ci++;if(c===t)break}
-    const L=$('#vlist');if(L._b!==id){L._b=id;L.innerHTML=secs.map(c=>`<div>${esc(c.dataset.sec)}</div>`).join('')}
+(()=>{const v=$('#vbar'),L=$('#vlist');let on=false,raf=0,lastE=null,same=[],base=0,id=null;
+  function prep(){const el=$('#cards');const cur=cardEls[Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight))];id=cur&&cur.dataset.b;if(!id)return false;
+    same=cardEls.filter(c=>c.dataset.b===id);base=cardEls.indexOf(same[0]);
+    if(L._b!==id){L._b=id;L.innerHTML=same.filter(c=>c.dataset.sec).map((c,j)=>`<div style="--i:${j}">${esc(c.dataset.sec)}</div>`).join('')}return true}
+  function go(){raf=0;if(!lastE||!id)return;const el=$('#cards');const r=v.getBoundingClientRect();const f=Math.max(0,Math.min(1,(lastE.clientY-r.top)/r.height));
+    const pos=f*(same.length-1);el.scrollTop=(base+pos)*el.clientHeight;
+    const t=same[Math.round(pos)];let ci=-1;for(const c of same){if(c.dataset.sec)ci++;if(c===t)break}
     [...L.children].forEach((d,j)=>d.classList.toggle('cur',j===Math.max(0,ci)))}
-  v.addEventListener('pointerdown',e=>{on=true;v.setPointerCapture(e.pointerId);v.classList.add('drag');$('#vlist').classList.add('on');$('#cards').style.scrollSnapType='none';go(e)});
-  v.addEventListener('pointermove',e=>{if(on)go(e)});
-  const end=()=>{if(!on)return;on=false;v.classList.remove('drag');$('#vlist').classList.remove('on');$('#cards').style.scrollSnapType=''};
+  const q=e=>{lastE=e;if(!raf)raf=requestAnimationFrame(go)};
+  v.addEventListener('pointerdown',e=>{if(!prep())return;on=true;v.setPointerCapture(e.pointerId);v.classList.add('drag');$('#cards').style.scrollSnapType='none';L.classList.add('on');if(navigator.vibrate)navigator.vibrate(8);q(e)});
+  v.addEventListener('pointermove',e=>{if(on)q(e)});
+  const end=()=>{if(!on)return;on=false;v.classList.remove('drag');L.classList.remove('on');const el=$('#cards');const k=Math.round(el.scrollTop/el.clientHeight);
+    el.scrollTo({top:k*el.clientHeight,behavior:'smooth'});setTimeout(()=>{el.style.scrollSnapType=''},420)};
   v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
 })();
+function moreCheck(root){(root||document).querySelectorAll('#cards .card>.body').forEach(b=>{if(b._mc)return;b._mc=1;const c=b.parentElement;
+  const upd=()=>{const m=b.scrollHeight-b.clientHeight-b.scrollTop>8;b.classList.toggle('fadeb',m);c.classList.toggle('hasmore',m&&b.scrollTop<20)};
+  if(b.scrollHeight>b.clientHeight+8){if(!c.querySelector('.morehint'))c.insertAdjacentHTML('beforeend','<span class="morehint">Scroll voor meer tekst</span>');b.addEventListener('scroll',upd,{passive:true});upd()}})}
 document.addEventListener('keydown',e=>{if(!$('#feed').classList.contains('on')||e.target.tagName==='TEXTAREA')return;const el=$('#cards');if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key===' '){e.preventDefault();el.scrollBy({top:el.clientHeight})}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({top:-el.clientHeight})}if(e.key==='Escape')closeFeed()});
 $('#copy').addEventListener('click',()=>{if(LINK)navigator.clipboard?.writeText(LINK).then(()=>{$('#copy').textContent='Gekopieerd'}).catch(()=>{})});
 
