@@ -1,0 +1,20 @@
+# Influence
+I: Robert Cialdini schreef Influence in 1984, na jaren onderzoek in het lab en undercover bij verkopers en fondsenwervers. In 2021 verscheen een herziene editie met een zevende principe: eenheid. Hoe goed staan de zes oorspronkelijke principes er nu voor?
+## Klassieke experimenten
+- De cola van Regan :: In een studie uit 1971 kreeg een deel van de proefpersonen onverwacht een blikje cola van een medewerker, die later loten verkocht. Wie de cola had gekregen, kocht gemiddeld twee keer zoveel loten, zelfs als ze de medewerker niet aardig vonden. Dit is de basis van het principe wederkerigheid. Het effect van een klein cadeau is sindsdien vaak teruggevonden, bijvoorbeeld bij fooien in restaurants na een snoepje bij de rekening.
+- Eerst groot, dan klein :: Cialdini testte zelf in 1975 de 'deur-in-het-gezicht'-techniek. Studenten die eerst gevraagd werden twee jaar lang wekelijks vrijwilligerswerk te doen, en na hun weigering één middag, zeiden veel vaker ja op dat kleine verzoek. Meta-analyses vinden een echt maar bescheiden effect. Dat geldt ook voor het omgekeerde, de 'voet-tussen-de-deur', bekend uit een studie van Freedman en Fraser uit 1966.
+## Sociale bewijskracht in de praktijk
+- Belastingbrieven in Engeland :: Het Britse Behavioural Insights Team stuurde mensen met een belastingachterstand een brief met de zin dat negen op de tien mensen op tijd betalen. Dat verhoogde het aantal betalingen merkbaar, en het effect was sterker als de vergelijking over de eigen woonplaats ging. Het is een van de best gedocumenteerde toepassingen van sociale bewijskracht buiten het lab.
+- Niet alles herhaalt zich netjes :: Een beroemde studie uit 2008 liet zien dat hotelgasten vaker hun handdoek hergebruikten als op een kaartje stond dat de meeste gasten dat deden. Latere pogingen om dit precies te herhalen gaven kleinere of geen effecten. Sociale normen werken dus, maar de exacte formulering en context maken veel uit.
+## Autoriteit en schaarste
+- Milgram, toen en nu :: Cialdini gebruikt Milgrams experimenten uit de jaren zestig als sterkste voorbeeld van autoriteit: twee derde van de deelnemers gaf schokken tot het maximum. Jerry Burger herhaalde het in 2009 veiliger, tot een grens van 150 volt, en vond vergelijkbare percentages. Archiefonderzoek liet wel zien dat Milgram de proefleider soms liet afwijken van het script, en dat veel deelnemers twijfelden of het echt was.
+- Het koekjesblik :: In een studie uit 1975 vonden mensen hetzelfde koekje lekkerder en waardevoller als er nog maar twee in de pot zaten in plaats van tien. Nog sterker werd het effect als de pot net leeg was geraakt doordat anderen ze wilden. Schaarste werkt dus vooral als iets verdwijnt, en als anderen het ook willen.
+## Hoe sterk is beïnvloeding echt?
+- Kleiner dan het lijkt :: Grote meta-analyses van 'nudges' vonden eerst een gemiddeld middelgroot effect. Toen onderzoekers in 2022 corrigeerden voor het feit dat studies zonder resultaat vaak niet gepubliceerd worden, bleef er in veel domeinen weinig over. Cialdini's principes bestaan, maar in het echte leven zijn de effecten meestal klein en hangen ze sterk af van de situatie.
+- Wat je hiermee doet :: Gebruik het boek vooral als herkenningshulp. Merk je dat je haast voelt, iets terug wilt doen of meegaat met de massa, neem dan even afstand. De principes zijn het sterkst als je ze niet ziet aankomen.
+BRON: Regan, D. (1971). Effects of a favor and liking on compliance. Journal of Experimental Social Psychology.
+BRON: Cialdini, R. e.a. (1975). Reciprocal concessions procedure for inducing compliance. Journal of Personality and Social Psychology.
+BRON: Hallsworth, M. e.a. (2017). The behavioralist as tax collector. Journal of Public Economics.
+BRON: Burger, J. (2009). Replicating Milgram. American Psychologist.
+BRON: Worchel, S., Lee, J. & Adewole, A. (1975). Effects of supply and demand on ratings of object value. Journal of Personality and Social Psychology.
+BRON: Maier, M. e.a. (2022). No evidence for nudging after adjusting for publication bias. PNAS.

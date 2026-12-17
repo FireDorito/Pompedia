@@ -1,0 +1,19 @@
+# Atomic Habits
+I: James Clear bouwt in Atomic Habits voort op tientallen jaren onderzoek naar gewoontes, van psychologen als Wendy Wood en Peter Gollwitzer. Veel van zijn adviezen hebben een goede basis. Een paar beroemde beweringen zijn eerder beeldspraak dan wetenschap.
+## Hoe lang duurt een gewoonte?
+- Geen 21 dagen :: Het idee dat een gewoonte in 21 dagen ontstaat, komt uit een boek van een plastisch chirurg uit 1960, niet uit onderzoek. Phillippa Lally volgde in 2009 96 mensen die een nieuwe gewoonte opbouwden, zoals een glas water bij de lunch. Gemiddeld duurde het 66 dagen voordat het automatisch ging, met een spreiding van 18 tot 254 dagen. Eén dag overslaan maakte weinig uit.
+- Het grootste deel van je dag :: Wendy Wood liet deelnemers een paar dagen elk uur noteren wat ze deden en dachten. Ongeveer 43 procent van hun handelingen deden ze bijna elke dag op dezelfde plek, terwijl ze aan iets anders dachten. Dat bevestigt Clears punt: je leven wordt grotendeels gevormd door wat je op de automatische piloot doet.
+## Wat het best werkt
+- Als-dan-plannen :: Clears 'implementatie-intentie' komt van psycholoog Peter Gollwitzer. Een plan in de vorm 'als het half acht is en ik koffie heb, dan lees ik tien minuten' werkt veel beter dan alleen een voornemen. Een meta-analyse van 94 studies vond een middelgroot tot groot effect op het halen van doelen. Gewoontes stapelen is een slimme toepassing hiervan.
+- Omgeving boven wilskracht :: Onderzoek van Wilhelm Hofmann liet zien dat mensen met veel zelfbeheersing niet vaker verleiding weerstaan, maar minder verleiding tegenkomen. Ze richten hun leven zo in dat ze minder hoeven te vechten. Dit ondersteunt Clears advies om slechte gewoontes onzichtbaar en lastig te maken. Het oude idee dat wilskracht een spier is die opraakt, het 'ego-depletie'-effect, bleek in een grote herhaling in 2016 nauwelijks overeind te blijven.
+## Waar het boek vereenvoudigt
+- Eén procent per dag :: Clear rekent voor dat 1 procent beter per dag na een jaar 37 keer beter is. Dat is een mooie metafoor voor geduld, maar zo werkt leren niet. Vooruitgang gaat meestal snel in het begin en vlakt daarna af, met soms plotselinge sprongen. Zie het dus als aanmoediging, niet als voorspelling.
+- Identiteit is lastiger te meten :: Het idee dat je gewoontes beter volhoudt als je ze aan je identiteit koppelt, heeft enige steun. Een bekende studie uit 2011 vond dat de vraag 'een stemmer zijn' meer opkomst gaf dan 'gaan stemmen'. Een grotere herhaling in 2016 vond dat effect niet terug. Het principe is aannemelijk, maar het bewijs is minder hard dan het boek suggereert.
+## Wat je hiermee doet
+- Begin klein en concreet :: De sterkste bevindingen achter het boek zijn ook de eenvoudigste: maak een vast als-dan-plan, koppel het aan een bestaand moment, en haal verleidingen uit je zicht. Verwacht dat het twee maanden duurt, niet drie weken. En als je een dag mist, pak het de volgende dag gewoon weer op.
+BRON: Lally, P. e.a. (2010). How are habits formed. European Journal of Social Psychology.
+BRON: Wood, W., Quinn, J. & Kashy, D. (2002). Habits in everyday life. Journal of Personality and Social Psychology.
+BRON: Gollwitzer, P. & Sheeran, P. (2006). Implementation intentions and goal achievement: a meta-analysis. Advances in Experimental Social Psychology.
+BRON: Hofmann, W. e.a. (2012). Everyday temptations. Journal of Personality and Social Psychology.
+BRON: Hagger, M. e.a. (2016). A multilab preregistered replication of the ego-depletion effect. Perspectives on Psychological Science.
+BRON: Bryan, C. e.a. (2011). Motivating voter turnout by invoking the self. PNAS.

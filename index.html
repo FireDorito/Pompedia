@@ -362,22 +362,6 @@ h2.sec{font-size:24px;margin:22px 0 4px}
     <h2 class="sec">Per onderwerp</h2>
     <div class="cats" id="cats"></div>
     <div class="box">
-      <h3>Elke ochtend een herinnering</h3>
-      <p>Zet een dagelijkse melding op je telefoon en tik daarna op het Pompedia-icoon.</p>
-      <p><b>iPhone</b></p>
-      <ol>
-        <li>Open de app Herinneringen en maak een herinnering 'Pompedia, mijn kwartier'.</li>
-        <li>Zet Datum en Tijd aan, kies 7:45 en zet Herhaal op Dagelijks.</li>
-      </ol>
-      <p><b>Android</b></p>
-      <ol>
-        <li>Open Google Agenda en maak een afspraak 'Pompedia' om 7:45.</li>
-        <li>Zet herhalen op Elke dag en de melding op 0 minuten van tevoren.</li>
-      </ol>
-      <p>Staat Pompedia nog niet op je beginscherm? Open de link hieronder in Safari of Chrome en kies Delen, dan Zet op beginscherm.</p>
-      <div class="url"><input id="link" readonly aria-label="Link naar de app"><button id="copy">Kopieer</button></div>
-    </div>
-    <div class="box">
       <h3>Over de inhoud</h3>
       <p>Alle kaarten zijn samenvattingen in eigen woorden, geen citaten uit de boeken. <span id="contentnote"></span></p>
     </div>
@@ -798,7 +782,7 @@ function renderProg(){
   const r=Object.entries(S.read).sort((a,b)=>a[1]<b[1]?1:-1).filter(x=>BY[x[0]]);
   $('#readlist').innerHTML=r.length?r.map(([id,dt])=>{const b=BY[id];return `<button class="li" data-open="${id}"><i style="background:${CATS[b[3]][1]}"></i><span><b>${esc(b[1])}</b><small>${esc(b[2])}</small></span><em>${esc(new Date(dt+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'}))}</em></button>`}).join(''):'<p class="empty">Nog geen boeken gelezen. Je eerste sessie staat klaar.</p>';
   $('#contentnote').textContent=`Er staan nu ${Object.keys(CONTENT).length} samenvattingen klaar; elke week komen er nieuwe boeken bij. In de bibliotheek zie je welke boeken klaar zijn.`;
-  $('#link').value=LINK||'Open deze app via claude.ai en kopieer de link uit de adresbalk.';
+
 }
 function renderAll(){applyTheme();renderToday();renderLib();renderSaved();renderProg();renderSet()}
 
@@ -906,7 +890,7 @@ function moreCheck(root){(root||document).querySelectorAll('#cards .card>.body')
   const upd=()=>{const m=b.scrollHeight-b.clientHeight-b.scrollTop>8;b.classList.toggle('fadeb',m);c.classList.toggle('hasmore',m&&b.scrollTop<20)};
   if(b.scrollHeight>b.clientHeight+8){if(!c.querySelector('.morehint'))c.insertAdjacentHTML('beforeend','<span class="morehint">Scroll voor meer tekst</span>');b.addEventListener('scroll',upd,{passive:true});upd()}})}
 document.addEventListener('keydown',e=>{if(!$('#feed').classList.contains('on')||e.target.tagName==='TEXTAREA')return;const el=$('#cards');if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key===' '){e.preventDefault();el.scrollBy({top:el.clientHeight})}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({top:-el.clientHeight})}if(e.key==='Escape')closeFeed()});
-$('#copy').addEventListener('click',()=>{if(LINK)navigator.clipboard?.writeText(LINK).then(()=>{$('#copy').textContent='Gekopieerd'}).catch(()=>{})});
+
 
 /* ---------- boot ---------- */
 (async()=>{

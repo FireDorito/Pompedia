@@ -1,0 +1,19 @@
+# Deep Work
+I: Cal Newport schreef Deep Work in 2016 als informaticus, niet als psycholoog. Hij leunt op onderzoek naar aandacht, taakwisseling en oefening. Een deel daarvan is stevig, een ander deel is sindsdien genuanceerd.
+## Wat schakelen kost
+- Aandachtsresidu :: Newport bouwt sterk op het werk van Sophie Leroy. In 2009 liet zij zien dat mensen die een taak onaf laten om aan een nieuwe te beginnen, met hun gedachten nog deels bij de eerste blijven. Ze presteerden daardoor slechter op de tweede taak. Ze noemde dit 'attention residue'. Hoe meer je wisselt, hoe meer van dat residu je meesleept.
+- Onderbrekingen en stress :: Gloria Mark onderzocht kantoorwerkers en vond dat mensen na een onderbreking vaak sneller gaan werken om de tijd in te halen. Het werk raakt dus wel af, maar met meer stress en frustratie. In haar latere metingen bleek de gemiddelde tijd dat mensen op één scherm blijven gedaald tot onder een minuut.
+## De telefoon in de buurt
+- Meldingen uitzetten helpt :: In een experiment van Kostadin Kushlev uit 2016 zetten deelnemers een week hun meldingen aan en een week uit. Met meldingen aan rapporteerden ze meer onoplettendheid en onrust. Het effect was niet enorm, maar wel consistent. Newports advies om meldingen te beperken heeft dus goede steun.
+- Alleen al een telefoon op tafel :: Een veelgeciteerde studie uit 2017 vond dat een telefoon op het bureau het denkvermogen verlaagde, zelfs als hij uit stond. Latere pogingen om dit te herhalen vonden het effect niet of veel kleiner. Het is dus onzeker of een telefoon in zicht op zichzelf schaadt. Het gebruik ervan doet dat zeker wel.
+## Oefenen en topprestaties
+- Bewust oefenen :: Newport verwijst naar Anders Ericsson, die in 1993 liet zien dat de beste violisten veel meer uren gericht hadden geoefend. Een grote meta-analyse uit 2014 van Brooke Macnamara vond dat oefening belangrijk is, maar minder dan gedacht. In spellen als schaken verklaarde het ongeveer een kwart van de verschillen, in muziek een vijfde, in beroepen bijna niets. Diep werk helpt, maar talent, leeftijd en kansen spelen ook mee.
+- Flow :: Mihaly Csikszentmihalyi beschreef vanaf de jaren zeventig 'flow': opgaan in een taak die precies uitdagend genoeg is. Mensen rapporteren in die toestand meer voldoening dan tijdens vrije tijd. Dat ondersteunt Newports punt dat geconcentreerd werk niet alleen productiever is, maar ook prettiger.
+## Wat je hiermee doet
+- Bescherm blokken, niet uren :: De stevigste bevinding is dat wisselen kost. Plan daarom een of twee vaste blokken van 60 tot 90 minuten zonder meldingen, en sluit een taak bewust af voordat je de volgende begint, bijvoorbeeld door op te schrijven waar je bent gebleven. Dat vermindert het residu.
+BRON: Leroy, S. (2009). Why is it so hard to do my work? Organizational Behavior and Human Decision Processes.
+BRON: Mark, G., Gudith, D. & Klocke, U. (2008). The cost of interrupted work. CHI Proceedings.
+BRON: Kushlev, K., Proulx, J. & Dunn, E. (2016). Silence your phones. CHI Proceedings.
+BRON: Ward, A. e.a. (2017). Brain drain. Journal of the Association for Consumer Research.
+BRON: Macnamara, B., Hambrick, D. & Oswald, F. (2014). Deliberate practice and performance. Psychological Science.
+BRON: Csikszentmihalyi, M. (1990). Flow. Harper & Row.

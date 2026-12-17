@@ -1,0 +1,18 @@
+# Zero to One
+I: Peter Thiel gaf in 2012 een college over startups aan Stanford. Student Blake Masters maakte er aantekeningen van, en daaruit groeide dit boek uit 2014. Thiel schrijft als investeerder met sterke meningen. Wat zegt onderzoek over zijn belangrijkste stellingen?
+## De machtswet van investeringen
+- Een paar winnaars betalen alles :: Thiel stelt dat in durfkapitaal een handvol bedrijven bijna al het rendement oplevert. Data van fondsbeleggers als Horsley Bridge en Correlation Ventures bevestigen dit. Ongeveer twee derde van de investeringen levert minder op dan erin ging, terwijl enkele procenten het grootste deel van de winst maken. Dit patroon heet een machtswet.
+- Ook bij gewone bedrijven :: Hendrik Bessembinder liet in 2018 zien dat ook op de beurs een klein deel van de bedrijven bijna alle waardegroei maakt. Van alle Amerikaanse aandelen sinds 1926 was ongeveer vier procent verantwoordelijk voor alle netto winst boven staatsobligaties. Thiels inzicht geldt dus breder dan alleen startups.
+## Monopolie en concurrentie
+- Concurrentie is niet altijd slecht :: Thiel vindt concurrentie iets voor verliezers. Economen zijn genuanceerder. Philippe Aghion en collega's vonden in 2005 een omgekeerde U: bij heel weinig of heel veel concurrentie wordt minder geïnnoveerd, daartussen het meest. Een beetje druk prikkelt, te veel druk laat geen ruimte voor investeringen.
+- Marges zijn gestegen :: Jan De Loecker en collega's berekenden dat de gemiddelde winstmarge van Amerikaanse bedrijven boven hun kosten steeg van ongeveer 21 procent in 1980 naar ongeveer 61 procent in 2016. Thiel ziet zulke marktmacht als beloning voor innovatie. Veel economen zien er ook een probleem in, omdat het kan leiden tot hogere prijzen en minder nieuwe toetreders.
+## Oprichters en hun leeftijd
+- Geen jonge genieën :: Thiel betaalt jonge mensen om te stoppen met studeren en een bedrijf te beginnen. Pierre Azoulay en collega's bekeken in 2020 alle Amerikaanse startups en vonden dat de gemiddelde oprichter van een snelgroeiend bedrijf 45 jaar oud was. Een vijftigjarige had zelfs een grotere kans op een groot succes dan een dertigjarige. Ervaring telt dus meer dan de mythe doet geloven.
+- De meeste nieuwe bedrijven overleven niet :: Volgens het Amerikaanse statistiekbureau stopt ongeveer een vijfde van de nieuwe bedrijven in het eerste jaar, en ongeveer de helft binnen vijf jaar. Thiels nadruk op een uniek 'geheim' en een kleine markt die je kunt domineren, is een poging om aan die statistiek te ontsnappen.
+## Wat je hiermee doet
+- Neem de vraag mee, niet de bravoure :: De sterkste vraag uit het boek is: welke belangrijke waarheid zie jij die weinig anderen zien? Die helpt bij elke carrièrekeuze. Wees wel kritisch op de stelligheid. Thiel schrijft vanuit zijn eigen grote successen, en de bedrijven die het met dezelfde aanpak niet haalden, schrijven geen boeken.
+BRON: Bessembinder, H. (2018). Do stocks outperform Treasury bills? Journal of Financial Economics.
+BRON: Aghion, P. e.a. (2005). Competition and innovation: an inverted-U relationship. Quarterly Journal of Economics.
+BRON: De Loecker, J., Eeckhout, J. & Unger, G. (2020). The rise of market power and the macroeconomic implications. Quarterly Journal of Economics.
+BRON: Azoulay, P. e.a. (2020). Age and high-growth entrepreneurship. American Economic Review: Insights.
+BRON: U.S. Bureau of Labor Statistics, Business Employment Dynamics: establishment survival.
