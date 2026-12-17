@@ -865,11 +865,9 @@ function unlockPop(id){
   let p=$('#unl');if(!p){p=document.createElement('div');p.id='unl';$('#feed').appendChild(p)}
   p.style.setProperty('--c',c[1]);p.style.setProperty('--d',DARK[b[3]]);
   p.innerHTML=`<div class="up" role="dialog" aria-label="Inhoud vrijgespeeld"><svg class="lock" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--c)"/><path d="M40 54V40a20 20 0 0 1 38-8" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round" class="sh"/><rect x="30" y="54" width="60" height="44" rx="9" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="60" cy="72" r="6" fill="#141414"/><path d="M60 76v10" stroke="#141414" stroke-width="6" stroke-linecap="round"/><path d="M94 22l4-10M104 32l10-4M100 44l10 2" stroke="#141414" stroke-width="5" stroke-linecap="round"/></svg>
-  <span class="ut">Boek uit</span><h2>Inhoud vrijgespeeld!</h2><p>Lees je <b>${esc(b[1])}</b> nog eens? Spring dan via de lijstknop bovenin direct naar je favoriete deel.</p>
-  <ul class="pv">${secs.map(x=>`<li>${esc(x)}</li>`).join('')}<li>…</li></ul>
-  <div class="ub"><button class="btn" id="unlgo">Bekijk de inhoud</button><button class="btn ghost" id="unlx">Lekker, verder</button></div></div>`;
+  <span class="ut">Boek uit</span><h2>Inhoud vrijgespeeld!</h2><p>Alle inhoud van <b>${esc(b[1])}</b> is nu vrijgespeeld. Was er een deel dat je raakte? Dan vind je het zo terug: tik op de lijstknop bovenin, of hou de balk rechts vast en schuif naar het deel dat je nog eens wilt lezen.</p>
+  <div class="ub" style="margin-top:18px"><button class="btn" id="unlx">Lekker, verder</button></div></div>`;
   p.classList.add('on');party(140);
-  $('#unlgo').onclick=()=>{p.classList.remove('on');openToc()};
   $('#unlx').onclick=()=>p.classList.remove('on');
 }
 function curCard(){const el=$('#cards');return cardEls[Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight))]}
