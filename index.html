@@ -200,8 +200,10 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 #vbar.drag .tr{width:10px}
 #vbar .tr>i{position:absolute;left:0;right:0;top:0;height:var(--p,0%);border-radius:99px;background:#141414;transition:height .12s linear}
 #vbar .tr b{position:absolute;left:-2px;right:-2px;height:2px;border-radius:2px;background:rgba(255,255,255,.8)}
-#vbar .tip{position:absolute;right:30px;top:var(--p,0%);transform:translateY(-50%);background:#141414;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;padding:6px 10px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .15s}
-#vbar.drag .tip{opacity:1}
+#vlist{position:absolute;z-index:3;right:40px;top:calc(max(12px,env(safe-area-inset-top)) + 54px);bottom:max(18px,env(safe-area-inset-bottom));width:min(72vw,300px);display:flex;flex-direction:column;justify-content:center;gap:4px;pointer-events:none;opacity:0;transform:translateX(24px);transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1)}
+#vlist.on{opacity:1;transform:none}
+#vlist div{background:rgba(20,20,20,.86);color:rgba(255,255,255,.75);font-size:14px;font-weight:600;line-height:1.25;padding:9px 14px;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .12s,color .12s,transform .12s;transform-origin:right center}
+#vlist div.cur{background:#fff;color:#141414;transform:scale(1.06);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #vbar.off{opacity:0;pointer-events:none}
 .rail{right:max(34px,env(safe-area-inset-right))!important}
 #toc:not(.lk){background:#141414;color:#f5c33b}
@@ -410,7 +412,8 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 <div id="rev" hidden role="dialog" aria-label="Herhaling"><div id="revin"></div></div>
 <div id="feed" role="dialog" aria-label="Leeskaarten">
   <div id="top"><button id="close" aria-label="Sluiten">×</button><div id="bar"></div><button id="next" aria-label="Volgende kaart">↓</button><button id="toc" aria-label="Inhoud van dit boek"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button></div>
-  <div id="vbar" aria-hidden="true"><div class="tr"><i></i></div><span class="tip"></span></div>
+  <div id="vbar" aria-hidden="true"><div class="tr"><i></i></div></div>
+  <div id="vlist" aria-hidden="true"></div>
   <div id="tocp" hidden><div class="tocin" role="dialog" aria-label="Inhoud"><div class="toch"><b id="toct">Inhoud</b><button id="tocx" aria-label="Sluit inhoud">×</button></div><p id="tocn" class="tocn"></p><ol id="tocl"></ol></div></div>
   <div id="cards"></div>
 </div>
@@ -878,11 +881,12 @@ $('#cards').addEventListener('scroll',bar,{passive:true});
     const cur=cardEls[Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight))];if(!cur)return;const id=cur.dataset.b;if(!id)return;
     const same=cardEls.filter(c=>c.dataset.b===id);const t=same[Math.floor(f*same.length)];
     el.scrollTo({top:cardEls.indexOf(t)*el.clientHeight,behavior:'instant'});
-    let sec='';for(const c of same){if(c.dataset.sec)sec=c.dataset.sec;if(c===t)break}
-    v.querySelector('.tip').textContent=(sec||'Begin').split(':')[0]}
-  v.addEventListener('pointerdown',e=>{on=true;v.setPointerCapture(e.pointerId);v.classList.add('drag');$('#cards').style.scrollSnapType='none';go(e)});
+    const secs=same.filter(c=>c.dataset.sec);let ci=-1;for(const c of same){if(c.dataset.sec)ci++;if(c===t)break}
+    const L=$('#vlist');if(L._b!==id){L._b=id;L.innerHTML=secs.map(c=>`<div>${esc(c.dataset.sec)}</div>`).join('')}
+    [...L.children].forEach((d,j)=>d.classList.toggle('cur',j===Math.max(0,ci)))}
+  v.addEventListener('pointerdown',e=>{on=true;v.setPointerCapture(e.pointerId);v.classList.add('drag');$('#vlist').classList.add('on');$('#cards').style.scrollSnapType='none';go(e)});
   v.addEventListener('pointermove',e=>{if(on)go(e)});
-  const end=()=>{if(!on)return;on=false;v.classList.remove('drag');$('#cards').style.scrollSnapType=''};
+  const end=()=>{if(!on)return;on=false;v.classList.remove('drag');$('#vlist').classList.remove('on');$('#cards').style.scrollSnapType=''};
   v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
 })();
 document.addEventListener('keydown',e=>{if(!$('#feed').classList.contains('on')||e.target.tagName==='TEXTAREA')return;const el=$('#cards');if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key===' '){e.preventDefault();el.scrollBy({top:el.clientHeight})}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({top:-el.clientHeight})}if(e.key==='Escape')closeFeed()});
