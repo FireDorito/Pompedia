@@ -1,0 +1,43 @@
+name: Ochtendmelding
+on:
+  schedule:
+    - cron: '*/15 4-9 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Nu meteen een testmelding sturen'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: ochtendmelding
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - id: d
+        run: echo "day=$(TZ=Europe/Amsterdam date +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: .sent
+          key: sent-${{ steps.d.outputs.day }}-${{ github.run_id }}
+          restore-keys: sent-${{ steps.d.outputs.day }}-
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund web-push@3
+      - id: s
+        run: node tools/push.mjs
+        env:
+          POMPEDIA_PUSH: ${{ secrets.POMPEDIA_PUSH }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '0' }}
+      - if: steps.s.outputs.sent != '0'
+        uses: actions/cache/save@v4
+        with:
+          path: .sent
+          key: sent-${{ steps.d.outputs.day }}-${{ github.run_id }}
