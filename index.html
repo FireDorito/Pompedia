@@ -317,6 +317,46 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 .seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin:8px 0}
 .seg button{flex:1;border:0;border-radius:9px;background:none;color:var(--ink);min-height:40px;font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:#141414;color:#fff}
+.cal{background:var(--pane);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0 6px}
+.calh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.calh h3{font-size:22px;margin:0}
+.calh small{color:var(--mut);font-size:13px}
+.cst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px}
+.cst div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.cst b{display:block;font-size:22px;font-family:Fraunces,Georgia,serif}
+.cst span{font-size:12px;color:var(--mut)}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+.mo span{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:4px;text-transform:capitalize}
+.mo .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.mo i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.mo i.e{background:none}
+.mo i.f{opacity:.35}
+.mo i.y{background:var(--acc)}
+.mo i.t{outline:2px solid var(--ink);outline-offset:-1px}
+.bdr{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.bdr>div{display:flex;justify-content:space-between;gap:4px;margin-top:8px}
+.bdr span{flex:none;width:34px;display:block}.bdr svg{width:34px;height:auto;display:block}
+.bdr .off{opacity:.3;filter:grayscale(1)}
+.bdr p{margin:0;font-size:14px;color:var(--mut)}
+.shelf{margin-top:10px}
+.plank{display:flex;align-items:flex-end;gap:4px;padding:0 10px;min-height:170px;border-bottom:12px solid #8a6a46;border-radius:0 0 4px 4px;box-shadow:0 10px 0 -4px rgba(0,0,0,.12);margin-bottom:22px;background:linear-gradient(transparent 92%,rgba(0,0,0,.05))}
+.sp{flex:none;width:40px;border:0;border-radius:4px 4px 2px 2px;color:#141414;display:flex;align-items:center;justify-content:center;padding:10px 0;position:relative;box-shadow:inset -4px 0 0 rgba(0,0,0,.12),inset 3px 0 0 rgba(255,255,255,.25);transition:transform .2s cubic-bezier(.2,.9,.25,1.2)}
+.sp:active{transform:translateY(-8px)}
+.sp b{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,Georgia,serif;font-weight:800;font-size:13px;line-height:1.1;max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp em{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:800;background:#141414;color:#f5c33b;border-radius:99px;padding:1px 5px}
+.shelf .empty{padding:20px 10px}
+#bks{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;animation:fd .2s ease}
+.bksin{background:var(--bg);color:var(--ink);width:100%;max-width:560px;max-height:86vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:0 0 max(20px,env(safe-area-inset-bottom));animation:up .32s cubic-bezier(.2,.9,.25,1.05)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fd{from{background:rgba(0,0,0,0)}}
+.bkh{padding:22px 20px 18px;color:#141414;border-radius:24px 24px 0 0;position:relative}
+.bkh h2{margin:6px 0 2px;font-size:28px;line-height:1.1}
+.bkh small{font-size:14px;opacity:.8}
+.bkh .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.15);color:#141414;font-size:22px}
+.bksb{padding:6px 20px}
+.bksb h4{margin:18px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.bksb p{margin:0 0 6px;line-height:1.45}
+.bksb .q{border-left:3px solid var(--acc);padding-left:10px;margin:8px 0}
 .empty{padding:40px 10px;text-align:center;color:var(--mut)}
 </style>
 </head>
@@ -355,20 +395,16 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 
   <section class="view prog" id="v-prog"><div class="wrap">
     <h1>Voortgang</h1>
-    <h2 class="sec">Je badges</h2>
-    <div class="badges" id="badges"></div>
-    <h2 class="sec">Afgelopen week</h2>
-    <div class="week" id="week"></div>
-    <h2 class="sec">Per onderwerp</h2>
-    <div class="cats" id="cats"></div>
-    <div class="box">
+    <div class="cal" id="cal"></div>
+    <h2 class="sec">Je boekenkast</h2>
+    <div class="shelf" id="shelf"></div>
+    <h2 class="sec">Jouw acties</h2>
+    <div id="actlist"></div>
+    <div class="box" style="margin-top:22px">
       <h3>Over de inhoud</h3>
       <p>Alle kaarten zijn samenvattingen in eigen woorden, geen citaten uit de boeken. <span id="contentnote"></span></p>
     </div>
-    <h2 class="sec">Gelezen boeken</h2>
-    <div class="list" id="readlist"></div>
-      <h2 class="sec">Jouw acties</h2>
-    <div id="actlist"></div>
+    <div id="bks" hidden><div class="bksin" role="dialog" aria-label="Boek"></div></div>
 </div></section>
   <section class="view set" id="v-set"><div class="wrap">
     <button class="back" data-go="today">‹ Terug</button>
@@ -773,17 +809,39 @@ function renderSaved(){
 }
 function renderProg(){
   renderActs();
-  const bb=best();$('#badges').innerHTML=M.map(([m,nm],i)=>`<div class="bd ${bb>=m?'':'off'}">${medal(m,i)}<b>${esc(nm)}</b><small>${m} dagen</small></div>`).join('');
-  const d=new Date();d.setDate(d.getDate()-6);let w='';
-  for(let i=0;i<7;i++){const k=dkey(d);w+=`<div class="${(S.days[k]||{}).done?'y':''}" title="${k}">${d.toLocaleDateString('nl-NL',{weekday:'short'}).slice(0,2)}</div>`;d.setDate(d.getDate()+1)}
-  $('#week').innerHTML=w;
-  const tot={},rd={};for(const b of BOOKS){tot[b[3]]=(tot[b[3]]||0)+1;if(S.read[b[0]])rd[b[3]]=(rd[b[3]]||0)+1}
-  $('#cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<div class="cat"><span>${esc(v[0])}</span><span class="t"><i style="width:${Math.max((rd[k]||0)/tot[k]*100,(rd[k]?2:0))}%;background:${v[1]}"></i></span><span>${rd[k]||0}/${tot[k]||0}</span></div>`).join('');
-  const r=Object.entries(S.read).sort((a,b)=>a[1]<b[1]?1:-1).filter(x=>BY[x[0]]);
-  $('#readlist').innerHTML=r.length?r.map(([id,dt])=>{const b=BY[id];return `<button class="li" data-open="${id}"><i style="background:${CATS[b[3]][1]}"></i><span><b>${esc(b[1])}</b><small>${esc(b[2])}</small></span><em>${esc(new Date(dt+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'}))}</em></button>`}).join(''):'<p class="empty">Nog geen boeken gelezen. Je eerste sessie staat klaar.</p>';
-  $('#contentnote').textContent=`Er staan nu ${Object.keys(CONTENT).length} samenvattingen klaar; elke week komen er nieuwe boeken bij. In de bibliotheek zie je welke boeken klaar zijn.`;
-
+  const t=today(),yr=+t.slice(0,4),days=Object.keys(S.days).filter(k=>S.days[k].done);
+  const inYear=days.filter(k=>k.startsWith(yr+'')).length,bb=best(),cur=streak();
+  let mo='';for(let m=0;m<12;m++){const f=new Date(yr,m,1),n=new Date(yr,m+1,0).getDate(),off=(f.getDay()+6)%7;let g='';
+    for(let k=0;k<off;k++)g+='<i class="e"></i>';
+    for(let d=1;d<=n;d++){const k=yr+'-'+pad(m+1)+'-'+pad(d);g+=`<i class="${(S.days[k]||{}).done?'y':''}${k>t?' f':''}${k===t?' t':''}"></i>`}
+    mo+=`<div class="mo"><span>${f.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}</span><div class="g">${g}</div></div>`}
+  const nx=M.find(([m])=>bb<m);
+  $('#cal').innerHTML=`<div class="calh"><h3>${yr}</h3><small>${inYear} ${inYear===1?'leesdag':'leesdagen'}</small></div>
+    <div class="cst"><div><b>${cur}</b><span>huidige reeks</span></div><div><b>${bb}</b><span>langste reeks</span></div><div><b>${Object.keys(S.read).filter(k=>BY[k]).length}</b><span>boeken uit</span></div></div>
+    <div class="months">${mo}</div>
+    <div class="bdr"><p>${nx?`Nog ${nx[0]-Math.max(cur,0)} dagen tot je badge <b>${esc(nx[1])}</b>`:'Alle badges binnen!'}</p><div>${M.map(([m],i)=>`<span class="${bb>=m?'':'off'}" title="${m} dagen">${medal(m,i)}</span>`).join('')}</div></div>`;
+  const r=Object.entries(S.read).filter(x=>BY[x[0]]).sort((a,b)=>a[1]<b[1]?-1:1);
+  const per=Math.max(4,Math.floor((Math.min(innerWidth,720)-52)/44));let sh='';
+  for(let k=0;k<r.length;k+=per)sh+='<div class="plank">'+r.slice(k,k+per).map(([id])=>{const b=BY[id],c=CONTENT[id],w=c&&c.w?c.w:1200,h=Math.round(120+Math.min(40,w/70)),st=S.saved.filter(x=>x.b===id).length;
+    return `<button class="sp" data-bk="${id}" style="height:${h}px;background:${CATS[b[3]][1]}" aria-label="${esc(b[1])}">${st?`<em>★${st}</em>`:''}<b>${esc(b[1])}</b></button>`}).join('')+'</div>';
+  $('#shelf').innerHTML=sh||'<div class="plank" style="min-height:90px;align-items:center;justify-content:center"><p class="empty">Je kast is nog leeg. Elk boek dat je uitleest, krijgt hier een plekje.</p></div>';
+  $('#contentnote').textContent=`Er staan nu ${Object.keys(CONTENT).length} samenvattingen klaar, en elke nacht komen er nieuwe bij.`;
 }
+function openBk(id){
+  const b=BY[id],c=CATS[b[3]],st=S.saved.filter(x=>x.b===id),a=(S.acts||{})[id],nt=S.notes[id],rv=(S.rv||[]).filter(x=>x.b===id);
+  const dt=S.read[id]?new Date(S.read[id]+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):'';
+  const stTxt=st.map(x=>{const t=revText(x);return t?`<p class="q">${esc(Array.isArray(t)?t[0]:t)}</p>`:''}).join('');
+  $('#bks .bksin').innerHTML=`<div class="bkh" style="background:${c[1]}"><button class="x" id="bkx" aria-label="Sluiten">×</button><span class="tag">${esc(c[0])}</span><h2>${esc(b[1])}</h2><small>${esc(b[2])}${dt?' · uitgelezen op '+dt:''}</small></div>
+  <div class="bksb">
+    <h4>Inspirerend</h4>${stTxt||'<p style="color:var(--mut)">Nog geen sterren bij dit boek.</p>'}
+    <h4>Jouw actie</h4><p>${a?esc(a.txt)+' <small style="color:var(--mut)">· '+(a.st==='ok'?'gelukt':a.st==='x'?'losgelaten':'bezig')+'</small>':'<span style="color:var(--mut)">Geen actie gekozen.</span>'}</p>
+    <h4>Herhaling</h4><p>${rv.length?`Nog ${rv.length} ${rv.length===1?'kaart':'kaarten'} in je herhaling, de verste in stap ${Math.max(...rv.map(x=>x.box))+1} van 5.`:S.read[id]?'Alles van dit boek zit erin. Knap!':'Nog niet herhaald.'}</p>
+    ${nt?`<h4>Je gedachten</h4><p>${esc(nt)}</p>`:''}
+    <p style="margin-top:20px"><button class="go" data-open="${id}">Lees opnieuw</button></p>
+  </div>`;
+  $('#bks').hidden=false;
+}
+function closeBk(){$('#bks').hidden=true}
 function renderAll(){applyTheme();renderToday();renderLib();renderSaved();renderProg();renderSet()}
 
 /* ---------- events ---------- */
@@ -791,7 +849,7 @@ function showView(v){document.querySelectorAll('nav button').forEach(x=>x.setAtt
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.v)));
 document.addEventListener('click',e=>{
   const o=e.target.closest('[data-open]');
-  if(o){const id=o.dataset.open;const t=todayBooks();if(t.includes(id)&&o.closest('#todaylist')){openFeed(t,'day');const c=$(`#cards [data-b="${id}"]`);if(c)c.scrollIntoView()}else openFeed([id],'book');return}
+  if(o){closeBk();const id=o.dataset.open;const t=todayBooks();if(t.includes(id)&&o.closest('#todaylist')){openFeed(t,'day');const c=$(`#cards [data-b="${id}"]`);if(c)c.scrollIntoView()}else openFeed([id],'book');return}
   const s=e.target.closest('[data-save]');
   if(s){const [b,i]=s.dataset.save.split('|');const n=+i;const k=S.saved.findIndex(x=>x.b===b&&x.i===n);if(k>=0)S.saved.splice(k,1);else S.saved.push({b,i:n,t:Date.now()});s.setAttribute('aria-pressed',k<0);save();$('#starcount').textContent=S.saved.length;return}
   const cpb=e.target.closest('[data-copy]');
@@ -816,6 +874,8 @@ document.addEventListener('click',e=>{
   const thb=e.target.closest('[data-th]');if(thb){setT().theme=thb.dataset.th;save();applyTheme();renderSet();return}
   if(e.target.closest('#bkdl')){backupDl();return}
   if(e.target.closest('#bkok')&&pendingBk){S=Object.assign({v:1,len:'kort',days:{},read:{},saved:[],notes:{}},pendingBk);pendingBk=null;save();renderAll();$('#bkmsg').textContent='Je voortgang is teruggezet.';return}
+  const bkb=e.target.closest('[data-bk]');if(bkb){openBk(bkb.dataset.bk);return}
+  if(e.target.id==='bks'||e.target.closest('#bkx')){closeBk();return}
   const svo=e.target.closest('[data-svopen]');
   if(svo){svOpen=svOpen===svo.dataset.svopen?null:svo.dataset.svopen;renderSaved();return}
   const svc=e.target.closest('[data-svcat]');
