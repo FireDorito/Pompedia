@@ -195,10 +195,15 @@ nav button[aria-current=true] svg{stroke:var(--acc)}
 .tocn .mtr{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 8px}.tocn .mtr i{display:block;height:100%;background:var(--acc);border-radius:99px}
 .unl{display:inline-block;background:#141414;color:#f5c33b;font-weight:700;border-radius:99px;padding:2px 10px;margin-right:6px}
 #toc{position:relative}
-#vbar{position:absolute;z-index:2;right:max(5px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 54px);bottom:max(18px,env(safe-area-inset-bottom));width:4px;border-radius:99px;background:rgba(0,0,0,.18);box-shadow:0 0 0 1px rgba(255,255,255,.18);pointer-events:none;transition:opacity .3s}
-#vbar>i{position:absolute;left:0;right:0;top:0;height:var(--p,0%);border-radius:99px;background:#141414;transition:height .12s linear}
-#vbar b{position:absolute;left:-2px;right:-2px;height:2px;border-radius:2px;background:rgba(255,255,255,.75)}
-#vbar.off{opacity:0}
+#vbar{position:absolute;z-index:3;right:0;width:30px;top:calc(max(12px,env(safe-area-inset-top)) + 54px);bottom:max(18px,env(safe-area-inset-bottom));touch-action:none;cursor:grab;transition:opacity .3s}
+#vbar .tr{position:absolute;right:max(6px,env(safe-area-inset-right));top:0;bottom:0;width:6px;border-radius:99px;background:rgba(0,0,0,.18);box-shadow:0 0 0 1px rgba(255,255,255,.2);transition:width .15s}
+#vbar.drag .tr{width:10px}
+#vbar .tr>i{position:absolute;left:0;right:0;top:0;height:var(--p,0%);border-radius:99px;background:#141414;transition:height .12s linear}
+#vbar .tr b{position:absolute;left:-2px;right:-2px;height:2px;border-radius:2px;background:rgba(255,255,255,.8)}
+#vbar .tip{position:absolute;right:30px;top:var(--p,0%);transform:translateY(-50%);background:#141414;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;padding:6px 10px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .15s}
+#vbar.drag .tip{opacity:1}
+#vbar.off{opacity:0;pointer-events:none}
+.rail{right:max(34px,env(safe-area-inset-right))!important}
 #toc:not(.lk){background:#141414;color:#f5c33b}
 #unl{position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.55);display:none;place-items:center;padding:20px}
 #unl.on{display:grid}
@@ -405,7 +410,7 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 <div id="rev" hidden role="dialog" aria-label="Herhaling"><div id="revin"></div></div>
 <div id="feed" role="dialog" aria-label="Leeskaarten">
   <div id="top"><button id="close" aria-label="Sluiten">×</button><div id="bar"></div><button id="next" aria-label="Volgende kaart">↓</button><button id="toc" aria-label="Inhoud van dit boek"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button></div>
-  <div id="vbar" aria-hidden="true"><i></i></div>
+  <div id="vbar" aria-hidden="true"><div class="tr"><i></i></div><span class="tip"></span></div>
   <div id="tocp" hidden><div class="tocin" role="dialog" aria-label="Inhoud"><div class="toch"><b id="toct">Inhoud</b><button id="tocx" aria-label="Sluit inhoud">×</button></div><p id="tocn" class="tocn"></p><ol id="tocl"></ol></div></div>
   <div id="cards"></div>
 </div>
@@ -722,7 +727,7 @@ function observe(){
   cardEls.forEach(c=>io.observe(c));
   bar();
 }
-function bar(){const el=$('#cards');const i=Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight));const cur=cardEls[i];if(!cur){$('#bar').innerHTML='';return}const id=cur.dataset.b;const same=id?cardEls.filter(c=>c.dataset.b===id):[cur];const k=same.indexOf(cur);if(id&&!S.read[id]){S.pg=S.pg||{};const f=Math.round((k+1)/same.length*100);if(f>(S.pg[id]||0)){S.pg[id]=f;save()}}tocState(id);{const v=$('#vbar');if(v){v.classList.toggle('off',!id||same.length<2);const fr=el.scrollTop/el.clientHeight-cardEls.indexOf(same[0])+1;v.style.setProperty('--p',Math.max(0,Math.min(100,fr/same.length*100)).toFixed(1)+'%');const ticks=same.map((c,j)=>j>0&&c.dataset.sec?`<b style="top:${(j/same.length*100).toFixed(1)}%"></b>`:'').join('');if(v._t!==ticks){v._t=ticks;v.innerHTML='<i></i>'+ticks}}}$('#bar').innerHTML=same.length>16?`<i style="flex:${k+1}" class="y"></i><i style="flex:${same.length-k-1}"></i>`:same.map((_,j)=>`<i class="${j<=k?'y':''}"></i>`).join('')}
+function bar(){const el=$('#cards');const i=Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight));const cur=cardEls[i];if(!cur){$('#bar').innerHTML='';return}const id=cur.dataset.b;const same=id?cardEls.filter(c=>c.dataset.b===id):[cur];const k=same.indexOf(cur);if(id&&!S.read[id]){S.pg=S.pg||{};const f=Math.round((k+1)/same.length*100);if(f>(S.pg[id]||0)){S.pg[id]=f;save()}}tocState(id);{const v=$('#vbar');if(v){v.classList.toggle('off',!id||same.length<2);const fr=el.scrollTop/el.clientHeight-cardEls.indexOf(same[0])+1;v.style.setProperty('--p',Math.max(0,Math.min(100,fr/same.length*100)).toFixed(1)+'%');const ticks=same.map((c,j)=>j>0&&c.dataset.sec?`<b style="top:${(j/same.length*100).toFixed(1)}%"></b>`:'').join('');if(v._t!==ticks){v._t=ticks;v.querySelector('.tr').innerHTML='<i></i>'+ticks}}}$('#bar').innerHTML=same.length>16?`<i style="flex:${k+1}" class="y"></i><i style="flex:${same.length-k-1}"></i>`:same.map((_,j)=>`<i class="${j<=k?'y':''}"></i>`).join('')}
 function seen(c){
   if(c.dataset.end){const id=c.dataset.b;if(!S.read[id]){S.read[id]=today();queueReview(id);unlockPop(id);tocState(id);checkDone();save()}}
   if(c.dataset.final&&!c.dataset.shown){c.dataset.shown=1;checkDone();save();
@@ -868,6 +873,18 @@ $('#tocx').addEventListener('click',()=>{$('#tocp').hidden=true});
 $('#tocp').addEventListener('click',e=>{if(e.target.id==='tocp'){$('#tocp').hidden=true;return}const b=e.target.closest('[data-toc]');if(b&&!b.disabled){const c=cardEls[+b.dataset.toc];$('#tocp').hidden=true;if(c)c.scrollIntoView()}});
 $('#next').addEventListener('click',()=>{const el=$('#cards');el.scrollBy({top:el.clientHeight})});
 $('#cards').addEventListener('scroll',bar,{passive:true});
+(()=>{const v=$('#vbar');let on=false;
+  function go(e){const el=$('#cards');const r=v.getBoundingClientRect();const f=Math.max(0,Math.min(.999,(e.clientY-r.top)/r.height));
+    const cur=cardEls[Math.min(cardEls.length-1,Math.round(el.scrollTop/el.clientHeight))];if(!cur)return;const id=cur.dataset.b;if(!id)return;
+    const same=cardEls.filter(c=>c.dataset.b===id);const t=same[Math.floor(f*same.length)];
+    el.scrollTo({top:cardEls.indexOf(t)*el.clientHeight,behavior:'instant'});
+    let sec='';for(const c of same){if(c.dataset.sec)sec=c.dataset.sec;if(c===t)break}
+    v.querySelector('.tip').textContent=(sec||'Begin').split(':')[0]}
+  v.addEventListener('pointerdown',e=>{on=true;v.setPointerCapture(e.pointerId);v.classList.add('drag');$('#cards').style.scrollSnapType='none';go(e)});
+  v.addEventListener('pointermove',e=>{if(on)go(e)});
+  const end=()=>{if(!on)return;on=false;v.classList.remove('drag');$('#cards').style.scrollSnapType=''};
+  v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
+})();
 document.addEventListener('keydown',e=>{if(!$('#feed').classList.contains('on')||e.target.tagName==='TEXTAREA')return;const el=$('#cards');if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key===' '){e.preventDefault();el.scrollBy({top:el.clientHeight})}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({top:-el.clientHeight})}if(e.key==='Escape')closeFeed()});
 $('#copy').addEventListener('click',()=>{if(LINK)navigator.clipboard?.writeText(LINK).then(()=>{$('#copy').textContent='Gekopieerd'}).catch(()=>{})});
 
