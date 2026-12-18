@@ -358,6 +358,35 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 .bksb p{margin:0 0 6px;line-height:1.45}
 .bksb .q{border-left:3px solid var(--acc);padding-left:10px;margin:8px 0}
 .empty{padding:40px 10px;text-align:center;color:var(--mut)}
+/* kennismaking */
+#ob{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.obt{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left))}
+.obt button{width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;padding:0 0 4px}
+.obpb{height:6px;border-radius:99px;background:var(--line);overflow:hidden;max-width:420px;width:100%;justify-self:center}
+.obpb i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .35s}
+.obs{overflow-y:auto;padding:8px max(18px,env(safe-area-inset-right)) 20px max(18px,env(safe-area-inset-left))}
+.obs .wrap{max-width:560px}
+.obs h1{font-size:clamp(29px,7.8vw,42px);margin:10px 0 8px;outline:0;text-wrap:balance}
+.obs .sub{margin:0 0 16px}
+.obs .kick{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:#141414;border-radius:99px;padding:4px 14px 4px 5px;font-weight:600;font-size:14px;margin-top:6px}
+.obs .kick svg{width:34px;height:34px;margin:0}
+.obg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.obg button,.obl button{border:2px solid var(--line);background:var(--pane);font-weight:600;line-height:1.25;text-align:left;position:relative;transition:background .15s,border-color .15s;border-radius:16px}
+.obg button{display:grid;grid-template-rows:auto 1fr;gap:8px;align-items:center;padding:11px 12px;font-size:15px;min-height:108px}
+.obg svg{width:44px;height:44px;margin:0}
+.obl{display:grid;gap:10px}
+.obl button{min-height:62px;padding:12px 48px 12px 16px;font-size:17px}
+.obg [aria-pressed=true],.obl [aria-pressed=true]{background:var(--c);border-color:#141414;color:#141414}
+.obg [aria-pressed=true]::after,.obl [aria-pressed=true]::after{content:"✓";position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1}
+.obl [aria-pressed=true]::after{top:calc(50% - 13px)}
+.obs .today-book{cursor:default}
+.obh{min-height:20px;font-size:14px;color:var(--mut);margin:12px 0 0}
+.obf{border-top:1px solid var(--line);background:var(--bg);padding:12px max(18px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.obf .wrap{max-width:560px}
+.obf .go:disabled{background:var(--line);color:var(--mut);cursor:default}
+.obn{display:block;width:100%;min-height:46px;border:0;background:none;font-weight:600;color:var(--mut)}
+@media (prefers-reduced-motion:no-preference){.obs .wrap.in{animation:obin .28s cubic-bezier(.2,.9,.25,1)}.obs .wrap.uit{animation:obuit .28s cubic-bezier(.2,.9,.25,1)}@keyframes obin{from{opacity:0;transform:translateX(28px)}}@keyframes obuit{from{opacity:0;transform:translateX(-28px)}}}
+@media (prefers-reduced-motion:reduce){.obpb i,.obg button,.obl button{transition:none}}
 </style>
 </head>
 <body>
@@ -423,6 +452,11 @@ h2.sec{font-size:24px;margin:22px 0 4px}
       </div>
     </div>
     <div class="box">
+      <h3>Jouw interesses</h3>
+      <p id="inttxt"></p>
+      <div class="bkb"><button class="pill l" id="intedit">Vragen opnieuw beantwoorden</button></div>
+    </div>
+    <div class="box">
       <h3>Thema</h3>
       <div class="seg" id="theme"><button data-th="auto">Automatisch</button><button data-th="light">Licht</button><button data-th="dark">Donker</button></div>
       <p class="note">Automatisch volgt de instelling van je telefoon. Meer thema's volgen later.</p>
@@ -432,6 +466,7 @@ h2.sec{font-size:24px;margin:22px 0 4px}
       <p>Je voortgang staat alleen op deze telefoon. Maak af en toe een back-up, dan raak je je reeks, sterren en acties niet kwijt bij een nieuwe telefoon.</p>
       <div class="bkb"><button class="pill" id="bkdl">Back-up downloaden</button><label class="pill" for="bkin">Back-up terugzetten</label><input type="file" id="bkin" accept=".json,application/json" hidden></div>
       <p class="note" id="bkmsg"></p>
+      <div id="oudbox" hidden><p style="margin-top:10px">Pompedia is op 18 december 2026 voor iedereen opnieuw begonnen. Je reeks, sterren en acties van daarvoor staan nog op deze telefoon.</p><div class="bkb"><button class="pill l" id="oudok">Oude voortgang terughalen</button></div></div>
     </div>
   </div></section>
 </main>
@@ -442,6 +477,11 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 </nav>
 </div>
 
+<div id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="obq">
+  <div class="obt"><button id="obback" aria-label="Vorige vraag">‹</button><div class="obpb" aria-hidden="true"><i id="obp"></i></div><span></span></div>
+  <div class="obs" id="obs"></div>
+  <div class="obf"><div class="wrap"><button class="go" id="obok"></button><button class="obn" id="obno"></button></div></div>
+</div>
 <div id="rev" hidden role="dialog" aria-label="Herhaling"><div id="revin"></div></div>
 <div id="feed" role="dialog" aria-label="Leeskaarten">
   <div id="top"><button id="close" aria-label="Sluiten">×</button><div id="bar"></div><button id="next" aria-label="Volgende kaart">↓</button><button id="toc" aria-label="Inhoud van dit boek"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button></div>
@@ -466,7 +506,11 @@ let BOOKS=[],BY={},CONTENT={},ORDER=[],VD={};
 let S={v:1,len:'kort',days:{},read:{},saved:[],notes:{}};
 let db=null,uid=null,sample=null,saveT=null;
 
-try{const l=JSON.parse(localStorage.getItem('leercurve')||'null');if(l&&l.v)S=Object.assign(S,l)}catch(e){}
+/* Nieuwe start op 18-12-2026: iedereen begint opnieuw, de oude voortgang blijft als kopie op de telefoon. */
+function keepOld(l){try{localStorage.setItem('leercurve-oud',JSON.stringify(l));return true}catch(e){return false}}
+try{const l=JSON.parse(localStorage.getItem('leercurve')||'null');if(!l||!l.v){S.ask=1;S.r=1}
+  else if(!l.r&&keepOld(l)){S.set=l.set;S.rest=l.read||{};S.ask=1;S.r=1}
+  else S=Object.assign(S,l)}catch(e){}
 
 function save(){
   try{localStorage.setItem('leercurve',JSON.stringify(S))}catch(e){}
@@ -491,6 +535,19 @@ function streak(){
   return n;
 }
 
+/* S.rest: boeken die voor de nieuwe start al gelezen waren. Die komen pas weer langs als al het andere op is. */
+let BASE=[];
+function orderFor(prof,base){
+  if(base)BASE=base;
+  const rest=S.rest||{},w=wants(prof),fit=[],oth=[],old=[];
+  for(const id of BASE)(rest[id]?old:w&&fits(w,id)?fit:oth).push(id);
+  if(!w)return oth.concat(old);
+  const lr=Object.keys(S.read).filter(id=>BY[id]).sort((a,b)=>S.read[a]<S.read[b]?1:-1)[0];
+  let l1=lr?BY[lr][3]:'',l2='';const out=[];
+  while(fit.length){let bi=0,bs=-99;fit.forEach((id,i)=>{const c=BY[id][3],x=score(w,id)-(c===l1?4:0)-(c===l2?1.5:0);if(x>bs){bs=x;bi=i}});
+    const id=fit.splice(bi,1)[0];out.push(id);l2=l1;l1=BY[id][3]}
+  return out.concat(oth,old);
+}
 function buildOrder(){
   const per={};for(const b of BOOKS)(per[b[3]]=per[b[3]]||[]).push(b[0]);
   const keys=Object.keys(CATS);
@@ -498,7 +555,7 @@ function buildOrder(){
   for(const k of keys){per[k]=per[k]||[];per[k].sort((a,b)=>((CONTENT[b]||{}).v||0)-((CONTENT[a]||{}).v||0))}
   let i=0,left=true;
   while(left){left=false;for(const k of keys){const id=per[k][i];if(id){left=true;(CONTENT[id]?first:rest).push(id)}}i++}
-  ORDER=first;
+  ORDER=orderFor(S.prof,first);
 }
 function todayBooks(){
   const t=today(),n=PER[S.len];
@@ -591,7 +648,9 @@ function backupIn(f){
 function setT(){return S.set||(S.set={notif:false,time:'07:30',theme:'auto'})}
 function applyTheme(){const t=setT().theme;document.documentElement.style.colorScheme=t==='auto'?'light dark':t}
 function renderSet(){
-  const st=setT();const sel=$('#nft');
+  const st=setT();const sel=$('#nft');const w=wants(S.prof);
+  $('#inttxt').textContent=w?'Je krijgt vooral boeken over '+enLijst(topCats(w))+'.':'Je hebt geen voorkeur opgegeven. Je krijgt boeken uit alle onderwerpen.';
+  let oud=null;try{oud=localStorage.getItem('leercurve-oud')}catch(e){}$('#oudbox').hidden=!oud;
   if(!sel.options.length){for(let h=6;h<=10;h++)for(const m of ['00','30']){const v=String(h).padStart(2,'0')+':'+m;sel.add(new Option(v,v))}}
   sel.value=st.time;$('#nfon').checked=!!st.notif;$('#nftrow').hidden=!st.notif;
   document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===st.theme));
@@ -618,6 +677,81 @@ async function pushSub(){
   st.sub=x.toJSON();save();
 }
 function pushCode(){const st=setT();return btoa(JSON.stringify({s:st.sub,t:st.time,k:st.vk.pub,p:st.vk.priv}))}
+
+/* ---------- kennismaking en interesses ---------- */
+/* Elk antwoord: [label, tekst, [onderwerpen, belangrijkste eerst]]. De labels staan ook bij de boeken (regel T: in samenvattingen/). */
+const TH={
+rust:{n:'Rustiger in mijn hoofd',c:'psy',q:'Wat zou jou het meeste rust geven?',o:[['piekeren','Minder piekeren',['psy','filo']],['tegenslag','Beter omgaan met tegenslag',['filo','psy']],['stress','Minder stress voelen',['gez','psy']],['zin','Weten wat echt belangrijk is',['filo','zelf']]]},
+geld:{n:'Meer grip op mijn geld',c:'geld',q:'Wat wil je met je geld?',o:[['beleggen','Leren beleggen',['geld']],['geldgedrag','Er slimmer en rustiger mee omgaan',['geld','psy']],['vermogen','Op termijn financieel vrij zijn',['geld']],['economie','Snappen waarom alles zo duur is',['eco','geld']]]},
+werk:{n:'Verder komen in mijn werk',c:'prod',q:'Waar wil je beter in worden?',o:[['focus','Geconcentreerd werken',['prod']],['leiden','Leidinggeven',['lead']],['overtuigen','Overtuigen en onderhandelen',['com','psy']],['leren','Sneller iets nieuws leren',['prod','psy']]]},
+start:{n:'Iets voor mezelf beginnen',c:'biz',q:'Hoe ver ben je?',o:[['idee','Ik droom er nog van',['biz','zelf']],['proberen','Ik heb een idee en wil het testen',['biz']],['groeien','Ik heb al een bedrijf',['biz','lead']],['bedrijf','Vertel me eerst hoe anderen het deden',['biz','lead']]]},
+mens:{n:'Beter omgaan met mensen',c:'com',q:'Met wie mag het soepeler lopen?',o:[['liefde','Mijn partner',['com','psy']],['gesprek','Collega\'s en lastige gesprekken',['com','lead']],['contact','Nieuwe mensen en vrienden',['com','zelf']],['zelfkennis','Eerst maar eens met mezelf',['psy','zelf']]]},
+lijf:{n:'Fitter en meer energie',c:'gez',q:'Waar begin je het liefst?',o:[['slaap','Beter slapen',['gez']],['voeding','Beter eten',['gez']],['gezond','Langer gezond blijven',['gez']],['stress','Minder stress in mijn lijf',['gez','psy']]]},
+wereld:{n:'Snappen hoe de wereld werkt',c:'wet',q:'Waar kun jij uren over lezen?',o:[['geschiedenis','Hoe we hier gekomen zijn',['ges','wet']],['natuur','Natuur, heelal en het leven',['wet']],['denken','Waarom mensen doen wat ze doen',['psy','wet']],['macht','Macht, geld en politiek',['ges','eco']]]},
+groei:{n:'Meer uit mezelf halen',c:'zelf',q:'Wat lukt je nu nog niet zo goed?',o:[['gewoontes','Volhouden waar ik aan begin',['zelf','psy']],['kiezen','Kiezen en nee zeggen',['zelf','prod']],['durven','Meer durven',['psy','zelf']],['tijd','Tijd overhouden',['prod','zelf']]]}
+};
+const ST=[['verhaal','Een goed verhaal dat je meesleept'],['praktisch','Tips die ik vandaag nog kan gebruiken'],['diep','Een idee om lang over na te denken'],['onderzoek','Verrassende feiten en experimenten']];
+function wants(p){
+  if(!p||!p.th||!p.th.length)return null;
+  const w={c:{},t:new Set(),s:p.s};
+  for(const k of p.th)if(TH[k])for(const o of TH[k].o)if((p.a[k]||[]).includes(o[0])){w.t.add(o[0]);o[2].forEach((c,i)=>w.c[c]=(w.c[c]||0)+(i?1:2))}
+  return w.t.size?w:null;
+}
+function tags(id){return (CONTENT[id]||{}).t||[]}
+function fits(w,id){return !!w.c[BY[id][3]]||tags(id).some(t=>w.t.has(t))}
+function score(w,id){const t=tags(id);return t.filter(x=>w.t.has(x)).length*3+Math.min(3,w.c[BY[id][3]]||0)+(t.includes(w.s)?1.5:0)-((CONTENT[id]||{}).v===3?0:2)}
+function topCats(w){return Object.keys(w.c).sort((a,b)=>w.c[b]-w.c[a]).slice(0,4).map(k=>CATS[k][0].toLowerCase())}
+function enLijst(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' en '+a[a.length-1]}
+
+let ob=null;
+function openInt(first){
+  const p=S.prof||{};ob={first,i:0,th:[...(p.th||[])],a:JSON.parse(JSON.stringify(p.a||{})),s:p.s||''};
+  $('#ob').hidden=false;$('#app').inert=true;drawOb('in');
+}
+function obSteps(){return ['start',...ob.th,'stijl','klaar']}
+function obRow(k,t,on){return `<button data-ob="${k}" aria-pressed="${on}">${esc(t)}</button>`}
+function drawOb(dir){
+  const L=obSteps(),st=L[ob.i],el=$('#obs');let h='',c=TH[st]?TH[st].c:'';
+  if(st==='start')h=(ob.first?'<div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><span><b>Pompedia</b><small>Elke dag een kwartier slimmer</small></span></div>':'')
+    +`<h1 id="obq" tabindex="-1">Waar ben je mee bezig?</h1><p class="sub">Kies er één, twee of drie. Dan zoek ik er boeken bij.</p><div class="obg">`
+    +Object.entries(TH).map(([k,v])=>`<button data-ob="${k}" aria-pressed="${ob.th.includes(k)}" style="--c:${CATS[v.c][1]};--d:${DARK[v.c]}">${art(v.c,'',1)}<span>${esc(v.n)}</span></button>`).join('')+'</div>';
+  else if(st==='stijl')h=`<h1 id="obq" tabindex="-1">Je hebt een kwartier. Waar heb je zin in?</h1><p class="sub">Kies wat je het meest aanspreekt.</p><div class="obl" style="--c:#f5c33b">${ST.map(o=>obRow(o[0],o[1],ob.s===o[0])).join('')}</div>`;
+  else if(st==='klaar'){
+    const p={th:ob.th,a:ob.a,s:ob.s},w=wants(p),id=orderFor(p).find(x=>!S.read[x]);
+    h=`<h1 id="obq" tabindex="-1">Dit past bij jou</h1><p class="sub">Je krijgt vooral boeken over ${esc(enLijst(topCats(w)))}.</p>`;
+    if(id){const b=BY[id];h+=`<div class="today-book" ${sty(id)}>${cover(id)}<b>${esc(b[1])}</b><small>${esc(b[2])}</small><div class="facts"><span>${ob.first?'Je eerste boek':'Je volgende boek'}</span></div></div>`}
+  }else h=`<span class="kick" style="--c:${CATS[c][1]};--d:${DARK[c]}">${art(c)}${esc(TH[st].n)}</span><h1 id="obq" tabindex="-1">${esc(TH[st].q)}</h1><p class="sub">Kies wat past. Meer dan één mag.</p><div class="obl" style="--c:${CATS[c][1]}">${TH[st].o.map(o=>obRow(o[0],o[1],(ob.a[st]||[]).includes(o[0]))).join('')}</div>`;
+  el.innerHTML=`<div class="wrap ${dir||''}">${h}<p class="obh" id="obhint" role="status"></p></div>`;el.scrollTop=0;
+  obFoot();$('#obq').focus({preventScroll:true});
+}
+function obFoot(){
+  const L=obSteps(),st=L[ob.i],ok=st==='start'?ob.th.length:st==='stijl'?ob.s:st==='klaar'?1:(ob.a[st]||[]).length;
+  $('#obok').disabled=!ok;$('#obok').textContent=st==='klaar'?(ob.first?'Begin met Pompedia':'Opslaan'):'Verder';
+  $('#obback').style.visibility=ob.i?'visible':'hidden';
+  $('#obno').textContent=st==='start'?(ob.first?'Weet ik nog niet, verras me':'Annuleren'):st==='klaar'?'Toch iets anders kiezen':'';
+  $('#obno').style.visibility=$('#obno').textContent?'visible':'hidden';
+  $('#obp').style.width=(ob.i?Math.round((ob.i+1)/L.length*100):15)+'%';
+}
+function obTap(k,b){
+  const st=obSteps()[ob.i];$('#obhint').textContent='';
+  if(st==='stijl'){ob.s=k;document.querySelectorAll('#obs [data-ob]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ob===k));obFoot();return}
+  const A=st==='start'?ob.th:(ob.a[st]=ob.a[st]||[]),i=A.indexOf(k);
+  if(i>=0)A.splice(i,1);else if(st==='start'&&A.length>2){$('#obhint').textContent='Drie is genoeg om mee te beginnen. Tik er eerst één weg.';$('#obhint').scrollIntoView({block:'nearest'});return}else A.push(k);
+  b.setAttribute('aria-pressed',i<0);obFoot();
+}
+function obGo(n){if(n<0&&!ob.i)return;if(n>0&&ob.i===obSteps().length-1){closeInt({th:ob.th,a:Object.fromEntries(ob.th.map(k=>[k,ob.a[k]])),s:ob.s});return}ob.i+=n;drawOb(n>0?'in':'uit')}
+function closeInt(p){
+  if(p){S.prof=p;delete S.ask;const d=S.days[today()];if(d&&!d.books.some(id=>S.read[id]===today()))d.books=[];buildOrder();renderAll();save();if(!ob.first)showView('today')}
+  $('#ob').hidden=true;$('#app').inert=false;
+}
+/* Voortgang van voor de nieuwe start weer samenvoegen met die van nu. */
+function oudTerug(){
+  let o;try{o=JSON.parse(localStorage.getItem('leercurve-oud'))}catch(e){}
+  if(!o||!o.v)return;
+  merge(o);S.acts=Object.assign({},o.acts,S.acts);S.rv=(S.rv||[]).concat((o.rv||[]).filter(x=>!(S.rv||[]).some(y=>y.b===x.b)));S.pg=Object.assign({},o.pg,S.pg);
+  try{localStorage.removeItem('leercurve-oud')}catch(e){}
+  buildOrder();renderAll();save();$('#bkmsg').textContent='Je oude voortgang is weer terug.';
+}
 
 /* ---------- content ---------- */
 const genP={};
@@ -654,7 +788,7 @@ function renderToday(){
   const t=today();
   if(day.topic){day.topic='';day.books=day.books.filter(id=>S.read[id]===t)}
   S.len=day.extra?'lang':'kort';
-  if(!day.books.some(id=>S.read[id]===t))day.books=[];
+  if(!day.books.some(id=>S.read[id]===t||((S.pg||{})[id]>0&&!S.read[id])))day.books=[];
   const ids=todayBooks();const id=ids.find(x=>!S.read[x])||ids[ids.length-1];
   const sub=$('#todaysub');
   $('#more2').hidden=true;
@@ -664,7 +798,8 @@ function renderToday(){
     $('#tb').hidden=false;$('#tb').setAttribute('style',`--c:${CATS[b[3]][1]};--d:${DARK[b[3]]}`);
     $('#tb').innerHTML=`${cover(id)}<b>${esc(b[1])}</b><small>${esc(b[2])}</small><div class="facts"><span>${esc(CATS[b[3]][0])}</span><span>ongeveer ${min} minuten</span></div>`;
     const rd=!!S.read[id];
-    sub.hidden=!rd;sub.textContent=day.extra?'Twee boeken vandaag, knap gedaan. Morgen staat er een nieuw boek voor je klaar.':(!day.extra&&avail('')?'Klaar voor vandaag. Goed gedaan!':'Klaar voor vandaag. Morgen staat er een nieuw boek voor je klaar.');
+    const w=wants(S.prof),anders=!rd&&w&&!fits(w,id);
+    sub.hidden=!rd&&!anders;sub.textContent=anders?'Alles wat klaarstaat over jouw interesses heb je gelezen. Daarom vandaag eens iets anders.':day.extra?'Twee boeken vandaag, knap gedaan. Morgen staat er een nieuw boek voor je klaar.':(!day.extra&&avail('')?'Klaar voor vandaag. Goed gedaan!':'Klaar voor vandaag. Morgen staat er een nieuw boek voor je klaar.');
     $('#start').hidden=false;$('#start').textContent=rd?'Lees nog eens':ids.length>1&&S.read[ids[0]]?'Begin aan je tweede boek':'Begin met lezen';
     $('#more2').hidden=!(rd&&!day.extra&&avail(''));
   }
@@ -871,9 +1006,15 @@ document.addEventListener('click',e=>{
     if(S.acts[id])toast('Gekozen! Over een week vraag ik hoe het ging.');return}
   const cib=e.target.closest('[data-ci]');
   if(cib){const [id,v]=cib.dataset.ci.split('|');const a=S.acts[id];if(v==='later')a.d=today();else a.st=v;save();if(v==='ok')party(120);renderToday();renderActs();return}
+  const obb=e.target.closest('[data-ob]');if(obb){obTap(obb.dataset.ob,obb);return}
+  if(e.target.closest('#intedit')){openInt(false);return}
+  if(e.target.closest('#oudok')){oudTerug();return}
+  if(e.target.closest('#obok')){obGo(1);return}
+  if(e.target.closest('#obback')){obGo(-1);return}
+  if(e.target.closest('#obno')){if(ob.i){ob.i=0;drawOb('uit')}else closeInt(ob.first?{}:null);return}
   const thb=e.target.closest('[data-th]');if(thb){setT().theme=thb.dataset.th;save();applyTheme();renderSet();return}
   if(e.target.closest('#bkdl')){backupDl();return}
-  if(e.target.closest('#bkok')&&pendingBk){S=Object.assign({v:1,len:'kort',days:{},read:{},saved:[],notes:{}},pendingBk);pendingBk=null;save();renderAll();$('#bkmsg').textContent='Je voortgang is teruggezet.';return}
+  if(e.target.closest('#bkok')&&pendingBk){S=Object.assign({v:1,len:'kort',days:{},read:{},saved:[],notes:{},prof:S.prof},pendingBk,{r:1});delete S.ask;pendingBk=null;buildOrder();save();renderAll();$('#bkmsg').textContent='Je voortgang is teruggezet.';return}
   const bkb=e.target.closest('[data-bk]');if(bkb){openBk(bkb.dataset.bk);return}
   if(e.target.id==='bks'||e.target.closest('#bkx')){closeBk();return}
   const svo=e.target.closest('[data-svopen]');
@@ -949,6 +1090,7 @@ $('#cards').addEventListener('scroll',bar,{passive:true});
 function moreCheck(root){(root||document).querySelectorAll('#cards .card>.body').forEach(b=>{if(b._mc)return;b._mc=1;const c=b.parentElement;
   const upd=()=>{const m=b.scrollHeight-b.clientHeight-b.scrollTop>8;b.classList.toggle('fadeb',m);c.classList.toggle('hasmore',m&&b.scrollTop<20)};
   if(b.scrollHeight>b.clientHeight+8){if(!c.querySelector('.morehint'))c.insertAdjacentHTML('beforeend','<span class="morehint">Scroll voor meer tekst</span>');b.addEventListener('scroll',upd,{passive:true});upd()}})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ob').hidden&&!ob.first)closeInt(null)});
 document.addEventListener('keydown',e=>{if(!$('#feed').classList.contains('on')||e.target.tagName==='TEXTAREA')return;const el=$('#cards');if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key===' '){e.preventDefault();el.scrollBy({top:el.clientHeight})}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({top:-el.clientHeight})}if(e.key==='Escape')closeFeed()});
 
 
@@ -959,7 +1101,7 @@ document.addEventListener('keydown',e=>{if(!$('#feed').classList.contains('on')|
     BOOKS=b;CONTENT=c;try{VD=await fetch('verdieping.json').then(r=>r.ok?r.json():{})}catch(e){VD={}}for(const x of b)BY[x[0]]=x;
   }catch(e){$('#todaysub').textContent='De boekenlijst kon niet worden geladen. Ververs de pagina.';return}
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('lc-')){const id=k.slice(3);const v=JSON.parse(localStorage.getItem(k));if(BY[id]&&!CONTENT[id]&&v&&v.v===2)CONTENT[id]=v}}}catch(e){}
-  buildOrder();renderChips();renderAll();save();
+  buildOrder();renderChips();renderAll();save();if(S.ask)openInt(true);
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 }

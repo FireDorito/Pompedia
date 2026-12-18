@@ -10,6 +10,20 @@ books = {b[0]: b for b in json.load(open(os.path.join(ROOT, 'books.json'), encod
 content_path = os.path.join(ROOT, 'content.json')
 content = json.load(open(content_path, encoding='utf-8'))
 
+# Labels koppelen boeken aan de antwoorden uit de kennismaking (TH en ST in index.html).
+LABELS = set('''piekeren tegenslag stress zin beleggen geldgedrag vermogen economie focus leiden overtuigen leren
+idee proberen groeien bedrijf liefde gesprek contact zelfkennis slaap voeding gezond geschiedenis natuur denken macht
+gewoontes kiezen durven tijd'''.split())
+STIJL = {'verhaal', 'praktisch', 'diep', 'onderzoek'}
+
+def labels(path, n, s):
+    a, _, st = s.partition('|')
+    t = [x.strip() for x in a.split(',') if x.strip()]
+    st = st.strip()
+    if not 1 <= len(t) <= 4 or set(t) - LABELS or st not in STIJL:
+        sys.exit(f'{path}:{n}: T: verwacht 1 tot 4 labels en een stijl, zoals "T: focus, tijd | praktisch" (zie FORMAT.md)')
+    return t + [st]
+
 def parse(path):
     bid = os.path.splitext(os.path.basename(path))[0]
     if bid not in books:
@@ -26,6 +40,7 @@ def parse(path):
             a, b = s.split(' :: ', 1)
             return [a.strip(), b.strip()]
         if line.startswith('H: '): d['h'] = line[3:].strip()
+        elif line.startswith('T: '): d['t'] = labels(path, n, line[3:])
         elif line.startswith('K: '): d['k'] = line[3:].strip()
         elif line.startswith('O: '): d['o'] = line[3:].strip()
         elif line.startswith('P: '): d['p'].append(pair(line[3:]))
@@ -40,6 +55,7 @@ def parse(path):
         else: sys.exit(f'{path}:{n}: onbekende regel: {line[:60]}')
     for key in ('h', 'k', 'o'):
         if not d[key]: sys.exit(f'{path}: {key.upper()}: ontbreekt')
+    if not d.get('t'): sys.exit(f'{path}: T: ontbreekt (zie FORMAT.md)')
     if len(d['ch']) < 4 or any(len(c['c']) < 2 for c in d['ch']):
         sys.exit(f'{path}: minimaal 4 hoofdstukken met elk minimaal 2 kaarten')
     if not d['les'] or not d['doe'] or not d['vraag']:

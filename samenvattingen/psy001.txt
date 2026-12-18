@@ -1,4 +1,5 @@
 # Thinking, Fast and Slow
+T: denken, zelfkennis | onderzoek
 H: Het standaardwerk over hoe je denkt, waarom je je zo vaak vergist en hoe je dat kunt herkennen.
 K: Je denkt met een snel, intuïtief systeem dat meestal goed werkt maar voorspelbare fouten maakt, en een traag, bedachtzaam systeem dat te lui is om die fouten altijd op te vangen.
 O: Daniel Kahneman is psycholoog en kreeg in 2002 de Nobelprijs voor economie voor zijn werk over hoe mensen beslissingen nemen onder onzekerheid. Een groot deel van dat werk deed hij samen met Amos Tversky, aan wie het boek in zekere zin een eerbetoon is. In dit boek vat hij tientallen jaren onderzoek samen voor een breed publiek. Hij beschrijft twee manieren van denken, Systeem 1 en Systeem 2, en laat met veel kleine experimenten zien waar je intuïtie je misleidt: bij kansen, getallen, voorspellingen, risico's en herinneringen. Het boek is lang en soms pittig, maar zit vol voorbeelden die je zelf kunt uitproberen. Het is bedoeld voor iedereen die betere beslissingen wil nemen en de fouten van anderen, en van zichzelf, beter wil leren zien.

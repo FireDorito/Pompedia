@@ -17,6 +17,7 @@ Na het lezen moet je het boek echt begrijpen: de opbouw, de belangrijkste ideeë
 ## Opbouw van het bestand
 ```
 # <Titel precies zoals in books.json>
+T: <label>, <label> | <stijl>
 H: één zin waarom dit boek de moeite waard is
 K: de kern van het boek in één krachtige zin
 O: waar gaat het over: auteur, aanpak, voor wie, 110 tot 150 woorden
@@ -31,5 +32,18 @@ LES: <levensles> :: één zin uitleg   (5 tot 6 regels)
 DOE: een kleine, concrete actie       (3 regels)
 VRAAG: een reflectievraag             (2 regels)
 ```
+
+## Labels (regel T:)
+Met de labels koppelt de app een boek aan de antwoorden die iemand bij de kennismaking geeft. Kies 1 tot 4 labels die echt bij de kern van het boek horen, en precies één stijl.
+
+- Rust: piekeren, tegenslag, stress, zin
+- Geld: beleggen, geldgedrag, vermogen, economie
+- Werk: focus, leiden, overtuigen, leren
+- Ondernemen: idee, proberen, groeien, bedrijf (het verhaal van een bedrijf of ondernemer)
+- Mensen: liefde, gesprek, contact, zelfkennis
+- Lijf: slaap, voeding, gezond, stress
+- Wereld: geschiedenis, natuur, denken (waarom mensen doen wat ze doen), macht (macht, geld en politiek)
+- Groei: gewoontes, kiezen, durven, tijd
+- Stijl, na de streep: verhaal, praktisch, diep of onderzoek
 
 Zie `samenvattingen/geld001.txt` als voorbeeld.
