@@ -396,7 +396,6 @@ h2.sec{font-size:24px;margin:22px 0 4px}
     <div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><span><b>Pompedia</b><small id="date">Vandaag</small></span><button class="starbtn" data-go="saved" aria-label="Naar je inspirerende kaarten"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z"/></svg><span id="starcount">0</span></button><button class="gear" data-go="set" aria-label="Instellingen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button></div>
     <h1 id="greet">Goedemorgen</h1>
     <div class="streak" id="streak"></div>
-    <div id="checkin"></div>
     <div id="revbox"></div>
     <h2 class="sec ask">Vandaag ga je dit leren</h2>
     <button class="today-book" id="tb" data-start="1"></button>
@@ -427,8 +426,6 @@ h2.sec{font-size:24px;margin:22px 0 4px}
     <div class="cal" id="cal"></div>
     <h2 class="sec">Je boekenkast</h2>
     <div class="shelf" id="shelf"></div>
-    <h2 class="sec">Jouw acties</h2>
-    <div id="actlist"></div>
     <div class="box" style="margin-top:22px">
       <h3>Over de inhoud</h3>
       <p>Alle kaarten zijn samenvattingen in eigen woorden, geen citaten uit de boeken. <span id="contentnote"></span></p>
@@ -804,7 +801,7 @@ function renderToday(){
     $('#more2').hidden=!(rd&&!day.extra&&avail(''));
   }
   $('#starcount').textContent=S.saved.length;
-  renderRevBox();renderCheckin();
+  renderRevBox();
 }
 
 /* ---------- feed ---------- */
@@ -845,9 +842,8 @@ function deepCards(id,c){
     h+=`<section class="card wide" ${s} data-b="${id}" data-sec="Deel ${i+1}: ${esc(ch.t)}"><div></div><div class="body"><span class="tag">Deel ${i+1}</span><h2 style="font-size:clamp(34px,9vw,52px)">${esc(ch.t)}</h2>${c.p[i]?`<p>${esc(c.p[i][1])}</p>`:''}</div>${capt(id,b[2])}</section>`;
     ch.c.forEach(([t,x],j)=>{h+=`<section class="card" ${s} data-b="${id}"><div></div><div class="body"><span class="tag">Deel ${i+1}</span><h2>${esc(t)}</h2><p class="long">${esc(x)}</p></div>${capt(id,ch.t)}${rail(id,i*100+j)}</section>`});
   });
-  h+=`<section class="card wide" ${s} data-b="${id}" data-sec="Levenslessen"><div></div><div class="body"><span class="tag">Levenslessen</span><ol class="steps">${c.les.map(([t,x])=>`<li><div><b>${esc(t)}</b><span>${esc(x)}</span></div></li>`).join('')}</ol></div>${capt(id,b[2])}</section>`;
-  if(VD[id]){const v=VD[id],m=Math.max(3,Math.round(v.w/170));h+=`<section class="card wide" ${s} data-b="${id}" data-sec="De wetenschap achter het boek" data-offer="${id}"><div></div><div class="body">${art(b[3])}<span class="tag">Wil je dieper?</span><h2>De wetenschap achter het boek</h2><p>${esc(v.i)}</p><p style="margin-top:22px"><button class="btn" data-dive="${id}">Ga dieper, ongeveer ${m} minuten</button></p></div><div class="cap" style="opacity:.75">Of swipe verder naar In de praktijk</div></section>`}
-  h+=`<section class="card wide" ${s} data-b="${id}" data-sec="In de praktijk" data-end="1"><div></div><div class="body"><span class="tag">In de praktijk</span><p class="acthint">Kies één actie die je deze week gaat doen. Over een week vraag ik hoe het ging.</p><ol class="steps">${c.doe.map((x,k)=>`<li class="${(S.acts||{})[id]&&S.acts[id].k===k?'pick':''}"><button class="act" data-act="${id}|${k}"><div><b>${esc(x)}</b></div></button></li>`).join('')}</ol><p style="margin-top:20px;font-weight:600">${c.vraag.map(esc).join('<br><br>')}</p><textarea data-note="${id}" placeholder="Je gedachten, alleen voor jezelf">${esc(S.notes[id]||'')}</textarea></div><div class="cap" style="opacity:.75">Samenvatting in eigen woorden, geen citaten</div></section>`;
+  h+=`<section class="card wide" ${s} data-b="${id}" data-sec="Levenslessen" data-end="1"><div></div><div class="body"><span class="tag">Levenslessen</span><ol class="steps">${c.les.map(([t,x])=>`<li><div><b>${esc(t)}</b><span>${esc(x)}</span></div></li>`).join('')}</ol></div>${capt(id,b[2])}</section>`;
+  if(VD[id]){const v=VD[id],m=Math.max(3,Math.round(v.w/170));h+=`<section class="card wide" ${s} data-b="${id}" data-sec="De wetenschap achter het boek" data-offer="${id}"><div></div><div class="body">${art(b[3])}<span class="tag">Wil je dieper?</span><h2>De wetenschap achter het boek</h2><p>${esc(v.i)}</p><p style="margin-top:22px"><button class="btn" data-dive="${id}">Ga dieper, ongeveer ${m} minuten</button></p></div><div class="cap" style="opacity:.75">Optioneel, je boek is al uit</div></section>`}
   return h;
 }
 function diveCards(id){
@@ -869,8 +865,7 @@ function bookCards(id,c){
   if(c.k)h+=`<section class="card" ${s} data-b="${id}" data-sec="De kern in één zin"><div></div><div class="body"><p class="q">${esc(c.k)}</p><p class="qs">De kern van het boek, in één zin</p></div>${capt(id,b[2])}${rail(id,-1)}</section>`;
   h+=`<section class="card" ${s} data-b="${id}" data-sec="Waar gaat het over"><div></div><div class="body">${art(b[3])}<span class="tag">Waar gaat het over</span><p>${esc(c.o||c.h)}</p><div class="facts"><span>${min} min lezen</span><span>${n} kernpunten</span><span>${esc(cat)}</span></div></div>${capt(id,b[2])}</section>`;
   if(c.p&&c.p.length)h+=`<section class="card wide" ${s} data-b="${id}" data-sec="Opbouw van het boek"><div></div><div class="body"><span class="tag">Opbouw van het boek</span><ol class="steps">${c.p.map(([t,x])=>`<li><div><b>${esc(t)}</b><span>${esc(x)}</span></div></li>`).join('')}</ol></div>${capt(id,b[2])}</section>`;
-  c.c.forEach(([t,x],i)=>{h+=`<section class="card" ${s} data-b="${id}"${i===0?' data-sec="Kernpunten"':''}><div></div><div class="body"><span class="tag">Kernpunt ${i+1}</span><h2>${esc(t)}</h2><p>${esc(x)}</p></div>${capt(id,b[2])}${rail(id,i)}</section>`});
-  h+=`<section class="card" ${s} data-b="${id}" data-sec="Doe het vandaag" data-end="1"><div></div><div class="body"><span class="tag">Doe het vandaag</span><h2>${esc(c.doe)}</h2><p style="margin-top:18px;font-weight:600">${esc(c.vraag)}</p><textarea data-note="${id}" placeholder="Je antwoord, alleen voor jezelf">${esc(S.notes[id]||'')}</textarea></div><div class="cap" style="opacity:.75">${c.gen?'Samengevat door Claude, in eigen woorden':'Samenvatting in eigen woorden, geen citaten'}</div></section>`;
+  c.c.forEach(([t,x],i)=>{h+=`<section class="card" ${s} data-b="${id}"${i===0?' data-sec="Kernpunten"':''}${i===c.c.length-1?' data-end="1"':''}><div></div><div class="body"><span class="tag">Kernpunt ${i+1}</span><h2>${esc(t)}</h2><p>${esc(x)}</p></div>${capt(id,b[2])}${rail(id,i)}</section>`});
   return h;
 }
 function loadingCard(id){const b=BY[id];return `<section class="card wide load" ${sty(id)} data-b="${id}" data-wait="${id}"><div></div><div class="body cv">${cover(id)}<div class="spin"></div><p style="margin-top:16px">De samenvatting van dit boek wordt nu geschreven.</p></div><div></div></section>`}
@@ -943,7 +938,6 @@ function renderSaved(){
       return `<div class="sv${open?' open':''}"><button class="svb" data-svopen="${key}" aria-expanded="${open}"><b>${esc(k2[0])}</b><small>${esc(b[1])} · ${esc(b[2])}</small><span class="ln">${esc(open?k2[1]:oneLine(k2[1]))}</span></button><button class="x" data-unsave="${key}" aria-label="Ster weghalen"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z"/></svg></button></div>`}).join('')+'</section>'}).join('');
 }
 function renderProg(){
-  renderActs();
   const t=today(),yr=+t.slice(0,4),days=Object.keys(S.days).filter(k=>S.days[k].done);
   const inYear=days.filter(k=>k.startsWith(yr+'')).length,bb=best(),cur=streak();
   let mo='';for(let m=0;m<12;m++){const f=new Date(yr,m,1),n=new Date(yr,m+1,0).getDate(),off=(f.getDay()+6)%7;let g='';
@@ -969,7 +963,6 @@ function openBk(id){
   $('#bks .bksin').innerHTML=`<div class="bkh" style="background:${c[1]}"><button class="x" id="bkx" aria-label="Sluiten">×</button><span class="tag">${esc(c[0])}</span><h2>${esc(b[1])}</h2><small>${esc(b[2])}${dt?' · uitgelezen op '+dt:''}</small></div>
   <div class="bksb">
     <h4>Inspirerend</h4>${stTxt||'<p style="color:var(--mut)">Nog geen sterren bij dit boek.</p>'}
-    <h4>Jouw actie</h4><p>${a?esc(a.txt)+' <small style="color:var(--mut)">· '+(a.st==='ok'?'gelukt':a.st==='x'?'losgelaten':'bezig')+'</small>':'<span style="color:var(--mut)">Geen actie gekozen.</span>'}</p>
     <h4>Herhaling</h4><p>${rv.length?`Nog ${rv.length} ${rv.length===1?'kaart':'kaarten'} in je herhaling, de verste in stap ${Math.max(...rv.map(x=>x.box))+1} van 5.`:S.read[id]?'Alles van dit boek zit erin. Knap!':'Nog niet herhaald.'}</p>
     ${nt?`<h4>Je gedachten</h4><p>${esc(nt)}</p>`:''}
     <p style="margin-top:20px"><button class="go" data-open="${id}">Lees opnieuw</button></p>
@@ -1005,7 +998,7 @@ document.addEventListener('click',e=>{
     save();ab.closest('ol').querySelectorAll('li').forEach((li,j)=>li.classList.toggle('pick',!!S.acts[id]&&S.acts[id].k===j));
     if(S.acts[id])toast('Gekozen! Over een week vraag ik hoe het ging.');return}
   const cib=e.target.closest('[data-ci]');
-  if(cib){const [id,v]=cib.dataset.ci.split('|');const a=S.acts[id];if(v==='later')a.d=today();else a.st=v;save();if(v==='ok')party(120);renderToday();renderActs();return}
+  if(cib){const [id,v]=cib.dataset.ci.split('|');const a=S.acts[id];if(v==='later')a.d=today();else a.st=v;save();if(v==='ok')party(120);renderToday();return}
   const obb=e.target.closest('[data-ob]');if(obb){obTap(obb.dataset.ob,obb);return}
   if(e.target.closest('#intedit')){openInt(false);return}
   if(e.target.closest('#oudok')){oudTerug();return}
