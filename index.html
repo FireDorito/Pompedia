@@ -358,11 +358,6 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 .bksb p{margin:0 0 6px;line-height:1.45}
 .bksb .q{border-left:3px solid var(--acc);padding-left:10px;margin:8px 0}
 .road{margin-top:10px}
-.kcase{background:light-dark(#ece2d1,#2a2119);border:6px solid #8a6a46;border-radius:14px;padding:14px 10px 2px;margin-bottom:14px}
-.kwk{margin-bottom:14px}
-.kwl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:light-dark(#7a6e5c,#b9a88f);margin:0 4px 6px}
-.kwl b{color:var(--ink);font-size:14px}
-.krow{display:flex;align-items:flex-end;gap:4px;height:112px;padding:0 6px}
 .ksh{height:12px;background:#8a6a46;border-radius:3px;box-shadow:0 6px 0 -2px rgba(0,0,0,.15)}
 .ksp{flex:0 0 auto;width:calc((100% - 60px)/7);max-width:44px;border:2.5px solid #141414;border-radius:4px 4px 2px 2px;color:#141414;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0 4px;font-weight:800;font-size:12px;box-shadow:inset -4px 0 0 rgba(0,0,0,.12),inset 3px 0 0 rgba(255,255,255,.25);transition:transform .25s cubic-bezier(.2,.9,.25,1.3)}
 button.ksp:active{transform:translateY(-8px)}
@@ -377,6 +372,20 @@ button.ksp:active{transform:translateY(-8px)}
 .ktr{flex:0 0 auto;width:34px;margin-left:auto;align-self:flex-end}.ktr svg{width:34px;height:auto;display:block}
 .road .tcard{position:relative;left:auto;right:auto;width:100%;margin:0 0 6px}
 @media (prefers-reduced-motion:reduce){.ksp.now{animation:none}}
+.kcase{position:relative;background:light-dark(#ece2d1,#2a2119);border:6px solid #8a6a46;border-radius:14px;padding:0;margin:4px 0 16px;overflow:hidden}
+.kin{max-height:min(50vh,430px);overflow-y:auto;padding:18px 10px 4px;scrollbar-width:none;overscroll-behavior:contain}
+.kin::-webkit-scrollbar{display:none}
+.kmore{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#141414;color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:6px 12px;white-space:nowrap;pointer-events:none;box-shadow:0 -24px 30px 10px light-dark(#ece2d1,#2a2119)}
+.kwk{margin-bottom:22px}
+.krow{display:flex;align-items:flex-end;gap:5px;min-height:112px;padding:0 8px}
+.ksp.drop{animation:drop 1.1s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{0%{transform:translate(40px,-140px) rotate(-25deg);opacity:0}55%{transform:translate(0,6px) rotate(3deg);opacity:1}75%{transform:translateY(-6px) rotate(-1deg)}100%{transform:none}}
+.tslim{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--pane);color:var(--ink);border-radius:16px;padding:10px 14px;text-align:left}
+.tslim i{width:12px;height:40px;border-radius:3px;border:2px solid #141414;flex:none}
+.tslim span{flex:1}.tslim small{display:block;font-size:11px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.tslim b{font-size:16px}
+.tslim em{font-style:normal;font-weight:800;font-size:13px;color:var(--mut)}
+.kdone{color:var(--mut);font-size:15px;margin:0 2px}
+.lnk{border:0;background:none;color:var(--acc);font-weight:800;font-size:15px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
 .wayl{margin:2px 0 6px;color:var(--mut);font-size:15px}
 .wayl b{color:var(--ink)}
 .road svg.rd{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
@@ -870,29 +879,25 @@ function renderRoad(){
   const doneDays=Object.keys(S.days).filter(k=>S.days[k].done).sort();
   const no={};doneDays.forEach((k,i)=>no[k]=i+1);
   const mon=k=>{const x=new Date(k+'T12:00');x.setDate(x.getDate()-(x.getDay()+6)%7);return dkey(x)};
-  const first=mon(doneDays[0]||t),thisMon=mon(t);
-  const wkNo=m=>Math.round((new Date(m+'T12:00')-new Date(first+'T12:00'))/6048e5)+1;
+  const first=doneDays[0]||t,thisMon=mon(t),drop=done&&S.shelfAnim!==t;
   const WD=['ma','di','wo','do','vr','za','zo'];
-  const shelf=(m,isCur)=>{let h='',full=true;const a=new Date(m+'T12:00'),b=new Date(m+'T12:00');b.setDate(b.getDate()+6);
+  const shelf=m=>{let h='',full=true;
     for(let i=0;i<7;i++){const x=new Date(m+'T12:00');x.setDate(x.getDate()+i);const k=dkey(x);const dd=S.days[k]||{};
-      if(k===t&&!done){full=false;h+=`<button class="ksp now" id="nowst" aria-label="Vandaag"><b>${no[k]||doneDays.length+1}</b><em>vandaag</em></button>`}
-      else if(dd.done){const id=dayBook(k);h+=`<button class="ksp${k===t?' td':''}" ${id?`data-bk="${id}"`:''} style="height:${spH(id)}px;background:${id?CATS[BY[id][3]][1]:'#ffcf5a'}" aria-label="${id?esc(BY[id][1]):'Leesdag'}"><b>${no[k]}</b>${k===t?'<em>✓</em>':''}</button>`}
-      else{full=false;h+=`<span class="ksp ${k<t&&k>(doneDays[0]||t)?'gap':'gh'}"><i>${WD[i]}</i></span>`}}
-    const rng=`${a.getDate()} ${a.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')} – ${b.getDate()} ${b.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}`;
-    const n=Object.keys(S.days).filter(k=>S.days[k].done&&k>=m&&k<=dkey(b)).length;
-    const lab=full?'Plank vol':isCur?`${n} van 7`:`${n} van 7`;
-    return `<div class="kwk${isCur?' cur':''}"><div class="kwl"><b>Week ${wkNo(m)}</b><span>${rng} · ${lab}</span></div><div class="krow">${h}${full?'<span class="ktr" title="Volle plank"><svg viewBox="0 0 40 44"><path d="M10 4h20v10a10 10 0 0 1-20 0z" fill="#f5c33b" stroke="#141414" stroke-width="3"/><path d="M10 8H4a6 6 0 0 0 6 8M30 8h6a6 6 0 0 1-6 8" fill="none" stroke="#141414" stroke-width="3"/><path d="M20 24v8M12 40h16v-4H12z" fill="#f5c33b" stroke="#141414" stroke-width="3"/></svg></span>':''}</div><div class="ksh"></div></div>`};
-  let h=`<div class="kcase">${shelf(thisMon,true)}</div>`;
-  // today card
-  if(cur){const b=BY[cur];const pg=(S.pg||{})[cur]||0;h+=`<button class="tcard" data-go-read="1"><div class="mini" style="background:${CATS[b[3]][1]}">${art(b[3],'',1)}</div><div><small>${pg?'Verder lezen':'Jouw keuze van vandaag'}</small><b>${esc(b[1])}</b><span>${esc(b[2])} · ${bookMin(cur)} min${pg?` · ${pg}% gelezen`:''}</span><br><em>${pg?'Lees verder':'Begin met lezen'}</em></div></button>`}
-  else if(!d.books.length){h+=`<button class="tcard" data-deal="1"><div class="mini" style="background:var(--acc)"><svg viewBox="0 0 60 60"><rect x="10" y="14" width="24" height="34" rx="4" fill="#fff" stroke="#141414" stroke-width="3" transform="rotate(-12 22 31)"/><rect x="26" y="12" width="24" height="34" rx="4" fill="#f5c33b" stroke="#141414" stroke-width="3" transform="rotate(10 38 29)"/></svg></div><div><small>Rug van vandaag</small><b>Drie kaarten liggen klaar</b><span>Kies uit drie onderwerpen wat je vandaag leest.</span><br><em>Trek je kaarten</em></div></button>`}
-  else{const id=rdT[rdT.length-1],b=BY[id];const more=!d.extra&&rdT.length<2&&ORDER.some(i=>!S.read[i]&&CONTENT[i]);
-    h+=`<div class="tcard"><div class="mini" style="background:${CATS[b[3]][1]}">${art(b[3],'',1)}</div><div><small style="color:#2f9e6b">Rug van vandaag staat erop</small><b>${esc(b[1])}</b><span>${rdT.length>1?'Twee boeken vandaag, knap gedaan.':'Goed gedaan. Morgen komt de volgende rug.'}</span>${more?'<br><em class="alt" data-deal="1" role="button" tabindex="0">Nog concentratie over? Trek een kaart</em>':''}</div></div>`}
-  // older weeks
-  let old='',m=new Date(thisMon+'T12:00'),cnt=0;
-  while(cnt<52){m.setDate(m.getDate()-7);const k=dkey(m);if(k<first)break;old+=shelf(k,false);cnt++}
-  if(old)h+=`<h2 class="sec">Eerdere weken</h2><div class="kcase">${old}</div>`;
+      if(k===t&&!done){full=false;h+=`<button class="ksp now" id="nowst" aria-label="Kies je boek van vandaag"><b>${doneDays.length+1}</b><em>vandaag</em></button>`}
+      else if(dd.done){const id=dayBook(k);h+=`<button class="ksp${k===t&&drop?' drop':''}" ${id?`data-bk="${id}"`:''} style="height:${spH(id)}px;background:${id?CATS[BY[id][3]][1]:'#ffcf5a'}" aria-label="Dag ${no[k]}${id?': '+esc(BY[id][1]):''}"><b>${no[k]}</b></button>`}
+      else if(k<t&&k>first){full=false;h+=`<span class="ksp gap" aria-label="Overgeslagen"><i>${WD[i]}</i></span>`}
+      else full=false}
+    return `<div class="kwk"><div class="krow">${h}${full?'<span class="ktr" title="Volle week"><svg viewBox="0 0 40 44"><path d="M10 4h20v10a10 10 0 0 1-20 0z" fill="#f5c33b" stroke="#141414" stroke-width="3"/><path d="M10 8H4a6 6 0 0 0 6 8M30 8h6a6 6 0 0 1-6 8" fill="none" stroke="#141414" stroke-width="3"/><path d="M20 24v8M12 40h16v-4H12z" fill="#f5c33b" stroke="#141414" stroke-width="3"/></svg></span>':''}</div><div class="ksh"></div></div>`};
+  let sh=shelf(thisMon),m=new Date(thisMon+'T12:00'),cnt=0;
+  while(cnt<104){m.setDate(m.getDate()-7);const k=dkey(m);if(dkey(new Date(m.getTime()+6*864e5))<first)break;sh+=shelf(k);cnt++}
+  let h=`<div class="kcase"><div class="kin" id="kin">${sh}</div><span class="kmore" id="kmore" hidden>Scroll voor eerdere weken</span></div>`;
+  const dn=done?doneDays.length:doneDays.length+1;
+  if(cur){const b=BY[cur];const pg=(S.pg||{})[cur]||0;h+=`<button class="tslim" data-go-read="1"><i style="background:${CATS[b[3]][1]}"></i><span><small>Dag ${dn}</small><b>${pg?'Lees verder':'Begin met lezen'}</b></span><em>${pg?pg+'%':bookMin(cur)+' min'}</em></button>`}
+  else if(!d.books.length){h+=`<button class="tcard" data-deal="1"><div class="mini" style="background:var(--acc)"><svg viewBox="0 0 60 60"><rect x="10" y="14" width="24" height="34" rx="4" fill="#fff" stroke="#141414" stroke-width="3" transform="rotate(-12 22 31)"/><rect x="26" y="12" width="24" height="34" rx="4" fill="#f5c33b" stroke="#141414" stroke-width="3" transform="rotate(10 38 29)"/></svg></div><div><small>Dag ${dn}</small><b>Drie kaarten liggen klaar</b><em>Trek je kaarten</em></div></button>`}
+  else{const more=!d.extra&&rdT.length<2&&ORDER.some(i=>!S.read[i]&&CONTENT[i]);h+=`<p class="kdone">Dag ${dn} staat op de plank.${more?' <button class="lnk" data-deal="1">Nog een boek? Trek een kaart</button>':''}</p>`}
   $('#road').style.height='';$('#road').innerHTML=h;
+  const kin=$('#kin'),km=$('#kmore');const upd=()=>{km.hidden=kin.scrollTop>10||kin.scrollHeight<=kin.clientHeight+4};kin.addEventListener('scroll',upd,{passive:true});upd();
+  if(drop){S.shelfAnim=t;save()}
 }
 /* ---------- today view ---------- */
 function spine(id){return `<div class="spine" style="background:${CATS[BY[id][3]][1]}"></div>`}
