@@ -310,7 +310,7 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 .sw input{position:absolute;opacity:0;width:1px;height:1px}
 .sw i{flex:none;width:52px;height:32px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
 .sw i::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
-.sw input:checked+i{background:#ff5a36}.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:checked+i{background:var(--acc)}.sw input:checked+i::after{transform:translateX(20px)}
 .sw input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
 .row2{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600;border-top:1px solid var(--line)}
 .row2 select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
@@ -363,9 +363,9 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 .road svg.rd{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .stn{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px;color:#141414;z-index:1}
 .stn.lk{background:var(--pane);border-color:var(--line);color:var(--mut)}
-.stn.now{width:84px;height:84px;margin:-42px 0 0 -42px;background:#ff5a36;color:#fff;font-size:26px;font-family:Fraunces,Georgia,serif;box-shadow:0 0 0 10px rgba(255,90,54,.18),0 0 0 22px rgba(255,90,54,.08);animation:pulse 2.4s ease-in-out infinite}
+.stn.now{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--acc);color:#fff;font-size:26px;font-family:Fraunces,Georgia,serif;box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 18%,transparent),0 0 0 22px color-mix(in srgb,var(--acc) 8%,transparent);animation:pulse 2.4s ease-in-out infinite}
 .stn.now.ok{background:#3fbf7f;animation:none;box-shadow:0 0 0 10px rgba(63,191,127,.18)}
-@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,90,54,.22),0 0 0 30px rgba(255,90,54,.06)}}
+@keyframes pulse{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--acc) 22%,transparent),0 0 0 30px color-mix(in srgb,var(--acc) 6%,transparent)}}
 .stn svg{width:26px;height:26px}
 .tap{position:absolute;z-index:2;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;padding:6px 11px;border-radius:99px;white-space:nowrap;transform:translate(-50%,0);pointer-events:none;animation:bob 1.8s ease-in-out infinite}
 .tap::before{content:"";position:absolute;left:50%;top:-6px;margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--ink)}
@@ -375,15 +375,15 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 .tcard{position:absolute;left:16px;right:16px;z-index:2;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border:0;border-radius:20px;padding:14px;background:var(--pane);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.12);border:1px solid var(--line)}
 .tcard .mini{width:64px;height:84px;border-radius:6px 10px 10px 6px;display:grid;place-items:center;box-shadow:inset 5px 0 0 rgba(0,0,0,.15)}
 .tcard .mini svg{width:46px;height:46px}
-.tcard small{font-size:11px;font-weight:800;letter-spacing:.06em;color:#ff5a36;text-transform:uppercase}
+.tcard small{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--acc);text-transform:uppercase}
 .tcard b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.1;margin:3px 0}
 .tcard span{font-size:13px;color:var(--mut)}
-.tcard em{display:inline-block;margin-top:8px;font-style:normal;font-weight:800;font-size:14px;background:#ff5a36;color:#fff;border-radius:99px;padding:7px 14px}
+.tcard em{display:inline-block;margin-top:8px;font-style:normal;font-weight:800;font-size:14px;background:var(--acc);color:#fff;border-radius:99px;padding:7px 14px}
 .tcard em.alt{background:var(--ink);color:var(--bg)}
 #deal{position:fixed;inset:0;z-index:40;background:rgba(15,15,15,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;animation:fd .25s ease}
 .dlin{width:100%;max-width:560px;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));color:#fff;text-align:center;position:relative}
 .dlx{position:absolute;right:14px;top:max(10px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px}
-.dlk{display:inline-block;background:#ff5a36;color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:4px 12px;margin:0}
+.dlk{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:4px 12px;margin:0}
 .dlin h2{font-family:Fraunces,Georgia,serif;font-size:30px;margin:10px 0 4px;color:#fff}
 .dls{margin:0 0 18px;opacity:.8}
 .hand{display:flex;gap:8px;justify-content:center;align-items:flex-start;margin:0 auto;max-width:460px;padding:20px 6px 10px}
@@ -401,6 +401,15 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 .hand.pick .pk.sel{opacity:1;transform:translateY(-14px) scale(1.15) rotate(0);z-index:4}
 .dlre{margin-top:8px;border:2px solid rgba(255,255,255,.4);background:none;color:#fff;font-weight:700;border-radius:99px;min-height:44px;padding:0 18px}
 @media (prefers-reduced-motion:reduce){.stn.now,.tap{animation:none}.pk{transition:none}}
+.lbl{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--mut)}
+.sws{display:flex;gap:12px;flex-wrap:wrap}
+.sws button{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line);display:grid;place-items:center;color:#fff}
+.sws button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sws svg{width:20px;height:20px;opacity:0}.sws button[aria-pressed=true] svg{opacity:1}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.moods button{border:2px solid var(--line);border-radius:14px;padding:8px;background:var(--pane);color:var(--ink);font-weight:700;font-size:13px;display:grid;gap:6px;justify-items:center}
+.moods button[aria-pressed=true]{border-color:var(--ink)}
+.moods i{display:flex;width:100%;height:30px;border-radius:8px;overflow:hidden}.moods i b{flex:1}
 .empty{padding:40px 10px;text-align:center;color:var(--mut)}
 /* kennismaking */
 #ob{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -495,8 +504,13 @@ h2.sec{font-size:24px;margin:22px 0 4px}
     </div>
     <div class="box">
       <h3>Thema</h3>
+      <p class="lbl">Licht of donker</p>
       <div class="seg" id="theme"><button data-th="auto">Automatisch</button><button data-th="light">Licht</button><button data-th="dark">Donker</button></div>
-      <p class="note">Automatisch volgt de instelling van je telefoon. Meer thema's volgen later.</p>
+      <p class="lbl">Accentkleur</p>
+      <div class="sws" id="accs"></div>
+      <p class="lbl">Sfeer</p>
+      <div class="moods" id="moods"></div>
+      <p class="note">Automatisch volgt de instelling van je telefoon.</p>
     </div>
     <div class="box" id="bk">
       <h3>Back-up</h3>
@@ -674,7 +688,12 @@ function backupIn(f){
 
 /* ---------- instellingen ---------- */
 function setT(){return S.set||(S.set={notif:false,time:'07:30',theme:'auto'})}
-function applyTheme(){const t=setT().theme;document.documentElement.style.colorScheme=t==='auto'?'light dark':t}
+const ACC={oranje:['Oranje','#ff5a36'],bos:['Bosgroen','#23935f'],oceaan:['Oceaan','#2c74d8'],paars:['Paars','#7452f0'],roze:['Roze','#de3f78']};
+const MOOD={klassiek:['Klassiek',['#f6f4ef','#fff','#dedad2'],['#121212','#1c1c1c','#2a2a2a']],warm:['Warm',['#f3ece0','#fffaf2','#e4d9c6'],['#17120d','#221b14','#34291f']],koel:['Koel',['#eef2f6','#fff','#d6dee8'],['#0d121b','#161d29','#253043']]};
+function applyTheme(){const st=setT(),t=st.theme,r=document.documentElement.style;r.colorScheme=t==='auto'?'light dark':t;
+  const a=(ACC[st.acc]||ACC.oranje)[1],m=MOOD[st.mood]||MOOD.klassiek;r.setProperty('--acc',a);
+  r.setProperty('--bg',`light-dark(${m[1][0]},${m[2][0]})`);r.setProperty('--pane',`light-dark(${m[1][1]},${m[2][1]})`);r.setProperty('--line',`light-dark(${m[1][2]},${m[2][2]})`);
+  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=a}
 function renderSet(){
   const st=setT();const sel=$('#nft');const w=wants(S.prof);
   $('#inttxt').textContent=w?'Je krijgt vooral boeken over '+enLijst(topCats(w))+'.':'Je hebt geen voorkeur opgegeven. Je krijgt boeken uit alle onderwerpen.';
@@ -682,6 +701,8 @@ function renderSet(){
   if(!sel.options.length){for(let h=6;h<=10;h++)for(const m of ['00','30']){const v=String(h).padStart(2,'0')+':'+m;sel.add(new Option(v,v))}}
   sel.value=st.time;$('#nfon').checked=!!st.notif;$('#nftrow').hidden=!st.notif;
   document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===st.theme));
+  $('#accs').innerHTML=Object.entries(ACC).map(([k,[n,c]])=>`<button data-acc="${k}" style="background:${c}" aria-label="${n}" aria-pressed="${(st.acc||'oranje')===k}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`).join('');
+  $('#moods').innerHTML=Object.entries(MOOD).map(([k,[n,l,d]])=>`<button data-mood="${k}" aria-pressed="${(st.mood||'klassiek')===k}"><i><b style="background:${l[0]}"></b><b style="background:${l[1]}"></b><b style="background:${d[1]}"></b><b style="background:${d[0]}"></b></i>${n}</button>`).join('');
   const sup='Notification' in window&&'serviceWorker' in navigator;
   $('#nfcode').hidden=!(st.notif&&st.sub);
   $('#nfmsg').textContent=st.notif&&st.sub?'Melding staat aan. Koppel hem hieronder eenmalig, dan krijg je hem elke ochtend om '+st.time+'.':!sup?'Meldingen werken alleen als Pompedia op je beginscherm staat (iPhone: iOS 16.4 of nieuwer).':st.notif&&Notification.permission==='denied'?'Meldingen staan uit voor Pompedia in de instellingen van je telefoon. Zet ze daar aan.':st.notif?'Koppelen lukte hier niet. Open Pompedia vanaf je beginscherm en zet de melding uit en weer aan.':'';
@@ -845,7 +866,7 @@ function renderRoad(){
   // today card
   let tc='';
   if(cur){const b=BY[cur];const pg=(S.pg||{})[cur]||0;tc=`<button class="tcard" data-go-read="1" style="top:${cardY}px"><div class="mini" style="background:${CATS[b[3]][1]}">${art(b[3],'',1)}</div><div><small>Halte ${now} · ${pg?'verder lezen':'jouw keuze'}</small><b>${esc(b[1])}</b><span>${esc(b[2])} · ${bookMin(cur)} min${pg?` · ${pg}% gelezen`:''}</span><br><em>${pg?'Lees verder':'Begin met lezen'}</em></div></button>`}
-  else if(!d.books.length){tc=`<button class="tcard" data-deal="1" style="top:${cardY+30}px"><div class="mini" style="background:#ff5a36"><svg viewBox="0 0 60 60"><rect x="10" y="14" width="24" height="34" rx="4" fill="#fff" stroke="#141414" stroke-width="3" transform="rotate(-12 22 31)"/><rect x="26" y="12" width="24" height="34" rx="4" fill="#f5c33b" stroke="#141414" stroke-width="3" transform="rotate(10 38 29)"/></svg></div><div><small>Halte ${now}</small><b>Drie kaarten liggen klaar</b><span>Kies uit drie onderwerpen wat je vandaag leest.</span><br><em>Trek je kaarten</em></div></button>`}
+  else if(!d.books.length){tc=`<button class="tcard" data-deal="1" style="top:${cardY+30}px"><div class="mini" style="background:var(--acc)"><svg viewBox="0 0 60 60"><rect x="10" y="14" width="24" height="34" rx="4" fill="#fff" stroke="#141414" stroke-width="3" transform="rotate(-12 22 31)"/><rect x="26" y="12" width="24" height="34" rx="4" fill="#f5c33b" stroke="#141414" stroke-width="3" transform="rotate(10 38 29)"/></svg></div><div><small>Halte ${now}</small><b>Drie kaarten liggen klaar</b><span>Kies uit drie onderwerpen wat je vandaag leest.</span><br><em>Trek je kaarten</em></div></button>`}
   else{const id=rdT[rdT.length-1],b=BY[id];const more=!d.extra&&rdT.length<2&&ORDER.some(i=>!S.read[i]&&CONTENT[i]);
     tc=`<div class="tcard" style="top:${cardY+30}px"><div class="mini" style="background:${CATS[b[3]][1]}">${art(b[3],'',1)}</div><div><small style="color:#3fbf7f">Halte ${now} gehaald</small><b>${esc(b[1])}</b><span>${rdT.length>1?'Twee boeken vandaag, knap gedaan.':'Goed gedaan. Morgen ligt je volgende halte klaar.'}</span>${more?'<br><em class="alt" data-deal="1" role="button" tabindex="0">Nog concentratie over? Trek een kaart</em>':''}</div></div>`}
   h+=tc;
@@ -940,7 +961,7 @@ function bookCards(id,c){
 }
 function loadingCard(id){const b=BY[id];return `<section class="card wide load" ${sty(id)} data-b="${id}" data-wait="${id}"><div></div><div class="body cv">${cover(id)}<div class="spin"></div><p style="margin-top:16px">De samenvatting van dit boek wordt nu geschreven.</p></div><div></div></section>`}
 function failCard(id){const b=BY[id];return `<section class="card wide load" ${sty(id)} data-b="${id}" data-wait="${id}"><div></div><div class="body cv">${cover(id)}<h2>Binnenkort</h2><p>De samenvatting van dit boek komt nog. Er komen elke week nieuwe boeken bij.</p></div><div></div></section>`}
-function endCard(){return `<section class="card wide" style="--c:#ff5a36;color:#fff" data-final="1"><div></div><div class="body" style="text-align:center"><div id="endbadge"></div><h2 id="endtitle">Goed bezig.</h2><p id="endtxt">Je sessie van vandaag zit erop.</p><p style="margin-top:14px;font-size:16px;opacity:.9">Wil je een boek nog eens lezen? De inhoud is nu vrij: tik bovenin op de lijstknop en spring direct naar je favoriete deel.</p><p style="margin-top:22px"><button class="btn" id="endclose" style="background:#fff;color:#141414">Terug naar vandaag</button></p></div><div></div></section>`}
+function endCard(){return `<section class="card wide" style="--c:var(--acc);color:#fff" data-final="1"><div></div><div class="body" style="text-align:center"><div id="endbadge"></div><h2 id="endtitle">Goed bezig.</h2><p id="endtxt">Je sessie van vandaag zit erop.</p><p style="margin-top:14px;font-size:16px;opacity:.9">Wil je een boek nog eens lezen? De inhoud is nu vrij: tik bovenin op de lijstknop en spring direct naar je favoriete deel.</p><p style="margin-top:22px"><button class="btn" id="endclose" style="background:#fff;color:#141414">Terug naar vandaag</button></p></div><div></div></section>`}
 
 function openFeed(ids,mode){
   feedIds=ids;feedMode=mode;
@@ -1075,6 +1096,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#obok')){obGo(1);return}
   if(e.target.closest('#obback')){obGo(-1);return}
   if(e.target.closest('#obno')){if(ob.i){ob.i=0;drawOb('uit')}else closeInt(ob.first?{}:null);return}
+  const acb=e.target.closest('[data-acc]');if(acb){setT().acc=acb.dataset.acc;save();applyTheme();renderSet();return}
+  const mdb=e.target.closest('[data-mood]');if(mdb){setT().mood=mdb.dataset.mood;save();applyTheme();renderSet();return}
   const thb=e.target.closest('[data-th]');if(thb){setT().theme=thb.dataset.th;save();applyTheme();renderSet();return}
   if(e.target.closest('#bkdl')){backupDl();return}
   if(e.target.closest('#bkok')&&pendingBk){S=Object.assign({v:1,len:'kort',days:{},read:{},saved:[],notes:{},prof:S.prof},pendingBk,{r:1});delete S.ask;pendingBk=null;buildOrder();save();renderAll();$('#bkmsg').textContent='Je voortgang is teruggezet.';return}
