@@ -632,12 +632,13 @@ nav button[aria-current=true] svg:not(.nstar){stroke:var(--acc)}
     </div>
     <div class="box">
       <h3>Thema</h3>
+      <p class="lbl">Je kast</p>
+      <div class="moods" id="moods"></div>
+      <p class="lbl">Kleur van kaarten en knoppen</p>
+      <div class="sws" id="accs"></div>
+      <p class="note">Bij elke kast horen eigen kleuren die erbij passen.</p>
       <p class="lbl">Licht of donker tijdens het lezen</p>
       <div class="seg" id="theme"><button data-th="auto">Automatisch</button><button data-th="light">Licht</button><button data-th="dark">Donker</button></div>
-      <p class="lbl">Accentkleur</p>
-      <div class="sws" id="accs"></div>
-      <p class="lbl">Houtsoort van je kast</p>
-      <div class="moods" id="moods"></div>
       <p class="note">Automatisch volgt de instelling van je telefoon.</p>
     </div>
     <div class="box" id="bk">
@@ -817,10 +818,10 @@ function backupIn(f){
 
 /* ---------- instellingen ---------- */
 function setT(){return S.set||(S.set={notif:false,time:'07:30',theme:'auto'})}
-const ACC={oranje:['Oranje','#ff5a36'],bos:['Bosgroen','#23935f'],oceaan:['Oceaan','#2c74d8'],paars:['Paars','#7452f0'],roze:['Roze','#de3f78']};
+const ACC={noten:['#e0602f','#c98a1e','#6f8a3a','#a63a4c'],mahonie:['#c9922a','#d9694a','#2e8a66','#3d5f9e'],eiken:['#c4512f','#3d7a4a','#2b6f7d','#7a3f6b'],groen:['#c08a24','#d9603f','#9e3346','#3d6fa0']};
 const WOOD={noten:['Notenhout',['#4a3020','#5a3a26','#6b4630','#523523','#22160d']],mahonie:['Mahonie',['#5b2416','#6e2d1b','#7a3420','#64291a','#2a110a']],eiken:['Eiken',['#8a6338','#9a7043','#a87a48','#93683b','#3d2a17']],groen:['Groen',['#1f3b30','#24463a','#8a5d35','#24463a','#14261f']]};
 function applyTheme(){const st=setT(),t=st.theme,r=document.documentElement.style;r.colorScheme=t==='auto'?'light dark':t;
-  const a=(ACC[st.acc]||ACC.oranje)[1],w=(WOOD[st.wood]||WOOD.noten)[1];r.setProperty('--acc',a);
+  const wk=WOOD[st.wood]?st.wood:'noten',a=ACC[wk][+st.ai||0]||ACC[wk][0],w=WOOD[wk][1];r.setProperty('--acc',a);
   ['--wd','--wd2','--wsh','--wdr','--wback'].forEach((k,i)=>r.setProperty(k,w[i]));
   const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=(WOOD[st.wood]||WOOD.noten)[1][0]}
 function renderSet(){
@@ -830,8 +831,8 @@ function renderSet(){
   if(!sel.options.length){for(let h=6;h<=10;h++)for(const m of ['00','30']){const v=String(h).padStart(2,'0')+':'+m;sel.add(new Option(v,v))}}
   sel.value=st.time;$('#nfon').checked=!!st.notif;$('#nftrow').hidden=!st.notif;
   document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===st.theme));
-  $('#accs').innerHTML=Object.entries(ACC).map(([k,[n,c]])=>`<button data-acc="${k}" style="background:${c}" aria-label="${n}" aria-pressed="${(st.acc||'oranje')===k}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`).join('');
-  $('#moods').innerHTML=Object.entries(WOOD).map(([k,[n,w]])=>`<button data-wood="${k}" aria-pressed="${(st.wood||'noten')===k}"><i class="wsw" style="background:${w[0]}"><b style="background:${w[4]}"></b><b style="background:${w[2]}"></b></i>${n}</button>`).join('');
+  {const wk=WOOD[st.wood]?st.wood:'noten';$('#accs').innerHTML=ACC[wk].map((c,k)=>`<button data-acc="${k}" style="background:${c}" aria-label="Kleur ${k+1}" aria-pressed="${(+st.ai||0)===k}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`).join('')}
+  $('#moods').innerHTML=Object.entries(WOOD).map(([k,[n,w]])=>`<button data-wood="${k}" aria-label="${n}" aria-pressed="${(st.wood||'noten')===k}"><i class="wsw" style="background:${w[0]}"><b style="background:${w[4]}"></b><b style="background:${w[2]}"></b></i></button>`).join('');
   const sup='Notification' in window&&'serviceWorker' in navigator;
   $('#nfcode').hidden=!(st.notif&&st.sub);
   $('#nfmsg').textContent=st.notif&&st.sub?'Melding staat aan. Koppel hem hieronder eenmalig, dan krijg je hem elke ochtend om '+st.time+'.':!sup?'Meldingen werken alleen als Pompedia op je beginscherm staat (iPhone: iOS 16.4 of nieuwer).':st.notif&&Notification.permission==='denied'?'Meldingen staan uit voor Pompedia in de instellingen van je telefoon. Zet ze daar aan.':st.notif?'Koppelen lukte hier niet. Open Pompedia vanaf je beginscherm en zet de melding uit en weer aan.':'';
@@ -1234,8 +1235,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#obok')){obGo(1);return}
   if(e.target.closest('#obback')){obGo(-1);return}
   if(e.target.closest('#obno')){if(ob.i){ob.i=0;drawOb('uit')}else closeInt(ob.first?{}:null);return}
-  const acb=e.target.closest('[data-acc]');if(acb){setT().acc=acb.dataset.acc;save();applyTheme();renderSet();return}
-  const mdb=e.target.closest('[data-wood]');if(mdb){setT().wood=mdb.dataset.wood;save();applyTheme();renderSet();return}
+  const acb=e.target.closest('[data-acc]');if(acb){setT().ai=+acb.dataset.acc;save();applyTheme();renderSet();return}
+  const mdb=e.target.closest('[data-wood]');if(mdb){setT().wood=mdb.dataset.wood;setT().ai=0;save();applyTheme();renderSet();return}
   const thb=e.target.closest('[data-th]');if(thb){setT().theme=thb.dataset.th;save();applyTheme();renderSet();return}
   if(e.target.closest('#bkdl')){backupDl();return}
   if(e.target.closest('#bkok')&&pendingBk){S=Object.assign({v:1,len:'kort',days:{},read:{},saved:[],notes:{},prof:S.prof},pendingBk,{r:1});delete S.ask;pendingBk=null;buildOrder();save();renderAll();$('#bkmsg').textContent='Je voortgang is teruggezet.';return}
