@@ -357,9 +357,28 @@ h2.sec{font-size:24px;margin:22px 0 4px}
 .bksb h4{margin:18px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
 .bksb p{margin:0 0 6px;line-height:1.45}
 .bksb .q{border-left:3px solid var(--acc);padding-left:10px;margin:8px 0}
+.road{margin-top:10px}
+.kcase{background:light-dark(#ece2d1,#2a2119);border:6px solid #8a6a46;border-radius:14px;padding:14px 10px 2px;margin-bottom:14px}
+.kwk{margin-bottom:14px}
+.kwl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:light-dark(#7a6e5c,#b9a88f);margin:0 4px 6px}
+.kwl b{color:var(--ink);font-size:14px}
+.krow{display:flex;align-items:flex-end;gap:4px;height:112px;padding:0 6px}
+.ksh{height:12px;background:#8a6a46;border-radius:3px;box-shadow:0 6px 0 -2px rgba(0,0,0,.15)}
+.ksp{flex:0 0 auto;width:calc((100% - 60px)/7);max-width:44px;border:2.5px solid #141414;border-radius:4px 4px 2px 2px;color:#141414;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0 4px;font-weight:800;font-size:12px;box-shadow:inset -4px 0 0 rgba(0,0,0,.12),inset 3px 0 0 rgba(255,255,255,.25);transition:transform .25s cubic-bezier(.2,.9,.25,1.3)}
+button.ksp:active{transform:translateY(-8px)}
+.ksp em{font-style:normal;font-size:9px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.ksp.td em{writing-mode:horizontal-tb;transform:none;font-size:14px}
+.ksp.gh,.ksp.gap{height:92px;background:none;border:2px dashed light-dark(#c9bda6,#5a4c3c);box-shadow:none;justify-content:flex-end}
+.ksp.gap{background:repeating-linear-gradient(135deg,transparent 0 6px,light-dark(rgba(0,0,0,.05),rgba(255,255,255,.04)) 6px 12px)}
+.ksp i{font-style:normal;font-weight:700;font-size:10px;color:light-dark(#a8997f,#7d6c57)}
+.ksp.now{height:104px;background:var(--acc);color:#fff;transform:rotate(-7deg);transform-origin:bottom left;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 22%,transparent);animation:sppulse 2.2s ease-in-out infinite}
+@keyframes sppulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 12%,transparent)}}
+.ksp.td{transform:translateY(-4px)}
+.ktr{flex:0 0 auto;width:34px;margin-left:auto;align-self:flex-end}.ktr svg{width:34px;height:auto;display:block}
+.road .tcard{position:relative;left:auto;right:auto;width:100%;margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.ksp.now{animation:none}}
 .wayl{margin:2px 0 6px;color:var(--mut);font-size:15px}
 .wayl b{color:var(--ink)}
-.road{position:relative;margin:4px -16px 0;overflow:hidden}
 .road svg.rd{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .stn{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px;color:#141414;z-index:1}
 .stn.lk{background:var(--pane);border-color:var(--line);color:var(--mut)}
@@ -844,33 +863,36 @@ function pickBook(id,el){
 }
 function toast2(m){const s=$('#wayl');s.textContent=m}
 function stationNo(){const n=streak(),d=S.days[today()]||{};return d.done?n:n+1}
+function spH(id){let h=0;for(const c of id||'x')h=(h*31+c.charCodeAt(0))%997;return 84+h%22}
 function renderRoad(){
-  const t=today(),d=S.days[t],n=streak(),done=!!d.done,cur=d.books.find(id=>!S.read[id]),rdT=d.books.filter(id=>S.read[id]===t);
-  const now=stationNo();const P=[];
-  const pastN=Math.min(3,now-1);for(let k=pastN;k>=1;k--){const x=new Date();x.setDate(x.getDate()-k);const key=dkey(x);const bk=(S.days[key]||{}).books||[];const id=bk.find(i=>S.read[i]===key)||Object.keys(S.read).find(i=>S.read[i]===key);P.push({no:now-k,type:'past',id})}
-  P.push({no:now,type:'now'});for(let k=1;k<=3;k++)P.push({no:now+k,type:'fut'});
-  const W=Math.min(innerWidth,720),xs=i=>W/2+Math.sin(i*1.15+.6)*W*.27;let y=60;const pts=[];let h='',cardY=0;
-  P.forEach((p,i)=>{p.x=xs(i);p.y=y;pts.push([p.x,y]);if(p.type==='now'){cardY=y+66;y+=250}else y+=104});
-  const H=y-20;
-  let path=`M${pts[0][0]},${pts[0][1]-90}`;let px=pts[0][0],py=pts[0][1]-90;
-  for(const [x,yy] of pts){const my=(py+yy)/2;path+=` C${px},${my} ${x},${my} ${x},${yy}`;px=x;py=yy}
-  path+=` C${px},${py+60} ${W/2},${H-20} ${W/2},${H+40}`;
-  h+=`<svg class="rd" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="round" opacity=".9"/><path d="${path}" fill="none" stroke="var(--bg)" stroke-width="3" stroke-dasharray="10 12"/></svg>`;
-  for(const p of P){
-    if(p.type==='past'){const c=p.id?CATS[BY[p.id][3]][1]:'#ffcf5a';h+=`<button class="stn" style="left:${p.x}px;top:${p.y}px;background:${c}" ${p.id?`data-bk="${p.id}"`:''} aria-label="Halte ${p.no}">${p.no}</button>`}
-    else if(p.type==='now'){h+=`<button class="stn now${done&&!cur?' ok':''}" id="nowst" style="left:${p.x}px;top:${p.y}px" aria-label="Halte van vandaag">${done&&!cur?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':p.no}</button>`;
-      if(!d.books.length)h+=`<span class="tap" style="left:${p.x}px;top:${p.y+50}px">Tik om je boek te kiezen</span>`}
-    else{const m=M.find(x=>x[0]===p.no);h+=`<span class="stn lk" style="left:${p.x}px;top:${p.y}px">${p.no}</span>`;if(m){const right=p.x<W/2;h+=`<span class="flag" style="${right?'left':'right'}:${right?p.x+34:W-p.x+34}px;top:${p.y}px">Dag ${m[0]}: ${esc(m[1])}</span>`}}
-  }
-  for(const p of P){if(p.type!=='past'&&!(p.type==='now'&&done))continue;const m=M.find(x=>x[0]===p.no);if(m){const right=p.x<W/2;h+=`<span class="flag got" style="${right?'left':'right'}:${right?p.x+30:W-p.x+30}px;top:${p.y}px">${esc(m[1])} behaald</span>`}}
+  const t=today(),d=S.days[t],done=!!d.done,cur=d.books.find(id=>!S.read[id]),rdT=d.books.filter(id=>S.read[id]===t);
+  const dayBook=k=>{const bk=(S.days[k]||{}).books||[];return bk.find(i=>S.read[i]===k)||Object.keys(S.read).find(i=>S.read[i]===k&&BY[i])};
+  const doneDays=Object.keys(S.days).filter(k=>S.days[k].done).sort();
+  const no={};doneDays.forEach((k,i)=>no[k]=i+1);
+  const mon=k=>{const x=new Date(k+'T12:00');x.setDate(x.getDate()-(x.getDay()+6)%7);return dkey(x)};
+  const first=mon(doneDays[0]||t),thisMon=mon(t);
+  const wkNo=m=>Math.round((new Date(m+'T12:00')-new Date(first+'T12:00'))/6048e5)+1;
+  const WD=['ma','di','wo','do','vr','za','zo'];
+  const shelf=(m,isCur)=>{let h='',full=true;const a=new Date(m+'T12:00'),b=new Date(m+'T12:00');b.setDate(b.getDate()+6);
+    for(let i=0;i<7;i++){const x=new Date(m+'T12:00');x.setDate(x.getDate()+i);const k=dkey(x);const dd=S.days[k]||{};
+      if(k===t&&!done){full=false;h+=`<button class="ksp now" id="nowst" aria-label="Vandaag"><b>${no[k]||doneDays.length+1}</b><em>vandaag</em></button>`}
+      else if(dd.done){const id=dayBook(k);h+=`<button class="ksp${k===t?' td':''}" ${id?`data-bk="${id}"`:''} style="height:${spH(id)}px;background:${id?CATS[BY[id][3]][1]:'#ffcf5a'}" aria-label="${id?esc(BY[id][1]):'Leesdag'}"><b>${no[k]}</b>${k===t?'<em>✓</em>':''}</button>`}
+      else{full=false;h+=`<span class="ksp ${k<t&&k>(doneDays[0]||t)?'gap':'gh'}"><i>${WD[i]}</i></span>`}}
+    const rng=`${a.getDate()} ${a.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')} – ${b.getDate()} ${b.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}`;
+    const n=Object.keys(S.days).filter(k=>S.days[k].done&&k>=m&&k<=dkey(b)).length;
+    const lab=full?'Plank vol':isCur?`${n} van 7`:`${n} van 7`;
+    return `<div class="kwk${isCur?' cur':''}"><div class="kwl"><b>Week ${wkNo(m)}</b><span>${rng} · ${lab}</span></div><div class="krow">${h}${full?'<span class="ktr" title="Volle plank"><svg viewBox="0 0 40 44"><path d="M10 4h20v10a10 10 0 0 1-20 0z" fill="#f5c33b" stroke="#141414" stroke-width="3"/><path d="M10 8H4a6 6 0 0 0 6 8M30 8h6a6 6 0 0 1-6 8" fill="none" stroke="#141414" stroke-width="3"/><path d="M20 24v8M12 40h16v-4H12z" fill="#f5c33b" stroke="#141414" stroke-width="3"/></svg></span>':''}</div><div class="ksh"></div></div>`};
+  let h=`<div class="kcase">${shelf(thisMon,true)}</div>`;
   // today card
-  let tc='';
-  if(cur){const b=BY[cur];const pg=(S.pg||{})[cur]||0;tc=`<button class="tcard" data-go-read="1" style="top:${cardY}px"><div class="mini" style="background:${CATS[b[3]][1]}">${art(b[3],'',1)}</div><div><small>Halte ${now} · ${pg?'verder lezen':'jouw keuze'}</small><b>${esc(b[1])}</b><span>${esc(b[2])} · ${bookMin(cur)} min${pg?` · ${pg}% gelezen`:''}</span><br><em>${pg?'Lees verder':'Begin met lezen'}</em></div></button>`}
-  else if(!d.books.length){tc=`<button class="tcard" data-deal="1" style="top:${cardY+30}px"><div class="mini" style="background:var(--acc)"><svg viewBox="0 0 60 60"><rect x="10" y="14" width="24" height="34" rx="4" fill="#fff" stroke="#141414" stroke-width="3" transform="rotate(-12 22 31)"/><rect x="26" y="12" width="24" height="34" rx="4" fill="#f5c33b" stroke="#141414" stroke-width="3" transform="rotate(10 38 29)"/></svg></div><div><small>Halte ${now}</small><b>Drie kaarten liggen klaar</b><span>Kies uit drie onderwerpen wat je vandaag leest.</span><br><em>Trek je kaarten</em></div></button>`}
+  if(cur){const b=BY[cur];const pg=(S.pg||{})[cur]||0;h+=`<button class="tcard" data-go-read="1"><div class="mini" style="background:${CATS[b[3]][1]}">${art(b[3],'',1)}</div><div><small>${pg?'Verder lezen':'Jouw keuze van vandaag'}</small><b>${esc(b[1])}</b><span>${esc(b[2])} · ${bookMin(cur)} min${pg?` · ${pg}% gelezen`:''}</span><br><em>${pg?'Lees verder':'Begin met lezen'}</em></div></button>`}
+  else if(!d.books.length){h+=`<button class="tcard" data-deal="1"><div class="mini" style="background:var(--acc)"><svg viewBox="0 0 60 60"><rect x="10" y="14" width="24" height="34" rx="4" fill="#fff" stroke="#141414" stroke-width="3" transform="rotate(-12 22 31)"/><rect x="26" y="12" width="24" height="34" rx="4" fill="#f5c33b" stroke="#141414" stroke-width="3" transform="rotate(10 38 29)"/></svg></div><div><small>Rug van vandaag</small><b>Drie kaarten liggen klaar</b><span>Kies uit drie onderwerpen wat je vandaag leest.</span><br><em>Trek je kaarten</em></div></button>`}
   else{const id=rdT[rdT.length-1],b=BY[id];const more=!d.extra&&rdT.length<2&&ORDER.some(i=>!S.read[i]&&CONTENT[i]);
-    tc=`<div class="tcard" style="top:${cardY+30}px"><div class="mini" style="background:${CATS[b[3]][1]}">${art(b[3],'',1)}</div><div><small style="color:#3fbf7f">Halte ${now} gehaald</small><b>${esc(b[1])}</b><span>${rdT.length>1?'Twee boeken vandaag, knap gedaan.':'Goed gedaan. Morgen ligt je volgende halte klaar.'}</span>${more?'<br><em class="alt" data-deal="1" role="button" tabindex="0">Nog concentratie over? Trek een kaart</em>':''}</div></div>`}
-  h+=tc;
-  $('#road').style.height=H+'px';$('#road').innerHTML=h;
+    h+=`<div class="tcard"><div class="mini" style="background:${CATS[b[3]][1]}">${art(b[3],'',1)}</div><div><small style="color:#2f9e6b">Rug van vandaag staat erop</small><b>${esc(b[1])}</b><span>${rdT.length>1?'Twee boeken vandaag, knap gedaan.':'Goed gedaan. Morgen komt de volgende rug.'}</span>${more?'<br><em class="alt" data-deal="1" role="button" tabindex="0">Nog concentratie over? Trek een kaart</em>':''}</div></div>`}
+  // older weeks
+  let old='',m=new Date(thisMon+'T12:00'),cnt=0;
+  while(cnt<52){m.setDate(m.getDate()-7);const k=dkey(m);if(k<first)break;old+=shelf(k,false);cnt++}
+  if(old)h+=`<h2 class="sec">Eerdere weken</h2><div class="kcase">${old}</div>`;
+  $('#road').style.height='';$('#road').innerHTML=h;
 }
 /* ---------- today view ---------- */
 function spine(id){return `<div class="spine" style="background:${CATS[BY[id][3]][1]}"></div>`}
