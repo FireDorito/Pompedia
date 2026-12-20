@@ -873,7 +873,7 @@ const ST=[['verhaal','Een goed verhaal dat je meesleept'],['praktisch','Tips die
 function wants(p){
   if(!p||!p.th||!p.th.length)return null;
   const w={c:{},t:new Set(),s:p.s};
-  for(const k of p.th)if(TH[k])for(const o of TH[k].o)if((p.a[k]||[]).includes(o[0])){w.t.add(o[0]);o[2].forEach((c,i)=>w.c[c]=(w.c[c]||0)+(i?1:2))}
+  for(const k of p.th)if(TH[k])for(const o of TH[k].o)if(!(p.a[k]||[]).length||p.a[k].includes(o[0])){w.t.add(o[0]);o[2].forEach((c,i)=>w.c[c]=(w.c[c]||0)+(i?1:2))}
   return w.t.size?w:null;
 }
 function tags(id){return (CONTENT[id]||{}).t||[]}
@@ -887,11 +887,11 @@ function openInt(first){
   const p=S.prof||{};ob={first,i:0,th:[...(p.th||[])],a:JSON.parse(JSON.stringify(p.a||{})),s:p.s||''};
   $('#ob').hidden=false;$('#app').inert=true;drawOb('in');
 }
-function obSteps(){return ['start',...ob.th,'stijl','klaar']}
+function obSteps(){return ['begin',...ob.th,'stijl','klaar']}
 function obRow(k,t,on){return `<button data-ob="${k}" aria-pressed="${on}">${esc(t)}</button>`}
 function drawOb(dir){
   const L=obSteps(),st=L[ob.i],el=$('#obs');let h='',c=TH[st]?TH[st].c:'';
-  if(st==='start')h=(ob.first?'<div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><span><b>Pompedia</b><small>Elke dag een kwartier slimmer</small></span></div>':'')
+  if(st==='begin')h=(ob.first?'<div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><span><b>Pompedia</b><small>Elke dag een kwartier slimmer</small></span></div>':'')
     +`<h1 id="obq" tabindex="-1">Waar ben je mee bezig?</h1><p class="sub">Kies er één, twee of drie. Dan zoek ik er boeken bij.</p><div class="obg">`
     +Object.entries(TH).map(([k,v])=>`<button data-ob="${k}" aria-pressed="${ob.th.includes(k)}" style="--c:${CATS[v.c][1]};--d:${DARK[v.c]}">${art(v.c,'',1)}<span>${esc(v.n)}</span></button>`).join('')+'</div>';
   else if(st==='stijl')h=`<h1 id="obq" tabindex="-1">Je hebt een kwartier. Waar heb je zin in?</h1><p class="sub">Kies wat je het meest aanspreekt.</p><div class="obl" style="--c:#f5c33b">${ST.map(o=>obRow(o[0],o[1],ob.s===o[0])).join('')}</div>`;
@@ -904,18 +904,18 @@ function drawOb(dir){
   obFoot();$('#obq').focus({preventScroll:true});
 }
 function obFoot(){
-  const L=obSteps(),st=L[ob.i],ok=st==='start'?ob.th.length:st==='stijl'?ob.s:st==='klaar'?1:(ob.a[st]||[]).length;
+  const L=obSteps(),st=L[ob.i],ok=st==='begin'?ob.th.length:st==='stijl'?ob.s:st==='klaar'?1:(ob.a[st]||[]).length;
   $('#obok').disabled=!ok;$('#obok').textContent=st==='klaar'?(ob.first?'Begin met Pompedia':'Opslaan'):'Verder';
   $('#obback').style.visibility=ob.i?'visible':'hidden';
-  $('#obno').textContent=st==='start'?(ob.first?'Weet ik nog niet, verras me':'Annuleren'):st==='klaar'?'Toch iets anders kiezen':'';
+  $('#obno').textContent=st==='begin'?(ob.first?'Weet ik nog niet, verras me':'Annuleren'):st==='klaar'?'Toch iets anders kiezen':'';
   $('#obno').style.visibility=$('#obno').textContent?'visible':'hidden';
   $('#obp').style.width=(ob.i?Math.round((ob.i+1)/L.length*100):15)+'%';
 }
 function obTap(k,b){
   const st=obSteps()[ob.i];$('#obhint').textContent='';
   if(st==='stijl'){ob.s=k;document.querySelectorAll('#obs [data-ob]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ob===k));obFoot();return}
-  const A=st==='start'?ob.th:(ob.a[st]=ob.a[st]||[]),i=A.indexOf(k);
-  if(i>=0)A.splice(i,1);else if(st==='start'&&A.length>2){$('#obhint').textContent='Drie is genoeg om mee te beginnen. Tik er eerst één weg.';$('#obhint').scrollIntoView({block:'nearest'});return}else A.push(k);
+  const A=st==='begin'?ob.th:(ob.a[st]=ob.a[st]||[]),i=A.indexOf(k);
+  if(i>=0)A.splice(i,1);else if(st==='begin'&&A.length>2){$('#obhint').textContent='Drie is genoeg om mee te beginnen. Tik er eerst één weg.';$('#obhint').scrollIntoView({block:'nearest'});return}else A.push(k);
   b.setAttribute('aria-pressed',i<0);obFoot();
 }
 function obGo(n){if(n<0&&!ob.i)return;if(n>0&&ob.i===obSteps().length-1){closeInt({th:ob.th,a:Object.fromEntries(ob.th.map(k=>[k,ob.a[k]])),s:ob.s});return}ob.i+=n;drawOb(n>0?'in':'uit')}
@@ -961,7 +961,7 @@ function openDeal(again){
   if(!ids.length){toast2('Je hebt alles gelezen wat er klaarstaat. Morgen komen er nieuwe boeken bij.');return}
   const st=stationNo();$('#dlk').textContent='Halte '+st;$('#dlt').textContent=d.books.length?'Kies je tweede boek':'Kies je boek van vandaag';
   const H=$('#hand');H.className='hand';
-  H.innerHTML=ids.map(id=>{const b=BY[id];return `<button class="pk" data-pick="${id}" style="background:${CATS[b[3]][1]}"><span class="tg">${esc(CATS[b[3]][0])}</span><div class="il">${art(b[3],'',1)}</div><b>${esc(b[1])}</b><span>${esc(b[2])} · ${bookMin(id)} min</span></button>`}).join('');
+  H.innerHTML=ids.map(id=>{const b=BY[id];return `<button class="pk" data-pick="${id}" style="background:${CATS[b[3]][1]};--c:rgba(255,255,255,.5);--d:${DARK[b[3]]}"><span class="tg">${esc(CATS[b[3]][0])}</span><div class="il">${art(b[3],'',1)}</div><b>${esc(b[1])}</b><span>${esc(b[2])} · ${bookMin(id)} min</span></button>`}).join('');
   $('#dlre').hidden=!!d.re||ORDER.filter(id=>!S.read[id]&&CONTENT[id]).length<=ids.length;
   $('#deal').hidden=false;$('#app').inert=true;requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.add('in')));
 }

@@ -1,0 +1,19 @@
+# Doughnut Economics
+I: De donut verscheen voor het eerst in 2012 in een rapport van Oxfam en werd met dit boek bekend. Steden, waaronder Amsterdam in 2020, gingen ermee werken. Het is een denkraam en geen bewezen recept. Over de onderdelen is wel veel onderzoek, en dat geeft Raworth soms gelijk en soms niet helemaal.
+## De twee ringen
+- Het plafond :: De buitenste ring komt van een groep onder leiding van Johan Rockström, die in 2009 in Nature negen grenzen van de aarde voorstelde. In 2023 rekende een team rond Katherine Richardson ze opnieuw uit en kwam tot zes overschreden grenzen. Het idee is invloedrijk, maar niet onomstreden. Voor klimaat is een wereldwijde grens logisch. Voor water of land hangt veel af van de plek, en dan is één getal voor de hele wereld grof.
+- Past er iemand in de donut? :: Daniel O'Neill en collega's vergeleken in 2018 ruim 150 landen. Geen enkel land gaf zijn inwoners een goed leven binnen de grenzen. Rijke landen haalden veel sociale doelen, maar gingen ver over het plafond. Arme landen bleven eronder, maar kwamen sociaal tekort. Dat steunt Raworths punt dat bijna alle landen nog moeten veranderen, en laat ook zien hoe moeilijk dat is.
+## De heuvels van Kuznets
+- Eerst vervuilen, dan schoon? :: David Stern bekeek in 2004 het bewijs voor de gedachte dat vervuiling vanzelf daalt als een land rijker wordt. Voor sommige stoffen in de lucht klopt het soms. Voor het geheel vond hij het bewijs zwak. Dat komt overeen met wat Raworth schrijft.
+- Groei zonder schade? :: Kan een economie groeien terwijl de uitstoot daalt? Een groot overzicht van Helmut Haberl en collega's uit 2020 vond dat het in een aantal rijke landen gebeurt, ook als je de uitstoot van ingevoerde spullen meetelt. Maar het gaat veel te langzaam voor de klimaatdoelen. Voorstanders van groei zien hier hoop in, critici juist bewijs dat het niet genoeg is. Dat debat is niet beslist.
+## Mensen, geld en groei
+- De crècheboete :: Het onderzoek in Haifa is van Uri Gneezy en Aldo Rustichini uit 2000. Het is klein en vaak aangehaald. Dat een beloning of boete soms averechts werkt, is ook in ander onderzoek gevonden. Maar vaak werken prijzen gewoon, denk aan accijns op tabak. De vraag is dus niet of je prikkels gebruikt, maar waar.
+- De tegenstem :: Econoom Branko Milanovic schreef dat Raworth te makkelijk denkt over groei. Een groot deel van de wereld is nog arm, en hij gelooft niet dat mensen in rijke landen vrijwillig met minder genoegen nemen. Ook zegt hij dat mensen niet zo belangeloos zijn als zij hoopt. Andere economen merken op dat hun vak al veel verder is dan de studieboeken van vroeger, met volop aandacht voor gedrag, ongelijkheid en klimaat.
+## Wat je hiermee doet
+- Een goede vraag om bij je te houden :: Gebruik de donut als controlevraag bij een plan, van een gemeente tot je eigen bedrijf: wie komt er iets tekort, en wat kost het de omgeving? Hij vertelt je niet welk beleid werkt of hoe je twee doelen tegen elkaar afweegt. Voor dat deel heb je cijfers, onderzoek en politieke keuzes nodig. Lees er ook een econoom naast die groei verdedigt, zodat je zelf kunt wegen.
+BRON: Rockström, J. e.a. (2009). A safe operating space for humanity. Nature.
+BRON: Richardson, K. e.a. (2023). Earth beyond six of nine planetary boundaries. Science Advances.
+BRON: O'Neill, D. e.a. (2018). A good life for all within planetary boundaries. Nature Sustainability.
+BRON: Stern, D. (2004). The rise and fall of the environmental Kuznets curve. World Development.
+BRON: Haberl, H. e.a. (2020). A systematic review of the evidence on decoupling of GDP, resource use and GHG emissions, part II. Environmental Research Letters.
+BRON: Gneezy, U. & Rustichini, A. (2000). A fine is a price. Journal of Legal Studies.
