@@ -1,0 +1,20 @@
+# Make It Stick
+I: Make It Stick verscheen in 2014 en is geschreven door mensen die een groot deel van het onderzoek zelf deden. Daardoor staat het dichter bij de wetenschap dan de meeste boeken over leren. De hoofdpunten zijn daarna alleen maar sterker geworden, maar ze werken niet altijd en overal even goed.
+## Overhoren en spreiden
+- Het klassieke experiment :: In 2006 lieten Henry Roediger en Jeffrey Karpicke studenten een tekst lezen. De ene groep las hem daarna opnieuw, de andere schreef op wat ze nog wist. Na vijf minuten won de groep die had herlezen. Na een week was het omgekeerd, en met een flink verschil. Dat patroon is sindsdien heel vaak teruggevonden, in het lab en in de klas. Het laat ook zien waarom mensen zich vergissen: vlak na het leren lijkt herlezen echt beter.
+- Hoeveel tijd ertussen :: Nicholas Cepeda en collega's bundelden in 2006 honderden vergelijkingen over gespreid leren. Spreiden won bijna altijd van alles achter elkaar. Hoeveel tijd je moet nemen, hangt af van hoelang je het wilt onthouden: voor een toets volgende week is een dag of twee genoeg, voor iets wat je jaren wilt kennen moeten er weken tussen zitten.
+## Welke methode wint?
+- Tien methodes op een rij :: In 2013 beoordeelde een team onder leiding van John Dunlosky tien bekende manieren van leren. Jezelf overhoren en spreiden kregen als enige het hoogste cijfer. Aanstrepen, herlezen en samenvatten scoorden laag. Samenvatten kan wel werken, maar alleen als je goed bent in samenvatten. Dat is een nuttige nuance voor wie dikke schriften volschrijft.
+- Afwisselen hangt af van de stof :: Het onderzoek met de schilderijen is van Nate Kornell en Robert Bjork uit 2008. Een latere analyse van Matthias Brunmair en Tobias Richter uit 2019 vond dat door elkaar leren gemiddeld helpt, vooral bij schilderijen en wiskunde, waar soorten op elkaar lijken. Bij gewone teksten was er weinig winst, en bij losse woorden werkte blokken soms zelfs beter. Het boek is daar iets te enthousiast over.
+## Leerstijlen en toepassen
+- Een hardnekkige mythe :: De zoektocht naar leerstijlen waar het boek naar verwijst, is van Harold Pashler en collega's uit 2008. Zij vonden geen overtuigend bewijs dat je beter leert als de uitleg bij je stijl past. Toch geloven veel leraren er nog in. Mensen hebben wel voorkeuren, maar een voorkeur is iets anders dan een beter resultaat.
+- Van feiten naar begrip :: Helpt overhoren ook als je kennis in een nieuwe situatie moet gebruiken? Steven Pan en Timothy Rickard bekeken dat in 2018 en vonden een duidelijk maar kleiner effect. Het werkt het best als je ook uitleg krijgt bij de antwoorden en als de nieuwe vraag lijkt op wat je oefende. Alleen feiten overhoren maakt je dus niet vanzelf een betere denker.
+## Wat je hiermee doet
+- Pompedia doet het ook :: De herhaalvragen in deze app zijn op dit onderzoek gebaseerd: kort terughalen, met steeds meer dagen ertussen. Probeer een antwoord echt eerst zelf te bedenken voordat je kijkt, want daar zit de winst. Een fout antwoord is niet erg, zolang je daarna ziet wat klopte. Twijfel je welke methode je moet kiezen, begin dan met overhoren en spreiden. Die twee werken voor bijna iedereen en bijna alles.
+BRON: Roediger, H. & Karpicke, J. (2006). Test-enhanced learning: taking memory tests improves long-term retention. Psychological Science.
+BRON: Cepeda, N. e.a. (2006). Distributed practice in verbal recall tasks: a review and quantitative synthesis. Psychological Bulletin.
+BRON: Dunlosky, J. e.a. (2013). Improving students' learning with effective learning techniques. Psychological Science in the Public Interest.
+BRON: Kornell, N. & Bjork, R. (2008). Learning concepts and categories: is spacing the "enemy of induction"? Psychological Science.
+BRON: Brunmair, M. & Richter, T. (2019). Similarity matters: a meta-analysis of interleaved learning and its moderators. Psychological Bulletin.
+BRON: Pashler, H. e.a. (2008). Learning styles: concepts and evidence. Psychological Science in the Public Interest.
+BRON: Pan, S. & Rickard, T. (2018). Transfer of test-enhanced learning: meta-analytic review and synthesis. Psychological Bulletin.

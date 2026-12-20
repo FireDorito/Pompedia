@@ -898,7 +898,7 @@ function drawOb(dir){
   else if(st==='klaar'){
     const p={th:ob.th,a:ob.a,s:ob.s},w=wants(p),id=orderFor(p).find(x=>!S.read[x]);
     h=`<h1 id="obq" tabindex="-1">Dit past bij jou</h1><p class="sub">Je krijgt vooral boeken over ${esc(enLijst(topCats(w)))}.</p>`;
-    if(id){const b=BY[id];h+=`<div class="today-book" ${sty(id)}>${cover(id)}<b>${esc(b[1])}</b><small>${esc(b[2])}</small><div class="facts"><span>${ob.first?'Je eerste boek':'Je volgende boek'}</span></div></div>`}
+    if(id){const b=BY[id];h+=`<div class="today-book" ${sty(id)}>${cover(id)}<b>${esc(b[1])}</b><small>${esc(b[2])}</small><div class="facts"><span>${ob.first?'Zit bij je eerste kaarten':'Zit bij je volgende kaarten'}</span></div></div>`}
   }else h=`<span class="kick" style="--c:${CATS[c][1]};--d:${DARK[c]}">${art(c)}${esc(TH[st].n)}</span><h1 id="obq" tabindex="-1">${esc(TH[st].q)}</h1><p class="sub">Kies wat past. Meer dan één mag.</p><div class="obl" style="--c:${CATS[c][1]}">${TH[st].o.map(o=>obRow(o[0],o[1],(ob.a[st]||[]).includes(o[0]))).join('')}</div>`;
   el.innerHTML=`<div class="wrap ${dir||''}">${h}<p class="obh" id="obhint" role="status"></p></div>`;el.scrollTop=0;
   obFoot();$('#obq').focus({preventScroll:true});
@@ -920,7 +920,7 @@ function obTap(k,b){
 }
 function obGo(n){if(n<0&&!ob.i)return;if(n>0&&ob.i===obSteps().length-1){closeInt({th:ob.th,a:Object.fromEntries(ob.th.map(k=>[k,ob.a[k]])),s:ob.s});return}ob.i+=n;drawOb(n>0?'in':'uit')}
 function closeInt(p){
-  if(p){S.prof=p;delete S.ask;const d=S.days[today()];if(d&&!d.books.some(id=>S.read[id]===today()))d.books=[];buildOrder();renderAll();save();if(!ob.first)showView('today')}
+  if(p){S.prof=p;delete S.ask;const d=S.days[today()];if(d&&!d.books.some(id=>S.read[id]===today()))d.books=[];if(d)d.deal=null;buildOrder();renderAll();save();if(!ob.first)showView('today')}
   $('#ob').hidden=true;$('#app').inert=false;
 }
 /* Voortgang van voor de nieuwe start weer samenvoegen met die van nu. */
